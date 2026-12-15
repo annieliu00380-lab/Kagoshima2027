@@ -3,37 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 九州火山健行與溫泉 7 日行程及預算規劃（11/18–11/24）</title>
+  <title>2027/11/18–11/24 南九州到中九州・火山健行與溫泉旅圖</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['"Noto Sans TC"', 'Inter', 'system-ui', 'sans-serif'],
-          },
           colors: {
             sand: {
-              50: '#FAF6F0',
-              100: '#F3ECE1',
-              200: '#E5D8C5',
-            },
-            terracotta: {
-              500: '#C0563A',
-              600: '#A5432A',
-              700: '#85321D',
-            },
-            moss: {
-              600: '#4F6D52',
-              700: '#3B543E',
-              800: '#2A3D2C',
+              50: '#fbf9f5',
+              100: '#f5f0e6',
+              200: '#e8decb',
             },
             volcano: {
-              800: '#2C2522',
-              900: '#1D1816',
+              800: '#3a2e28',
+              900: '#241b16',
+            },
+            moss: {
+              600: '#4a6b48',
+              700: '#385437',
+              800: '#283f27',
+            },
+            terracotta: {
+              600: '#c2593f',
+              700: '#a3442d',
             }
           }
         }
@@ -41,133 +34,127 @@
     };
   </script>
   <style>
-    html {
-      scroll-behavior: smooth;
-    }
-    body {
-      background-color: #FAF6F0;
-      color: #2C2522;
-      font-family: 'Noto Sans TC', 'Inter', system-ui, sans-serif;
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    html { scroll-behavior: smooth; }
     .timeline-line::before {
       content: '';
       position: absolute;
-      left: 0.55rem;
-      top: 1.5rem;
-      bottom: -0.75rem;
+      left: 7px;
+      top: 22px;
+      bottom: -14px;
       width: 2px;
-      background: linear-gradient(to bottom, #C0563A, #4F6D52, #E5D8C5);
+      background: #e8decb;
     }
-    .timeline-item:last-child .timeline-line::before {
+    .timeline-item:last-child .timeline-line::before,
+    .timeline-item:last-child::before {
       display: none;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-terracotta-500 selection:text-white">
+<body class="bg-sand-50 text-volcano-900 antialiased selection:bg-terracotta-600/20">
 
-  <!-- 頂部主視覺標題區 -->
-  <header class="bg-volcano-900 text-sand-50 border-b border-volcano-800">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-7 sm:py-9">
-      <div class="flex flex-wrap items-center gap-2 mb-3">
-        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-terracotta-600 text-white tracking-wide">
-          2027/11/18 – 2027/11/24（7天6夜）
-        </span>
-        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-moss-800 text-sand-100 border border-moss-600/40">
-          鹿兒島進（11:00）➔ 熊本出（18:55）
-        </span>
-        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-volcano-800 text-sand-200 border border-sand-200/15">
-          霧島2・鹿兒島1・熊本3
-        </span>
-      </div>
-
-      <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
-        南九州到中九州・火山健行與溫泉旅圖
-      </h1>
-      <p class="mt-2.5 text-sm sm:text-base text-sand-200/90 max-w-3xl leading-relaxed">
-        D1 11:00 抵鹿兒島機場搭 12:30 巴士進霧島丸尾（連住 2 晚：韓國岳・大浪池）➔ D3 鹿兒島神宮與鹿兒島城（宿鹿兒島 1 晚）➔ D4 早班櫻島渡輪與周遊巴士、傍晚新幹線回熊本（連住 3 晚：D5 阿蘇火口雙軌／D6 高森去程 10:30 町民巴士參拜上色見熊野座神社＋回程約 12:20 預約計程車約 10 分鐘回高森站吃午餐／D7 上午熊本城 ➔ 18:55 熊本機場返台）。
-      </p>
-
-      <!-- 快速總覽卡片 -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
-        <div class="bg-volcano-800/90 border border-sand-200/10 rounded-2xl p-3.5">
-          <div class="text-xs text-sand-200/75">住宿配置（6 晚）</div>
-          <div class="text-sm sm:text-base font-bold text-white mt-0.5">霧島2・鹿兒島1・熊本3</div>
-          <div class="text-[11px] text-sand-200/65 mt-0.5">免拉車去博多・動線最順</div>
-        </div>
-        <div class="bg-volcano-800/90 border border-sand-200/10 rounded-2xl p-3.5">
-          <div class="text-xs text-sand-200/75">票券與付款策略</div>
-          <div class="text-sm sm:text-base font-bold text-white mt-0.5">全程單買（免 JR Pass）</div>
-          <div class="text-[11px] text-sand-200/65 mt-0.5">僅一趟新幹線・單買最省</div>
-        </div>
-        <div class="bg-volcano-800/90 border border-sand-200/10 rounded-2xl p-3.5">
-          <div class="text-xs text-sand-200/75">Day 5 阿蘇雙軌機制</div>
-          <div class="text-sm sm:text-base font-bold text-white mt-0.5">情況 A／B 自由切換</div>
-          <div class="text-[11px] text-sand-200/65 mt-0.5">關閉改杵島岳／烏帽子岳</div>
-        </div>
-        <div class="bg-volcano-800/90 border border-sand-200/10 rounded-2xl p-3.5">
-          <div class="text-xs text-sand-200/75">預估單買交通費</div>
-          <div id="hero-transit-estimate" class="text-sm sm:text-base font-bold text-amber-300 mt-0.5">約 ¥24,490 / 人</div>
-          <div class="text-[11px] text-sand-200/65 mt-0.5">自由席基準・不含高森計程車</div>
-        </div>
-      </div>
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-40 bg-sand-50/95 backdrop-blur border-b border-sand-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <a href="#top" class="font-bold text-sm sm:text-base text-volcano-900 truncate">
+        🌋 九州火山健行與溫泉（2027/11/18–11/24）
+      </a>
+      <nav class="hidden md:flex items-center gap-1 text-xs font-semibold text-volcano-800">
+        <a href="#day-1" class="px-2.5 py-1.5 rounded-lg hover:bg-sand-200/70">D1</a>
+        <a href="#day-2" class="px-2.5 py-1.5 rounded-lg hover:bg-sand-200/70">D2</a>
+        <a href="#day-3" class="px-2.5 py-1.5 rounded-lg hover:bg-sand-200/70">D3</a>
+        <a href="#day-4" class="px-2.5 py-1.5 rounded-lg hover:bg-sand-200/70">D4</a>
+        <a href="#day-5" class="px-2.5 py-1.5 rounded-lg bg-terracotta-600 text-white">D5 阿蘇中岳</a>
+        <a href="#day-6" class="px-2.5 py-1.5 rounded-lg hover:bg-sand-200/70">D6 高森</a>
+        <a href="#day-7" class="px-2.5 py-1.5 rounded-lg hover:bg-sand-200/70">D7 返台</a>
+        <a href="#checklist-section" class="px-2.5 py-1.5 rounded-lg hover:bg-sand-200/70">檢核</a>
+        <a href="#weather-section" class="px-2.5 py-1.5 rounded-lg hover:bg-sand-200/70">天氣</a>
+        <a href="#food-section" class="px-2.5 py-1.5 rounded-lg hover:bg-sand-200/70">美食</a>
+        <a href="#translator-section" class="px-2.5 py-1.5 rounded-lg hover:bg-sand-200/70">日語</a>
+        <a href="#split-bill-section" class="px-2.5 py-1.5 rounded-lg hover:bg-sand-200/70">分帳</a>
+        <a href="#expenses-section" class="px-2.5 py-1.5 rounded-lg hover:bg-sand-200/70">預算</a>
+      </nav>
+      <button id="toggle-all-notes-btn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-sand-200/80 text-volcano-900 hover:bg-sand-200 transition shrink-0">
+        隱藏詳細提醒
+      </button>
     </div>
   </header>
 
-  <!-- 黏性導覽列 -->
-  <nav aria-label="行程與工具導覽" class="sticky top-0 z-30 bg-sand-50/95 backdrop-blur border-b border-sand-200 shadow-sm">
-    <div class="max-w-5xl mx-auto px-3 sm:px-6">
-      <div class="flex items-center gap-1.5 sm:gap-2 py-2.5 overflow-x-auto no-scrollbar">
-        <a href="#day-1" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand-100 text-volcano-800 hover:bg-terracotta-600 hover:text-white transition">D1 11/18</a>
-        <a href="#day-2" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand-100 text-volcano-800 hover:bg-terracotta-600 hover:text-white transition">D2 11/19</a>
-        <a href="#day-3" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand-100 text-volcano-800 hover:bg-terracotta-600 hover:text-white transition">D3 11/20</a>
-        <a href="#day-4" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand-100 text-volcano-800 hover:bg-terracotta-600 hover:text-white transition">D4 11/21</a>
-        <a href="#day-5" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand-100 text-volcano-800 hover:bg-terracotta-600 hover:text-white transition">D5 11/22</a>
-        <a href="#day-6" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand-100 text-volcano-800 hover:bg-terracotta-600 hover:text-white transition">D6 11/23</a>
-        <a href="#day-7" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand-100 text-volcano-800 hover:bg-terracotta-600 hover:text-white transition">D7 11/24</a>
-        <a href="#checklist-section" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white hover:bg-emerald-800 transition">✅ 待辦檢核</a>
-        <a href="#weather-section" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-700 text-white hover:bg-sky-800 transition">⛅ 即時天氣</a>
-        <a href="#food-section" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-600 text-white hover:bg-amber-700 transition">🍜 美食前三名</a>
-        <a href="#translator-section" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-terracotta-600 text-white hover:bg-terracotta-700 transition">🗣️ 日語翻譯</a>
-        <a href="#split-bill-section" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-700 text-white hover:bg-indigo-800 transition">🧾 分帳計算</a>
-        <a href="#expenses-section" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-moss-700 text-white hover:bg-moss-800 transition">¥ 預算與付款</a>
+  <!-- 英雄區塊 -->
+  <section id="top" class="bg-volcano-900 text-sand-50 border-b border-volcano-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-11">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+        <span class="px-2.5 py-1 rounded-full bg-terracotta-600 text-white">2027/11/18 – 2027/11/24（7天6夜）</span>
+        <span class="px-2.5 py-1 rounded-full bg-moss-700 text-sand-50">鹿兒島進・熊本出（18:55 飛）</span>
+        <span class="px-2.5 py-1 rounded-full bg-white/10 text-sand-100">全程單買交通（免 JR Pass）</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-bold tracking-tight mt-3">
+        南九州到中九州・火山健行與溫泉旅圖
+      </h1>
+      <p class="text-sm sm:text-base text-sand-200/90 mt-2.5 max-w-3xl leading-relaxed">
+        霧島溫泉・韓國岳・大浪池・櫻島・阿蘇山上／古坊中 → 皿山迂迴 → 南岳急登 → 中岳（1,506m）來回・上色見熊野座神社與高森站午餐・熊本城。
+      </p>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+        <div class="bg-white/10 border border-white/10 rounded-2xl p-3.5">
+          <div class="text-xs text-sand-200/75">住宿配置</div>
+          <div class="text-sm sm:text-base font-bold mt-1">丸尾 2晚・鹿兒島 1晚・熊本 3晚</div>
+        </div>
+        <div class="bg-white/10 border border-white/10 rounded-2xl p-3.5">
+          <div class="text-xs text-sand-200/75">Day 5 阿蘇路線</div>
+          <div class="text-sm sm:text-base font-bold mt-1">07:49 熊本出發 → 中岳來回</div>
+        </div>
+        <div class="bg-white/10 border border-white/10 rounded-2xl p-3.5">
+          <div class="text-xs text-sand-200/75">Day 6 高森動線</div>
+          <div class="text-sm sm:text-base font-bold mt-1">去程巴士 → 回程預約計程車</div>
+        </div>
+        <div class="bg-white/10 border border-white/10 rounded-2xl p-3.5">
+          <div class="text-xs text-sand-200/75">預估單買交通（自由席）</div>
+          <div id="hero-transit-estimate" class="text-sm sm:text-base font-bold text-amber-300 mt-1">約 ¥24,160 / 人</div>
+        </div>
+      </div>
+
+      <!-- 手機版快速跳轉 -->
+      <div class="flex md:hidden items-center gap-1.5 overflow-x-auto pb-1 mt-5 text-xs font-semibold">
+        <a href="#day-1" class="px-3 py-1.5 rounded-full bg-white/10 whitespace-nowrap">Day 1</a>
+        <a href="#day-2" class="px-3 py-1.5 rounded-full bg-white/10 whitespace-nowrap">Day 2</a>
+        <a href="#day-3" class="px-3 py-1.5 rounded-full bg-white/10 whitespace-nowrap">Day 3</a>
+        <a href="#day-4" class="px-3 py-1.5 rounded-full bg-white/10 whitespace-nowrap">Day 4</a>
+        <a href="#day-5" class="px-3 py-1.5 rounded-full bg-terracotta-600 text-white whitespace-nowrap">Day 5 阿蘇中岳</a>
+        <a href="#day-6" class="px-3 py-1.5 rounded-full bg-white/10 whitespace-nowrap">Day 6 高森</a>
+        <a href="#day-7" class="px-3 py-1.5 rounded-full bg-white/10 whitespace-nowrap">Day 7 返台</a>
+        <a href="#checklist-section" class="px-3 py-1.5 rounded-full bg-white/10 whitespace-nowrap">待辦檢核</a>
+        <a href="#weather-section" class="px-3 py-1.5 rounded-full bg-white/10 whitespace-nowrap">即時天氣</a>
+        <a href="#food-section" class="px-3 py-1.5 rounded-full bg-white/10 whitespace-nowrap">美食前三名</a>
+        <a href="#translator-section" class="px-3 py-1.5 rounded-full bg-white/10 whitespace-nowrap">日語翻譯</a>
+        <a href="#split-bill-section" class="px-3 py-1.5 rounded-full bg-white/10 whitespace-nowrap">分帳計算</a>
+        <a href="#expenses-section" class="px-3 py-1.5 rounded-full bg-white/10 whitespace-nowrap">交通預算</a>
       </div>
     </div>
-  </nav>
+  </section>
 
-  <!-- 主內容區 -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+  <!-- 主內容 -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
 
-    <!-- 核心原則橫幅＋乘車付款標籤圖例 -->
-    <section class="bg-sand-100 border border-sand-200 rounded-2xl p-4 sm:p-5 space-y-3">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h2 class="text-sm sm:text-base font-bold text-volcano-900 flex items-center gap-2">
-            <span class="inline-block w-2.5 h-2.5 rounded-full bg-terracotta-600"></span>
-            核心原則：單買最省事・現金與 IC 卡分流・海關退稅查驗先辦再託運
-          </h2>
-          <p class="text-xs sm:text-sm text-volcano-800/85 mt-1 leading-relaxed">
-            改從熊本機場返台後，整趟僅有一段新幹線（鹿兒島中央 ➔ 熊本），<strong>全程單買車票最省錢省事（不需買 JR Pass）</strong>。霧島巴士、南阿蘇鐵道、高森町民巴士、計程車和阿蘇段 JR 先備現金；<strong>新幹線與阿蘇 JR 不能只靠 IC 餘額進出站，預先買紙本票最簡單</strong>；<strong>阿蘇產交巴士、櫻島渡輪與熊本空港利木津巴士皆可刷感應式信用卡或付現</strong>。
-          </p>
+    <!-- 購票與付款規則總覽 -->
+    <section class="bg-white border border-sand-200 rounded-3xl p-5 sm:p-6 shadow-sm">
+      <h2 class="text-base sm:text-lg font-bold text-volcano-900 mb-3">🎫 交通購票與付款方式提醒（免 JR Pass）</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+        <div class="bg-sky-50 border border-sky-200/80 rounded-2xl p-3.5">
+          <div class="font-bold text-sky-900">🎫 須買紙本票</div>
+          <p class="text-volcano-800 mt-1 leading-relaxed">九州新幹線、JR 特急與阿蘇區間 JR 無法僅靠 IC 卡進出站，請於售票機或窗口買紙本票。</p>
         </div>
-        <button id="toggle-all-notes-btn" type="button" class="shrink-0 self-start sm:self-center px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-sand-200 text-volcano-800 hover:bg-sand-200/60 transition">
-          切換詳細提醒顯示
-        </button>
-      </div>
-
-      <!-- 付款方式色塊圖例 -->
-      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-sand-200/80 text-xs">
-        <span class="font-bold text-volcano-900 mr-1">乘車付款標籤：</span>
-        <span class="inline-flex items-center px-2.5 py-1 rounded-full font-semibold bg-emerald-100 text-emerald-900 border border-emerald-300">⭕ 可刷 IC 卡</span>
-        <span class="inline-flex items-center px-2.5 py-1 rounded-full font-semibold bg-sky-100 text-sky-900 border border-sky-300">🎫 需買紙本票 / 一日券</span>
-        <span class="inline-flex items-center px-2.5 py-1 rounded-full font-semibold bg-amber-100 text-amber-950 border border-amber-300">💴 現金</span>
-        <span class="inline-flex items-center px-2.5 py-1 rounded-full font-semibold bg-indigo-100 text-indigo-900 border border-indigo-300">💳 感應式信用卡 / 付現</span>
+        <div class="bg-amber-50 border border-amber-200/80 rounded-2xl p-3.5">
+          <div class="font-bold text-amber-950">💴 建議備現金</div>
+          <p class="text-volcano-800 mt-1 leading-relaxed">霧島山區巴士、南阿蘇鐵道、高森町民巴士（¥200）與部分小站／計程車建議備妥日圓現金與零錢。</p>
+        </div>
+        <div class="bg-indigo-50 border border-indigo-200/80 rounded-2xl p-3.5">
+          <div class="font-bold text-indigo-900">💳 感應式信用卡 / IC 卡</div>
+          <p class="text-volcano-800 mt-1 leading-relaxed">櫻島渡輪（下船付款約 ¥250）、熊本空港利木津巴士與部分市區交通可刷感應卡或 IC 卡。</p>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200/80 rounded-2xl p-3.5">
+          <div class="font-bold text-emerald-900">⭕ 鹿兒島市電與部分路段</div>
+          <p class="text-volcano-800 mt-1 leading-relaxed">鹿兒島市電可使用 IC 卡或現金；11 月下旬約 17:15 日落，山區與轉乘請留意時間。</p>
+        </div>
       </div>
     </section>
 
@@ -180,89 +167,64 @@
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-terracotta-600 text-white">DAY 1</span>
             <span class="text-sm font-semibold text-terracotta-700">2027/11/18（四）</span>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-moss-600/15 text-moss-800">宿：Kirishima Kokusai Hotel（第1晚）</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-moss-600/15 text-moss-800">宿：霧島・丸尾溫泉（連住 2 晚第 1 晚）</span>
           </div>
-          <h2 class="text-xl sm:text-2xl font-bold text-volcano-900 mt-1.5">台北 → 鹿兒島機場（11:00 抵）→ 丸尾溫泉</h2>
+          <h2 class="text-xl sm:text-2xl font-bold text-volcano-900 mt-1.5">台北 → 鹿兒島機場 → 霧島・丸尾溫泉</h2>
         </div>
         <div class="text-xs sm:text-sm font-semibold text-moss-800 bg-sand-100 px-3 py-2 rounded-xl self-start sm:self-auto">
-          預估交通：¥1,500 / 人（霧島一日券）
+          預估交通：約 ¥1,500 / 人
         </div>
       </div>
 
       <div class="mt-5 space-y-5">
         <div class="timeline-item relative pl-7 timeline-line">
-          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-terracotta-600 ring-4 ring-terracotta-500/15"></span>
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs sm:text-sm font-bold text-terracotta-700">11:00 抵達鹿兒島機場 ➔ 12:30 霧島神宮アクセスバス往丸尾①（13:00 到）</span>
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-900 border border-sky-300">🎫 12:30 / 14:30 班次僅限一日券 ¥1,500</span>
-          </div>
-          <p class="text-sm text-volcano-800 mt-1.5 leading-relaxed">
-            <strong>11:00</strong> 抵達鹿兒島機場，入境領行李後於機場巴士櫃檯／售票機購買「霧島のったりおりたりマイプラン」一日券（<strong>¥1,500</strong>），至 <strong>9 號站牌</strong>搭乘 <strong>12:30</strong> 霧島神宮アクセスバス，<strong>13:00</strong> 抵達「丸尾①」（比原本早 2 小時！若班機延誤備案為 <strong>14:30 → 15:00</strong>；此接駁路線只能用一日券，不是抽整理券投現）。
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-moss-700 ring-4 ring-moss-700/15"></span>
+          <div class="text-xs sm:text-sm font-bold text-moss-800">上午｜台北出發 ➔ 抵達鹿兒島機場</div>
+          <p class="text-sm text-volcano-800 mt-1 leading-relaxed">
+            由台北搭乘航班前往鹿兒島機場，入境通關後前往機場巴士站牌搭乘前往霧島溫泉方向的路線巴士。
           </p>
-          <div class="mt-2 flex flex-wrap gap-2">
+          <div class="mt-2">
             <a href="https://www.google.com/maps/search/?api=1&query=Kagoshima+Airport" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
               📍 鹿兒島機場地圖
             </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Maruo+Onsen+Kirishima" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
-              📍 丸尾溫泉地圖
-            </a>
           </div>
         </div>
 
         <div class="timeline-item relative pl-7 timeline-line">
-          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-moss-600 ring-4 ring-moss-600/15"></span>
-          <div class="text-xs sm:text-sm font-bold text-moss-800">13:00 - 16:30｜寄行李 ➔ 下午充裕時段二選一（丸尾散步 或 加碼霧島神宮）</div>
-          <p class="text-sm text-volcano-800 mt-1 leading-relaxed">
-            先至 <strong>Kirishima Kokusai Hotel</strong> 寄放行李，下午有整整 3.5 小時可彈性二選一：<br />
-- <strong>路線 1（悠閒泡湯版）</strong>：逛【霧島溫泉市場】（溫泉蒸點心、黑豬肉包、烤地瓜，停留 45–60 分鐘）、【丸尾瀑布】與足湯散步，15:00 後辦入住先泡一場下午湯。<br />
-- <strong>路線 2（加碼霧島神宮版）</strong>：憑同一張 ¥1,500 一日券免費搭乘 <strong>13:00 或 15:00</strong> 同路線巴士往【霧島神宮】（車程 15 分），參拜後搭 <strong>16:21</strong> 霧島神宮發車（<strong>16:36</strong> 抵丸尾②）回飯店。
-          </p>
-          <div class="mt-2 flex flex-wrap gap-2">
-            <a href="https://www.google.com/maps/search/?api=1&query=Kirishima+Onsen+Market" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
-              📍 霧島溫泉市場地圖
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Maruo+Falls+Kirishima" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
-              📍 丸尾瀑布地圖
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Kirishima+Jingu+Shrine" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
-              📍 霧島神宮地圖
-            </a>
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-amber-600 ring-4 ring-amber-500/15"></span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs sm:text-sm font-bold text-amber-900">12:30 鹿兒島機場發車 ➔ 丸尾①站（霧島溫泉）</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-950 border border-amber-300">🎫 霧島一日券 ¥1,500 / 現金</span>
           </div>
-        </div>
-
-        <div class="timeline-item relative pl-7 timeline-line">
-          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-volcano-800 ring-4 ring-volcano-800/15"></span>
-          <div class="text-xs sm:text-sm font-bold text-volcano-900">17:30 - 20:30｜晚餐、泡溫泉與整理隔日登山裝備</div>
-          <p class="text-sm text-volcano-800 mt-1 leading-relaxed">
-            入住 <strong>Kirishima Kokusai Hotel</strong>，於超商備妥隔日登山行動糧與飲水，早點休息。
+          <p class="text-sm text-volcano-800 mt-1.5 leading-relaxed">
+            搭乘 <strong>12:30</strong> 巴士前往霧島溫泉區「丸尾①」站下車，辦理入住或寄放行李後，步行探索丸尾溫泉街、硫磺氣味與周邊步道，晚上享受天然溫泉舒緩旅途疲勞。
           </p>
           <div class="mt-2">
-            <a href="https://www.google.com/maps/search/?api=1&query=Kirishima+Kokusai+Hotel" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
-              📍 Kirishima Kokusai Hotel 地圖
+            <a href="https://www.google.com/maps/search/?api=1&query=Maruo+Onsen+Kirishima" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 丸尾溫泉地圖
             </a>
           </div>
         </div>
       </div>
 
       <div class="detail-note mt-4 bg-amber-50/90 border border-amber-200/80 rounded-2xl p-3.5 text-xs sm:text-sm text-volcano-900">
-        <strong>班次與票種提醒：</strong>霧島神宮アクセスバス（12:30 / 14:30 機場發）限定使用一日券 ¥1,500，不是抽整理券投現；16:35 與末班 17:40 為一般路線巴士。
+        <strong>山區保暖與天色提醒：</strong>11 月下旬霧島山區氣溫較低，約 17:15 天色漸暗；抵達後可先確認隔日前往蝦野高原的巴士乘車位置與首班時間。
       </div>
 
-      <!-- Day 1 當日平價美食前三名 -->
       <div class="mt-5 pt-4 border-t border-sand-200/90">
         <div class="flex items-center justify-between flex-wrap gap-2 mb-2.5">
-          <h3 class="text-sm font-bold text-volcano-900">🍽️ Day 1 當日平價美食前三名（霧島溫泉・丸尾周邊）</h3>
-          <span class="text-[11px] font-semibold text-moss-800 bg-sand-100 px-2.5 py-0.5 rounded-full">預算友善・順路補給</span>
+          <h3 class="text-sm font-bold text-volcano-900">🍽️ Day 1 當日平價美食前三名（霧島・丸尾周邊）</h3>
+          <span class="text-[11px] font-semibold text-moss-800 bg-sand-100 px-2.5 py-0.5 rounded-full">丸尾溫泉周邊・順路用餐</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
           <div class="bg-sand-50 border border-sand-200 rounded-xl p-3 flex flex-col justify-between space-y-2">
             <div>
               <div class="flex items-center justify-between gap-1">
                 <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500 text-white">第 1 名</span>
-                <span class="text-xs font-bold text-moss-800">約 ¥500–¥1,200</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥800–¥1,500</span>
               </div>
               <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">霧島溫泉市場</div>
-              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">溫泉蒸蛋、黑豬肉包與烤地瓜，抵達丸尾後最快、最平價的輕食補給。</p>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">丸尾溫泉區人氣覓食點，可品嚐溫泉蛋、在地小吃與簡餐，也能順便採買隔日登山行動糧。</p>
             </div>
             <a href="https://www.google.com/maps/search/?api=1&query=%E9%9C%A7%E5%B3%B6%E6%B8%A9%E6%B3%89%E5%B8%82%E5%A0%B4" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
               📍 Google Maps 搜尋
@@ -272,12 +234,12 @@
             <div>
               <div class="flex items-center justify-between gap-1">
                 <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-stone-600 text-white">第 2 名</span>
-                <span class="text-xs font-bold text-moss-800">約 ¥1,100 起</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥1,000–¥1,800</span>
               </div>
               <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">Gamakoan</div>
-              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">地頭雞蕎麥麵與手打麵食，口味相對清爽，適合不想吃太重鹹油膩時。</p>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">霧島山區特色餐館，餐點份量實在、氛圍樸實，適合午後或晚餐暖胃。</p>
             </div>
-            <a href="https://www.google.com/maps/search/?api=1&query=Gamakoan%20%E9%9C%A7%E5%B3%B6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+            <a href="https://www.google.com/maps/search/?api=1&query=Gamakoan%20Kirishima" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
               📍 Google Maps 搜尋
             </a>
           </div>
@@ -285,12 +247,12 @@
             <div>
               <div class="flex items-center justify-between gap-1">
                 <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-terracotta-600 text-white">第 3 名</span>
-                <span class="text-xs font-bold text-moss-800">約 ¥1,200–¥2,200</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥1,000–¥1,900</span>
               </div>
               <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">黑豬之館</div>
-              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">黑豬炸豬排丼與定食料理，霧島一帶人氣餐館，順路用餐選擇。</p>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">鹿兒島代表性黑豬料理食堂，提供定食與炸物選擇，可請店家酌量調整醬汁鹹度。</p>
             </div>
-            <a href="https://www.google.com/maps/search/?api=1&query=%E9%BB%92%E7%8C%AA%E4%B9%8B%E9%A4%A8%20%E9%9C%A7%E5%B3%B6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+            <a href="https://www.google.com/maps/search/?api=1&query=%E9%BB%92%E8%B1%9A%E4%B9%8B%E9%A4%A8%20%E9%9C%A7%E5%B3%B6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
               📍 Google Maps 搜尋
             </a>
           </div>
@@ -307,9 +269,9 @@
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-terracotta-600 text-white">DAY 2</span>
             <span class="text-sm font-semibold text-terracotta-700">2027/11/19（五）</span>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-moss-600/15 text-moss-800">宿：Kirishima Kokusai Hotel（第2晚・連住）</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-moss-600/15 text-moss-800">宿：霧島・丸尾溫泉（連住第 2 晚）</span>
           </div>
-          <h2 class="text-xl sm:text-2xl font-bold text-volcano-900 mt-1.5">韓國岳 – 大浪池火山健行</h2>
+          <h2 class="text-xl sm:text-2xl font-bold text-volcano-900 mt-1.5">韓國岳（1,700m）＆ 大浪池火山健行</h2>
         </div>
         <div class="text-xs sm:text-sm font-semibold text-moss-800 bg-sand-100 px-3 py-2 rounded-xl self-start sm:self-auto">
           預估交通：約 ¥1,200 / 人
@@ -318,69 +280,61 @@
 
       <div class="mt-5 space-y-5">
         <div class="timeline-item relative pl-7 timeline-line">
-          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-terracotta-600 ring-4 ring-terracotta-500/15"></span>
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-amber-600 ring-4 ring-amber-500/15"></span>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs sm:text-sm font-bold text-terracotta-700">08:31 丸尾溫泉⑤搭首班霧島連山周遊巴士 ➔ 08:56 蝦野高原 ➔ 約 09:10 起登</span>
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-950 border border-amber-300">💴 現金先備</span>
+            <span class="text-xs sm:text-sm font-bold text-amber-900">08:31 丸尾⑤搭巴士 ➔ 蝦野高原登山口</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-950 border border-amber-300">💴 建議備現金</span>
           </div>
           <p class="text-sm text-volcano-800 mt-1.5 leading-relaxed">
-            <strong>07:00 - 08:15</strong> 早餐並至「丸尾溫泉⑤」站牌排隊；<strong>08:31</strong> 搭霧島連山周遊巴士（首班車，<strong>只收現金</strong>），<strong>08:56</strong> 抵達蝦野高原，約 <strong>09:10</strong> 起登韓國岳。
+            搭乘 <strong>08:31</strong> 由「丸尾⑤」出發的巴士前往蝦野高原登山口，展開霧島連峰火山健行。
           </p>
           <div class="mt-2 flex flex-wrap gap-2">
-            <a href="https://www.google.com/maps/search/?api=1&query=Ebino+Plateau+Kirishima" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
-              📍 蝦野高原地圖
+            <a href="https://www.google.com/maps/search/?api=1&query=Karakuni-dake+Trailhead+Ebino" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 韓國岳登山口地圖
             </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Mount+Karakuni" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
-              📍 韓國岳地圖
-            </a>
-          </div>
-        </div>
-
-        <div class="timeline-item relative pl-7 timeline-line">
-          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-terracotta-700 ring-4 ring-terracotta-500/20"></span>
-          <div class="text-xs sm:text-sm font-bold text-terracotta-700">停損點｜11:30 韓國岳山頂・13:30 大浪池休憩所・末班 16:00／16:06</div>
-          <p class="text-sm text-volcano-800 mt-1 leading-relaxed">
-- <strong>停損點 ①</strong>：<strong>11:30 前</strong>沒離開韓國岳山頂就不走完整環形，改原路折返蝦野高原。<br />
-- <strong>停損點 ②</strong>：<strong>13:30 前</strong>沒離開大浪池休憩所就直接下「大浪池登山口」，不繞池半圈。<br />
-- <strong>末班巴士</strong>：蝦野高原發 <strong>16:00</strong>、大浪池登山口發 <strong>16:06</strong>（<strong>只收現金</strong>），約 16:25 返抵丸尾。
-          </p>
-          <div class="mt-2 flex flex-wrap gap-2">
-            <a href="https://www.google.com/maps/search/?api=1&query=Lake+Onami+Kirishima" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+            <a href="https://www.google.com/maps/search/?api=1&query=Onami-ike+Pond+Kirishima" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
               📍 大浪池地圖
             </a>
           </div>
         </div>
 
         <div class="timeline-item relative pl-7 timeline-line">
-          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-volcano-800 ring-4 ring-volcano-800/15"></span>
-          <div class="text-xs sm:text-sm font-bold text-volcano-900">16:30 - 20:30｜回丸尾泡湯舒緩 ➔ 連住同飯店</div>
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-terracotta-600 ring-4 ring-terracotta-500/15"></span>
+          <div class="text-xs sm:text-sm font-bold text-terracotta-700">上午至下午｜攀登【韓國岳 1,700m】＆ 走訪【大浪池】</div>
           <p class="text-sm text-volcano-800 mt-1 leading-relaxed">
-            返回 <strong>Kirishima Kokusai Hotel</strong> 泡湯放鬆雙腿，連住同飯店。
+            沿碎石與火山岩稜線攀登霧島最高峰【韓國岳（1,700m）】，俯瞰火山口與霧島連峰；視體力與時間銜接【大浪池】火山口湖步道，欣賞秋末山林與湖景。
+          </p>
+        </div>
+
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-moss-700 ring-4 ring-moss-700/15"></span>
+          <div class="text-xs sm:text-sm font-bold text-moss-800">16:00 / 16:06 前搭末班巴士下山 ➔ 返丸尾溫泉泡湯</div>
+          <p class="text-sm text-volcano-800 mt-1 leading-relaxed">
+            務必掌握下山時間，搭乘 <strong>16:00 / 16:06</strong> 末班方向巴士返回丸尾溫泉，回飯店泡湯恢復體力。
           </p>
         </div>
       </div>
 
-      <div class="detail-note mt-4 bg-red-50/90 border border-red-200/80 rounded-2xl p-3.5 text-xs sm:text-sm text-volcano-900">
-        <strong>停損與末班車提醒：</strong>高海拔陣風強、日落早，務必嚴守 11:30 韓國岳山頂與 13:30 大浪池休憩所停損點，並備妥現金搭 16:00 / 16:06 末班巴士。
+      <div class="detail-note mt-4 bg-rose-50/90 border border-rose-200/80 rounded-2xl p-3.5 text-xs sm:text-sm text-volcano-900">
+        <strong>登山安全與停損點：</strong>① 11 月下旬韓國岳山頂風大且氣溫低，務必攜帶防風外套、保暖層、手套與充足飲水；② 若遇濃霧、強風或下雨，請以安全為先並提早下山，切勿錯過 16:00 / 16:06 末班巴士。
       </div>
 
-      <!-- Day 2 當日平價美食前三名 -->
       <div class="mt-5 pt-4 border-t border-sand-200/90">
         <div class="flex items-center justify-between flex-wrap gap-2 mb-2.5">
-          <h3 class="text-sm font-bold text-volcano-900">🍽️ Day 2 當日平價美食前三名（霧島健行・丸尾溫泉周邊）</h3>
-          <span class="text-[11px] font-semibold text-moss-800 bg-sand-100 px-2.5 py-0.5 rounded-full">暖身補給・平價實惠</span>
+          <h3 class="text-sm font-bold text-volcano-900">🍽️ Day 2 當日平價美食前三名（丸尾・霧島溫泉周邊）</h3>
+          <span class="text-[11px] font-semibold text-moss-800 bg-sand-100 px-2.5 py-0.5 rounded-full">健行後補給・溫泉晚餐</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
           <div class="bg-sand-50 border border-sand-200 rounded-xl p-3 flex flex-col justify-between space-y-2">
             <div>
               <div class="flex items-center justify-between gap-1">
                 <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500 text-white">第 1 名</span>
-                <span class="text-xs font-bold text-moss-800">約 ¥1,000–¥1,800</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥900–¥1,600</span>
               </div>
-              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">丸尾溫泉周邊食堂／簡餐</div>
-              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">定食、咖哩與烏龍麵，下山回丸尾後不用再跑遠，快速補充熱量。</p>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">丸尾溫泉周邊食堂</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">下山回到丸尾後步行可達，熱湯與定食出餐快，適合健行後補充熱量。</p>
             </div>
-            <a href="https://www.google.com/maps/search/?api=1&query=%E4%B8%B8%E5%B0%BE%E6%B8%A9%E6%B3%89%20%E9%A3%9F%E5%A0%82%20%E9%B9%BF%E5%85%90%E5%B3%B6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+            <a href="https://www.google.com/maps/search/?api=1&query=%E4%B8%B8%E5%B0%BE%E6%B8%A9%E6%B3%89%20%E9%A3%9F%E5%A0%82" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
               📍 Google Maps 搜尋
             </a>
           </div>
@@ -388,10 +342,10 @@
             <div>
               <div class="flex items-center justify-between gap-1">
                 <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-stone-600 text-white">第 2 名</span>
-                <span class="text-xs font-bold text-moss-800">約 ¥500–¥1,200</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥800–¥1,500</span>
               </div>
               <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">霧島溫泉市場</div>
-              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">溫泉蛋與在地小點，健行後想吃點輕食或等晚餐前的墊胃點心。</p>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">輕鬆採買點心、飲料與在地小吃，晚上回房或泡湯後補充能量很方便。</p>
             </div>
             <a href="https://www.google.com/maps/search/?api=1&query=%E9%9C%A7%E5%B3%B6%E6%B8%A9%E6%B3%89%E5%B8%82%E5%A0%B4" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
               📍 Google Maps 搜尋
@@ -401,12 +355,12 @@
             <div>
               <div class="flex items-center justify-between gap-1">
                 <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-terracotta-600 text-white">第 3 名</span>
-                <span class="text-xs font-bold text-moss-800">約 ¥1,100–¥2,000</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥900–¥1,700</span>
               </div>
-              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">霧島神宮周邊蕎麥麵／定食店</div>
-              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">清爽麵食或定食選擇，適合想吃熱湯麵或搭配少鹽口味調整。</p>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">霧島神宮周邊蕎麥麵／定食</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">清爽麵食與家常定食，適合登山後想吃清爽熱食的口味。</p>
             </div>
-            <a href="https://www.google.com/maps/search/?api=1&query=%E9%9C%A7%E5%B3%B6%E7%A5%9E%E5%AE%AE%20%E8%95%8E%E9%BA%A6%E9%BA%B5%20%E6%9C%AC%E5%B1%85%E9%BA%A5" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+            <a href="https://www.google.com/maps/search/?api=1&query=%E9%9C%A7%E5%B3%B6%E7%A5%9E%E5%AE%AE%20%E3%81%9D%E3%81%B0%20%E5%AE%9A%E9%A3%9F" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
               📍 Google Maps 搜尋
             </a>
           </div>
@@ -423,59 +377,35 @@
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-terracotta-600 text-white">DAY 3</span>
             <span class="text-sm font-semibold text-terracotta-700">2027/11/20（六）</span>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-moss-600/15 text-moss-800">宿：鹿兒島市區（1 晚）</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-moss-600/15 text-moss-800">宿：鹿兒島市區</span>
           </div>
-          <h2 class="text-xl sm:text-2xl font-bold text-volcano-900 mt-1.5">丸尾 → 國分 → 鹿兒島神宮 → 鹿兒島城（鶴丸城跡）</h2>
+          <h2 class="text-xl sm:text-2xl font-bold text-volcano-900 mt-1.5">丸尾 → 國分／隼人 → 特急きりしま 7 號 → 鹿兒島市區</h2>
         </div>
         <div class="text-xs sm:text-sm font-semibold text-moss-800 bg-sand-100 px-3 py-2 rounded-xl self-start sm:self-auto">
-          預估交通：約 ¥3,000 / 人（含市電）
+          預估交通：約 ¥3,000–¥3,530 / 人
         </div>
       </div>
 
       <div class="mt-5 space-y-5">
         <div class="timeline-item relative pl-7 timeline-line">
-          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-terracotta-600 ring-4 ring-terracotta-500/15"></span>
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-amber-600 ring-4 ring-amber-500/15"></span>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs sm:text-sm font-bold text-terracotta-700">08:58 丸尾③搭巴士 ➔ 09:52 到國分站（約 ¥1,170）</span>
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-950 border border-amber-300">💴 現金</span>
+            <span class="text-xs sm:text-sm font-bold text-amber-900">上午｜丸尾搭巴士往國分 ➔ 09:59 國分發車 ➔ 10:02 抵隼人</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-950 border border-amber-300">💴 巴士備現金</span>
           </div>
           <p class="text-sm text-volcano-800 mt-1.5 leading-relaxed">
-            <strong>08:58</strong> 於「丸尾③」搭路線巴士，<strong>09:52</strong> 抵達國分站，車資約 <strong>¥1,170</strong>（付現）。
+            退房後自丸尾搭路線巴士前往國分方向，銜接 JR 區間列車（<strong>09:59</strong> 國分開 ➔ <strong>10:02</strong> 抵隼人站）。
           </p>
-          <div class="mt-2">
-            <a href="https://www.google.com/maps/search/?api=1&query=Kokubu+Station+Kirishima" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
-              📍 國分站地圖
-            </a>
-          </div>
-        </div>
-
-        <div class="timeline-item relative pl-7 timeline-line">
-          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-emerald-600 ring-4 ring-emerald-500/15"></span>
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs sm:text-sm font-bold text-emerald-900">09:59 JR 日豐本線 ➔ 10:02 隼人（約 ¥230；備案 10:36→10:40）➔ 鹿兒島神宮</span>
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900 border border-emerald-300">⭕ 可刷 IC</span>
-          </div>
-          <p class="text-sm text-volcano-800 mt-1.5 leading-relaxed">
-            <strong>09:59</strong> 搭 JR 日豐本線普通車，<strong>10:02</strong> 到隼人站，約 <strong>¥230</strong>（可刷 IC；備案 <strong>10:36→10:40</strong>）。大行李可寄放隼人站置物櫃，步行約 15 分鐘去【鹿兒島神宮】，實際停留約 70 分鐘，<strong>11:30</strong> 離開回隼人站。
-          </p>
-          <div class="mt-2 flex flex-wrap gap-2">
-            <a href="https://www.google.com/maps/search/?api=1&query=Hayato+Station+Kirishima" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
-              📍 隼人站地圖
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Kagoshima+Jingu+Shrine" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
-              📍 鹿兒島神宮地圖
-            </a>
-          </div>
         </div>
 
         <div class="timeline-item relative pl-7 timeline-line">
           <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-sky-600 ring-4 ring-sky-500/15"></span>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs sm:text-sm font-bold text-sky-900">11:56 特急きりしま 7 號 ➔ 12:27 鹿兒島中央（自由席約 ¥1,260 / 指定席約 ¥1,790）➔ 黑豚午餐</span>
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-900 border border-sky-300">🎫 預先買紙本票</span>
+            <span class="text-xs sm:text-sm font-bold text-sky-900">11:56 隼人搭「特急きりしま 7 號」➔ 12:27 抵鹿兒島中央站</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-900 border border-sky-300">🎫 須買紙本票</span>
           </div>
           <p class="text-sm text-volcano-800 mt-1.5 leading-relaxed">
-            <strong>11:56</strong> 搭特急きりしま 7 號，<strong>12:27</strong> 抵達鹿兒島中央站（自由席約 <strong>¥1,260</strong>／指定席通常期約 <strong>¥1,790</strong>）。<strong>12:27–14:00</strong> 於鹿兒島中央站周邊享用黑豚炸豬排午餐。
+            於隼人站搭乘 <strong>11:56</strong> 特急「きりしま 7 號」，<strong>12:27</strong> 抵達鹿兒島中央站；先至飯店寄放行李後展開市區行程。
           </p>
           <div class="mt-2">
             <a href="https://www.google.com/maps/search/?api=1&query=Kagoshima-Chuo+Station" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
@@ -485,40 +415,37 @@
         </div>
 
         <div class="timeline-item relative pl-7 timeline-line">
-          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-volcano-800 ring-4 ring-volcano-800/15"></span>
-          <div class="text-xs sm:text-sm font-bold text-volcano-900">14:30 - 17:00｜鹿兒島城（鶴丸城跡）與市區散策 ➔ 宿鹿兒島市區</div>
-          <p class="text-sm text-volcano-800 mt-1 leading-relaxed">
-            下午前往鹿兒島市區飯店寄放行李，走訪【鹿兒島城（鶴丸城跡）】石垣、御樓門與周邊文化散步區，晚間於市區用餐並入住鹿兒島（1 晚）。
-          </p>
-          <div class="mt-2">
-            <a href="https://www.google.com/maps/search/?api=1&query=Kagoshima+Castle+Tsurumaru+Castle" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
-              📍 鹿兒島城地圖
-            </a>
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-moss-600 ring-4 ring-moss-600/15"></span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs sm:text-sm font-bold text-moss-800">下午至晚間｜鹿兒島市區散步・城山公園／天文館 ➔ 宿鹿兒島市區</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900 border border-emerald-300">⭕ 鹿兒島市電</span>
           </div>
+          <p class="text-sm text-volcano-800 mt-1.5 leading-relaxed">
+            利用鹿兒島市電與步行串聯市區景點、城山公園展望台或天文館商圈，傍晚遠眺櫻島輪廓並於市區享用晚餐。
+          </p>
         </div>
       </div>
 
       <div class="detail-note mt-4 bg-amber-50/90 border border-amber-200/80 rounded-2xl p-3.5 text-xs sm:text-sm text-volcano-900">
-        <strong>行李與銜接提醒：</strong>隼人站置物櫃數量有限，建議一到站先寄放；特急きりしま建議於售票機購買紙本車票，並留意 11 月下旬約 17:15 日落時間。
+        <strong>轉乘提醒：</strong>隼人站轉搭特急「きりしま 7 號」請先備妥紙本車票，並留意 2027 年 3 月 JR 九州改點後的實際發車時間。
       </div>
 
-      <!-- Day 3 當日平價美食前三名 -->
       <div class="mt-5 pt-4 border-t border-sand-200/90">
         <div class="flex items-center justify-between flex-wrap gap-2 mb-2.5">
-          <h3 class="text-sm font-bold text-volcano-900">🍽️ Day 3 當日平價美食前三名（鹿兒島中央・鹿兒島市區）</h3>
-          <span class="text-[11px] font-semibold text-moss-800 bg-sand-100 px-2.5 py-0.5 rounded-full">順路用餐・CP值高</span>
+          <h3 class="text-sm font-bold text-volcano-900">🍽️ Day 3 當日平價美食前三名（鹿兒島市區）</h3>
+          <span class="text-[11px] font-semibold text-moss-800 bg-sand-100 px-2.5 py-0.5 rounded-full">鹿兒島市區・午晚餐精選</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
           <div class="bg-sand-50 border border-sand-200 rounded-xl p-3 flex flex-col justify-between space-y-2">
             <div>
               <div class="flex items-center justify-between gap-1">
                 <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500 text-white">第 1 名</span>
-                <span class="text-xs font-bold text-moss-800">約 ¥1,500–¥2,500</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥1,200–¥2,000</span>
               </div>
-              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">黑勝亭（Kurokatsutei）</div>
-              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">鹿兒島中央站周邊黑豚炸豬排人氣店，中午抵達後直接用餐最順。</p>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">黑勝亭</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">鹿兒島知名黑豬炸豬排店，外酥內嫩、CP 值高，建議避開尖峰時段排隊。</p>
             </div>
-            <a href="https://www.google.com/maps/search/?api=1&query=%E9%BB%92%E5%8B%9D%E4%BA%AD%20%E9%B9%BF%E5%85%90%E5%B3%B6%E4%B8%AD%E5%A4%AE" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+            <a href="https://www.google.com/maps/search/?api=1&query=%E9%BB%92%E5%8B%9D%E4%BA%AD%20%E9%B9%BF%E5%85%90%E5%B3%B6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
               📍 Google Maps 搜尋
             </a>
           </div>
@@ -528,10 +455,10 @@
                 <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-stone-600 text-white">第 2 名</span>
                 <span class="text-xs font-bold text-moss-800">約 ¥900–¥1,500</span>
               </div>
-              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">鹿兒島中央站／天文館平價拉麵・食堂</div>
-              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">晚餐選擇多且出餐快，逛完鹿兒島城後散步或搭市電即達。</p>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">中央站／天文館拉麵・食堂</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">鹿兒島拉麵湯頭醇厚，搭配蔬菜或叉燒選擇多，適合晚餐或宵夜前快速用餐。</p>
             </div>
-            <a href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E6%96%87%E9%A4%A8%20%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%20%E9%B9%BF%E5%85%90%E5%B3%B6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+            <a href="https://www.google.com/maps/search/?api=1&query=%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%20%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
               📍 Google Maps 搜尋
             </a>
           </div>
@@ -541,8 +468,8 @@
                 <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-terracotta-600 text-white">第 3 名</span>
                 <span class="text-xs font-bold text-moss-800">約 ¥1,000–¥1,800</span>
               </div>
-              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">鹿兒島市區定食／蕎麥麵店</div>
-              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">適合想吃清爽家常定食或控制鹹度與份量的夜晚。</p>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">鹿兒島市區定食／蕎麥麵</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">提供魚類、蔬菜與蕎麥麵定食，口味相對溫和，方便依當日胃口調整。</p>
             </div>
             <a href="https://www.google.com/maps/search/?api=1&query=%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%20%E5%AE%9A%E9%A3%9F" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
               📍 Google Maps 搜尋
@@ -561,12 +488,12 @@
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-terracotta-600 text-white">DAY 4</span>
             <span class="text-sm font-semibold text-terracotta-700">2027/11/21（日）</span>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-moss-600/15 text-moss-800">宿：熊本市區（連住第 1 晚）</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-moss-600/15 text-moss-800">宿：熊本市區（連住 3 晚第 1 晚）</span>
           </div>
-          <h2 class="text-xl sm:text-2xl font-bold text-volcano-900 mt-1.5">鹿兒島港 ⇄ 櫻島 → 傍晚九州新幹線回熊本</h2>
+          <h2 class="text-xl sm:text-2xl font-bold text-volcano-900 mt-1.5">櫻島渡輪往返 → 九州新幹線 → 熊本市區</h2>
         </div>
         <div class="text-xs sm:text-sm font-semibold text-moss-800 bg-sand-100 px-3 py-2 rounded-xl self-start sm:self-auto">
-          預估交通：渡輪約 ¥250 + 新幹線約 ¥7,440–¥7,970
+          預估交通：約 ¥7,690–¥8,220 / 人
         </div>
       </div>
 
@@ -574,7 +501,7 @@
         <div class="timeline-item relative pl-7 timeline-line">
           <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-indigo-600 ring-4 ring-indigo-500/15"></span>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs sm:text-sm font-bold text-indigo-900">07:30 - 08:45｜退房寄行李 → 08:30 櫻島渡輪往櫻島港（約 15 分鐘）</span>
+            <span class="text-xs sm:text-sm font-bold text-indigo-900">上午｜退房寄行李 → 08:30 櫻島渡輪往櫻島港（約 15 分鐘）</span>
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-900 border border-indigo-300">💳 感應式信用卡 / IC 卡 / 付現（下船付款）</span>
           </div>
           <p class="text-sm text-volcano-800 mt-1.5 leading-relaxed">
@@ -624,7 +551,6 @@
         <strong>新幹線與行李提醒：</strong>九州新幹線無法僅靠 IC 卡餘額直接進出站，請於車站售票機或窗口購買紙本車票；11 月下旬約 17:15 日落，建議傍晚前完成入城與飯店入住。
       </div>
 
-      <!-- Day 4 當日平價美食前三名 -->
       <div class="mt-5 pt-4 border-t border-sand-200/90">
         <div class="flex items-center justify-between flex-wrap gap-2 mb-2.5">
           <h3 class="text-sm font-bold text-volcano-900">🍽️ Day 4 當日平價美食前三名（鹿兒島中午・熊本市區晚餐）</h3>
@@ -675,7 +601,7 @@
     </article>
 
     <!-- ========================================================= -->
-    <!-- DAY 5（阿蘇火口開放／火口關閉雙軌切換） -->
+    <!-- DAY 5（07:49 熊本出發 → 阿蘇山上／古坊中 → 皿山迂迴 → 南岳急登 → 中岳 1,506m 來回・維持火口關閉備案） -->
     <!-- ========================================================= -->
     <article id="day-5" class="bg-white border border-sand-200 rounded-3xl p-5 sm:p-7 shadow-sm scroll-mt-16">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-sand-100">
@@ -685,132 +611,144 @@
             <span class="text-sm font-semibold text-terracotta-700">2027/11/22（一）</span>
             <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-moss-600/15 text-moss-800">宿：熊本市區（連住第 2 晚）</span>
           </div>
-          <h2 class="text-xl sm:text-2xl font-bold text-volcano-900 mt-1.5">阿蘇火山（火口開放／火口關閉雙軌備案）</h2>
+          <h2 class="text-xl sm:text-2xl font-bold text-volcano-900 mt-1.5">阿蘇中岳（1,506m）來回（經皿山迂迴・南岳急登）</h2>
         </div>
         <div class="text-xs sm:text-sm font-semibold text-moss-800 bg-sand-100 px-3 py-2 rounded-xl self-start sm:self-auto">
-          預估交通：約 ¥4,350–¥5,680 / 人
+          預估交通：約 ¥5,350–¥5,880 / 人
         </div>
       </div>
 
       <!-- 火口狀態切換器 -->
       <div class="mt-4 bg-sand-100 border border-sand-200 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="text-xs sm:text-sm text-volcano-900">
-          <strong class="text-terracotta-700">當日火口管制切換：</strong>依阿蘇火山火口警戒與開放公告切換下方山上午餐與健行路線。
+          <strong class="text-terracotta-700">當日火口管制切換：</strong>07:49 熊本出發、10:15 抵阿蘇山上（經過草千里但不下車），10:30 起登走<strong>皿山迂迴 → 南岳急登 → 中岳 1,506m</strong> 來回。
         </div>
         <div class="inline-flex rounded-xl bg-white p-1 border border-sand-200 self-start sm:self-auto shrink-0">
           <button id="aso-btn-open" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-terracotta-600 text-white transition">
-            情況 A：火口開放
+            情況 A：阿蘇中岳來回（主力）
           </button>
           <button id="aso-btn-closed" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-volcano-800 hover:bg-sand-100 transition">
-            情況 B：火口關閉備案
+            情況 B：火口臨時關閉備案
           </button>
         </div>
       </div>
 
-      <!-- 情況 A -->
+      <!-- 情況 A：阿蘇中岳來回（主力） -->
       <div id="aso-panel-open" class="mt-5 space-y-5">
         <div class="timeline-item relative pl-7 timeline-line">
           <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-sky-600 ring-4 ring-sky-500/15"></span>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs sm:text-sm font-bold text-sky-900">08:25 九州橫斷特急 1 號 ➔ 09:54 阿蘇站 ➔ 10:25 產交巴士（10:51 草千里 / 11:00 山上）</span>
+            <span class="text-xs sm:text-sm font-bold text-sky-900">07:25 飯店出發 ➔ 07:49 熊本 ➔ 08:25 肥後大津，08:36 轉車 ➔ 09:27 阿蘇</span>
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-900 border border-sky-300">🎫 阿蘇 JR 須買紙本票</span>
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-900 border border-indigo-300">💳 產交巴士可刷感應卡/付現</span>
           </div>
           <p class="text-sm text-volcano-800 mt-1.5 leading-relaxed">
-            <strong>08:25</strong> 搭九州橫斷特急 1 號（自由席約 <strong>¥2,050</strong>／指定席約 <strong>¥2,580</strong>），<strong>09:54</strong> 抵阿蘇站；<strong>10:25</strong> 搭產交巴士「阿蘇登山線」（約 <strong>¥1,000</strong>），<strong>10:51</strong> 經草千里、<strong>11:00</strong> 抵阿蘇山上。
+            <strong>07:25</strong> 飯店出發（假設步行到熊本站約 10 分鐘）；搭乘 <strong>07:49</strong> JR 豐肥本線自熊本出發，<strong>08:25</strong> 抵肥後大津，<strong>08:36</strong> 轉車，<strong>09:27</strong> 抵達阿蘇站（單程約 <strong>¥1,300</strong>）。
           </p>
           <div class="mt-2 flex flex-wrap gap-2">
             <a href="https://www.google.com/maps/search/?api=1&query=Aso+Station+Kumamoto" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
               📍 JR 阿蘇站地圖
             </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Mount+Aso+Nakadake+Crater" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
-              📍 阿蘇中岳火口地圖
+            <a href="https://www.google.com/maps/search/?api=1&query=Aso+Sanjo+Terminal" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 阿蘇山上總站地圖
             </a>
           </div>
         </div>
 
         <div class="timeline-item relative pl-7 timeline-line">
-          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-terracotta-600 ring-4 ring-terracotta-500/15"></span>
-          <div class="text-xs sm:text-sm font-bold text-terracotta-700">11:00 - 13:15｜【情況 A：火口開放】中岳火口與砂千里分開排 ➔ 13:15 回草千里（¥330）</div>
-          <p class="text-sm text-volcano-800 mt-1 leading-relaxed">
-            中岳火口與砂千里分開排隊參觀（火口接駁巴士成人單程 <strong>¥800</strong>），搭山上 <strong>13:15</strong> 巴士於 <strong>13:20</strong> 返回「草千里阿蘇火山博物館前」（車資 <strong>¥330</strong>）。
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-indigo-600 ring-4 ring-indigo-500/15"></span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs sm:text-sm font-bold text-indigo-900">09:40 產交巴士 ➔ 10:15 阿蘇山上（經過草千里但不下車，比原版早 45 分鐘）</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-900 border border-indigo-300">💳 產交巴士可刷感應卡/付現</span>
+          </div>
+          <p class="text-sm text-volcano-800 mt-1.5 leading-relaxed">
+            搭乘 <strong>09:40</strong> 產交巴士上山（單程約 <strong>¥1,000</strong>），<strong>10:15</strong> 抵達阿蘇山上；沿途<strong>經過草千里但不下車</strong>，比原版早 45 分鐘（再早的火車會在阿蘇站等近 2 小時，此班次銜接最順）。
           </p>
-          <div class="mt-2">
-            <a href="https://www.google.com/maps/search/?api=1&query=Kusasenrigahama+Aso" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
-              📍 草千里地圖
+        </div>
+
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-terracotta-600 ring-4 ring-terracotta-500/15"></span>
+          <div class="text-xs sm:text-sm font-bold text-terracotta-700">10:30 起登：阿蘇山上／古坊中 → 皿山迂迴 → 南岳急登 → 中岳（1,506m）來回</div>
+          <p class="text-sm text-volcano-800 mt-1 leading-relaxed">
+            <strong>10:30</strong> 自阿蘇山上／古坊中起登，行經<strong>皿山迂迴</strong>路線，接<strong>南岳急登</strong>攀上<strong>中岳（1,506m）</strong>；約 <strong>13:00–13:15</strong> 抵達山頂，山頂停留最多 <strong>20 分鐘</strong>，<strong>13:35 前</strong>開始下山，約 <strong>15:20</strong> 返回阿蘇山上。
+          </p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <a href="https://www.google.com/maps/search/?api=1&query=Mount+Aso+Nakadake+1506m" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 阿蘇中岳（1,506m）地圖
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Sarayama+Aso" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 皿山周邊地圖
             </a>
           </div>
         </div>
 
         <div class="timeline-item relative pl-7 timeline-line">
           <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-moss-600 ring-4 ring-moss-600/15"></span>
-          <div class="text-xs sm:text-sm font-bold text-moss-800">13:20 - 18:06｜草千里停留約 2 小時 ➔ 15:45 巴士下山 ➔ 16:45 JR 轉乘 18:06 返熊本</div>
+          <div class="text-xs sm:text-sm font-bold text-moss-800">約 15:20 回山上 → 15:40 巴士 ➔ 16:13 阿蘇站 → 16:45 JR 經肥後大津，約 18:06 回熊本</div>
           <p class="text-sm text-volcano-800 mt-1 leading-relaxed">
-            草千里停留約 2 小時用餐與散步；<strong>15:45</strong> 搭產交巴士下山，<strong>16:13</strong> 到阿蘇站；搭 <strong>16:45</strong> JR 豐肥本線（<strong>17:29</strong> 到肥後大津，<strong>17:31</strong> 轉乘，<strong>18:06</strong> 返抵熊本站，單程約 <strong>¥1,300</strong>）。
+            約 <strong>15:20</strong> 回到阿蘇山上，搭乘 <strong>15:40</strong> 產交巴士下山（單程約 <strong>¥1,000</strong>），<strong>16:13</strong> 抵阿蘇站；銜接 <strong>16:45</strong> JR 豐肥本線經肥後大津，約 <strong>18:06</strong> 返抵熊本站（單程約 <strong>¥1,300</strong>）。
           </p>
         </div>
       </div>
 
-      <!-- 情況 B -->
+      <!-- 情況 B：火口臨時關閉備案（維持原備案） -->
       <div id="aso-panel-closed" class="hidden mt-5 space-y-5">
         <div class="timeline-item relative pl-7 timeline-line">
           <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-sky-600 ring-4 ring-sky-500/15"></span>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs sm:text-sm font-bold text-sky-900">08:25 九州橫斷特急 1 號 ➔ 09:54 阿蘇站 ➔ 10:25 產交巴士 ➔ 10:51 抵草千里</span>
+            <span class="text-xs sm:text-sm font-bold text-sky-900">07:25 飯店出發 ➔ 07:49 熊本 ➔ 09:27 阿蘇 ➔ 09:40 產交巴士 ➔ 10:15 阿蘇山上</span>
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-900 border border-sky-300">🎫 阿蘇 JR 須買紙本票</span>
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-900 border border-indigo-300">💳 產交巴士可刷感應卡/付現</span>
           </div>
           <p class="text-sm text-volcano-800 mt-1.5 leading-relaxed">
-            <strong>08:25</strong> 搭九州橫斷特急 1 號抵阿蘇站（09:54），轉 <strong>10:25</strong> 產交巴士，<strong>10:51</strong> 於「草千里阿蘇火山博物館前」下車。
+            同樣於 <strong>07:49</strong> 熊本搭 JR 經肥後大津（08:25 到／08:36 轉車）於 <strong>09:27</strong> 抵阿蘇站，轉 <strong>09:40</strong> 產交巴士於 <strong>10:15</strong> 抵達阿蘇山上（經過草千里但不下車）。
+          </p>
+        </div>
+
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-terracotta-600 ring-4 ring-terracotta-500/15"></span>
+          <div class="text-xs sm:text-sm font-bold text-terracotta-700">10:15 - 15:20｜【火口臨時關閉備案】阿蘇山上展望台・火山博物館或提早下山逛阿蘇站周邊</div>
+          <p class="text-sm text-volcano-800 mt-1 leading-relaxed">
+            若當日因火山氣體或天氣臨時封閉火口，可於阿蘇山上總站周邊展望台眺望中岳噴煙與古火山口地貌，或提早搭中午時段巴士下山至 JR 阿蘇站周邊（道之驛阿蘇、阿蘇神社門前町水基巡禮）悠閒散步午餐。
           </p>
           <div class="mt-2 flex flex-wrap gap-2">
-            <a href="https://www.google.com/maps/search/?api=1&query=Mount+Kishima+Aso" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
-              📍 杵島岳地圖
+            <a href="https://www.google.com/maps/search/?api=1&query=Michi-no-Eki+Aso" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 道之驛阿蘇地圖
             </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Mount+Eboshi+Aso" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
-              📍 烏帽子岳地圖
+            <a href="https://www.google.com/maps/search/?api=1&query=Aso+Shrine+Kumamoto" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 阿蘇神社地圖
             </a>
           </div>
         </div>
 
         <div class="timeline-item relative pl-7 timeline-line">
-          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-terracotta-600 ring-4 ring-terracotta-500/15"></span>
-          <div class="text-xs sm:text-sm font-bold text-terracotta-700">11:00 - 13:15｜【情況 B：火口關閉】改登杵島岳或烏帽子岳＋草千里午餐散步</div>
-          <p class="text-sm text-volcano-800 mt-1 leading-relaxed">
-            中岳火口關閉時，改登<strong>杵島岳</strong>（約 11:00–12:30）或<strong>烏帽子岳</strong>（官方步行約 1 小時 55 分，抓 11:00–13:15），並於草千里用餐與草原散步。
-          </p>
-        </div>
-
-        <div class="timeline-item relative pl-7 timeline-line">
           <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-moss-600 ring-4 ring-moss-600/15"></span>
-          <div class="text-xs sm:text-sm font-bold text-moss-800">15:45 - 18:06｜15:45 草千里搭巴士下山 ➔ 16:45 JR 轉乘 18:06 返熊本</div>
+          <div class="text-xs sm:text-sm font-bold text-moss-800">15:40 巴士 ➔ 16:13 阿蘇站 → 16:45 JR 經肥後大津，約 18:06 回熊本</div>
           <p class="text-sm text-volcano-800 mt-1 leading-relaxed">
-            <strong>15:45</strong> 搭產交巴士下山（16:13 抵阿蘇站），搭 <strong>16:45</strong> JR 豐肥本線（17:29 肥後大津、17:31 轉乘、18:06 返抵熊本站）。
+            搭乘 <strong>15:40</strong> 巴士（<strong>16:13</strong> 抵阿蘇站）銜接 <strong>16:45</strong> JR 豐肥本線經肥後大津，約 <strong>18:06</strong> 返抵熊本站。
           </p>
         </div>
       </div>
 
-      <div class="detail-note mt-4 bg-amber-50/90 border border-amber-200/80 rounded-2xl p-3.5 text-xs sm:text-sm text-volcano-900">
-        <strong>阿蘇乘車提醒：</strong>JR 豐肥本線阿蘇段無法刷 IC 卡進站，務必事先購買紙本票；肥後大津轉乘僅 2 分鐘（17:29 到／17:31 開），請提前走到月台準備換車。
+      <div class="detail-note mt-4 bg-rose-50/90 border border-rose-200/80 rounded-2xl p-3.5 text-xs sm:text-sm text-volcano-900">
+        <strong>阿蘇中岳來回與登山提醒：</strong>① 11 月下旬中岳（1,506m）與南岳稜線風大氣溫低，13:35 前務必開始下山以利 15:20 前返抵山上、接 15:40 巴士；② 建議上山前先在熊本站或阿蘇站買好飯糰、麵包與熱飲帶上山，山頂停留控制在 20 分鐘內；③ 哮喘、心肺敏感者與登山者請出發當日再次核對「阿蘇火山火口規制情報」公告。
       </div>
 
-      <!-- Day 5 當日平價美食前三名 -->
       <div class="mt-5 pt-4 border-t border-sand-200/90">
         <div class="flex items-center justify-between flex-wrap gap-2 mb-2.5">
-          <h3 class="text-sm font-bold text-volcano-900">🍽️ Day 5 當日平價美食前三名（阿蘇草千里・阿蘇站周邊）</h3>
-          <span class="text-[11px] font-semibold text-moss-800 bg-sand-100 px-2.5 py-0.5 rounded-full">山上草原補給・平價實惠</span>
+          <h3 class="text-sm font-bold text-volcano-900">🍽️ Day 5 當日平價美食前三名（阿蘇山上總站・阿蘇站周邊）</h3>
+          <span class="text-[11px] font-semibold text-moss-800 bg-sand-100 px-2.5 py-0.5 rounded-full">登山補給・返熊本晚餐</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
           <div class="bg-sand-50 border border-sand-200 rounded-xl p-3 flex flex-col justify-between space-y-2">
             <div>
               <div class="flex items-center justify-between gap-1">
                 <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500 text-white">第 1 名</span>
-                <span class="text-xs font-bold text-moss-800">約 ¥1,000–¥1,600</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥900–¥1,500</span>
               </div>
-              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">草千里食堂／草千里周邊餐飲</div>
-              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">在草千里旁直接解決午餐，省去往返時間，適合搭配 2 小時草原停留。</p>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">阿蘇山上總站（阿蘇山上ターミナル）簡餐・輕食</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">約 15:20 下山回到山上總站後補充熱飲與輕食，再從容搭 15:40 巴士下山。</p>
             </div>
-            <a href="https://www.google.com/maps/search/?api=1&query=%E8%8D%89%E5%8D%83%E9%87%8C%E9%A3%9F%E5%A0%82%20%E9%98%BF%E8%98%87" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+            <a href="https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E8%98%87%E5%B1%B1%E4%B8%8A%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
               📍 Google Maps 搜尋
             </a>
           </div>
@@ -818,12 +756,12 @@
             <div>
               <div class="flex items-center justify-between gap-1">
                 <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-stone-600 text-white">第 2 名</span>
-                <span class="text-xs font-bold text-moss-800">約 ¥1,200–¥2,200</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥500–¥1,200</span>
               </div>
-              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">Douce Nucca</div>
-              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">草千里周邊人氣餐廳，景觀與餐點兼具，適合想坐下來慢慢休息。</p>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">道之驛阿蘇（道の駅 阿蘇）熟食便當與手作點心</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">就在 JR 阿蘇站旁，09:27 抵阿蘇站後可在 09:40 搭車前順手買好登山行動糧與點心。</p>
             </div>
-            <a href="https://www.google.com/maps/search/?api=1&query=Douce%20Nucca%20%E9%98%BF%E8%98%87" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+            <a href="https://www.google.com/maps/search/?api=1&query=%E9%81%93%E3%81%AE%E9%A7%85%20%E9%98%BF%E8%98%87" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
               📍 Google Maps 搜尋
             </a>
           </div>
@@ -833,10 +771,10 @@
                 <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-terracotta-600 text-white">第 3 名</span>
                 <span class="text-xs font-bold text-moss-800">約 ¥900–¥1,600</span>
               </div>
-              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">阿蘇站周邊食堂／咖啡簡餐</div>
-              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">上下山前後在阿蘇站附近用餐或買輕食帶上山都很方便。</p>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">阿蘇站周邊食堂／熊本站晚餐</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">18:06 返抵熊本站後於車站商場或市區用餐，暖身休息並為隔天高森行程保留體力。</p>
             </div>
-            <a href="https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E8%98%87%E9%A7%85%20%E3%83%A9%E3%83%B3%E3%83%81" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+            <a href="https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E8%98%87%E9%A7%85%20%E9%A3%9F%E5%A0%82" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
               📍 Google Maps 搜尋
             </a>
           </div>
@@ -845,7 +783,7 @@
     </article>
 
     <!-- ========================================================= -->
-    <!-- DAY 6（高森去程 10:30 町民巴士・回程約 12:20 預約計程車約 10 分鐘回高森站吃午餐） -->
+    <!-- DAY 6 -->
     <!-- ========================================================= -->
     <article id="day-6" class="bg-white border border-sand-200 rounded-3xl p-5 sm:p-7 shadow-sm scroll-mt-16">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-sand-100">
@@ -909,7 +847,6 @@
         <strong>假日與回程計程車提醒：</strong>11/23 為日本國定假日，高森一帶計程車數量有限，建議提前預約約 <strong>12:20</strong> 從上色見熊野座神社回高森站的計程車，並核對上車點與 14:34 火車發車時間。
       </div>
 
-      <!-- Day 6 當日平價美食前三名（高森站周邊：忠・王来軒・蘭） -->
       <div class="mt-5 pt-4 border-t border-sand-200/90">
         <div class="flex items-center justify-between flex-wrap gap-2 mb-2.5">
           <h3 class="text-sm font-bold text-volcano-900">🍽️ Day 6 當日平價美食前三名（高森站周邊午餐精選）</h3>
@@ -1018,7 +955,6 @@
         <strong>退稅與託運提醒：</strong>若攜帶需海關查驗的免稅品，請<strong>先至海關櫃檯辦理查驗，再辦理行李託運</strong>；托運行李前請先確認免稅商品是否需隨身或符合海關規定。
       </div>
 
-      <!-- Day 7 當日平價美食前三名 -->
       <div class="mt-5 pt-4 border-t border-sand-200/90">
         <div class="flex items-center justify-between flex-wrap gap-2 mb-2.5">
           <h3 class="text-sm font-bold text-volcano-900">🍽️ Day 7 當日平價美食前三名（熊本城・櫻町・熊本機場）</h3>
@@ -1069,7 +1005,7 @@
     </article>
 
     <!-- ========================================================= -->
-    <!-- ✅ 待辦與行前檢核清單（高森預約計程車・2027 列車時刻表・票務） -->
+    <!-- ✅ 待辦與行前檢核清單 -->
     <!-- ========================================================= -->
     <section id="checklist-section" class="bg-white border border-sand-200 rounded-3xl p-5 sm:p-7 shadow-sm scroll-mt-16">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-sand-100">
@@ -1089,7 +1025,6 @@
         勾選狀態會自動保存在本機瀏覽器中；您也可以在下方自行新增臨時待辦項目。
       </p>
 
-      <!-- 新增自訂檢核項目 -->
       <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 mt-4">
         <select id="checklist-new-cat" class="px-3 py-2 rounded-xl border border-sand-200 bg-sand-50 text-xs sm:text-sm font-semibold text-volcano-900">
           <option value="Day 6 高森預約計程車">Day 6 高森預約計程車</option>
@@ -1120,7 +1055,7 @@
       </div>
 
       <p class="text-xs sm:text-sm text-volcano-800/85 mt-3 leading-relaxed">
-        下方即時天氣由 <strong>Open-Meteo</strong> 擷取各停靠站目前氣溫、體感、降雨機率與風速；11 月下旬前往<strong>韓國岳（1,700m）</strong>、<strong>大浪池</strong>與<strong>阿蘇山上</strong>時，山頂風大且氣溫明顯低於平地，請務必備妥防風外套、保暖中層、手套與毛帽。
+        下方即時天氣由 <strong>Open-Meteo</strong> 擷取各停靠站目前氣溫、體感、降雨機率與風速；11 月下旬前往<strong>韓國岳（1,700m）</strong>、<strong>大浪池</strong>與<strong>阿蘇中岳（1,506m）</strong>時，山頂風大且氣溫明顯低於平地，請務必備妥防風外套、保暖中層、手套與毛帽。
       </p>
 
       <div id="weather-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 mt-4">
@@ -1129,14 +1064,14 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- 🍜 每日平價美食前三名總覽（含高森站午餐前三名） -->
+    <!-- 🍜 每日平價美食前三名總覽 -->
     <!-- ========================================================= -->
     <section id="food-section" class="bg-white border border-sand-200 rounded-3xl p-5 sm:p-7 shadow-sm scroll-mt-16">
       <div class="pb-4 border-b border-sand-100">
         <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-600 text-white">美食前三名</span>
-        <h2 class="text-xl sm:text-2xl font-bold text-volcano-900 mt-1.5">7 日平價美食前三名快速總覽（含高森站午餐精選）</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-volcano-900 mt-1.5">7 日平價美食前三名快速總覽</h2>
         <p class="text-xs sm:text-sm text-volcano-800/85 mt-1">
-          以行程動線順路、平價實惠與口味彈性為核心整理；Day 6 回高森站後重點精選<strong>御食事処 忠</strong>、<strong>王来軒</strong>與<strong>食堂 蘭</strong>。
+          Day 5 走阿蘇中岳來回（經過草千里但不下車），補給以<strong>阿蘇山上總站</strong>與<strong>道之驛阿蘇</strong>為主；Day 6 回高森站後精選<strong>御食事処 忠</strong>、<strong>王来軒</strong>與<strong>食堂 蘭</strong>。
         </p>
       </div>
 
@@ -1175,11 +1110,11 @@
               <td class="py-2.5 px-3">熊本市區／上下通拉麵</td>
               <td class="py-2.5 px-3">熊本市區定食／蕎麥麵</td>
             </tr>
-            <tr>
-              <td class="py-2.5 px-3 font-semibold">D5 阿蘇・草千里</td>
-              <td class="py-2.5 px-3">草千里食堂／周邊餐飲</td>
-              <td class="py-2.5 px-3">Douce Nucca</td>
-              <td class="py-2.5 px-3">阿蘇站周邊食堂／簡餐</td>
+            <tr class="bg-amber-50/40">
+              <td class="py-2.5 px-3 font-bold text-terracotta-700">D5 阿蘇山上・阿蘇站</td>
+              <td class="py-2.5 px-3">阿蘇山上總站簡餐・輕食</td>
+              <td class="py-2.5 px-3">道之驛阿蘇熟食便當</td>
+              <td class="py-2.5 px-3">阿蘇站周邊食堂／熊本站晚餐</td>
             </tr>
             <tr class="bg-amber-50/50">
               <td class="py-2.5 px-3 font-bold text-terracotta-700">D6 高森站午餐</td>
@@ -1291,7 +1226,7 @@
           <tfoot>
             <tr class="bg-sand-100/90 font-bold text-volcano-900 border-t-2 border-sand-200">
               <td colspan="3" class="py-3 px-3">每人預估單買交通合計（不含高森回程預約計程車車資）</td>
-              <td id="budget-total-cell" class="py-3 px-3 text-right text-terracotta-700">約 ¥24,490</td>
+              <td id="budget-total-cell" class="py-3 px-3 text-right text-terracotta-700">約 ¥24,160</td>
             </tr>
           </tfoot>
         </table>
@@ -1322,7 +1257,7 @@
         });
       }
 
-      // 2. Day 5 阿蘇火口雙軌切換
+      // 2. Day 5 阿蘇火口雙軌切換（阿蘇中岳來回 vs 火口關閉備案）
       const asoBtnOpen = document.getElementById('aso-btn-open');
       const asoBtnClosed = document.getElementById('aso-btn-closed');
       const asoPanelOpen = document.getElementById('aso-panel-open');
@@ -1344,7 +1279,7 @@
       }
 
       // 3. 待辦與行前檢核清單（localStorage 持久化）
-      const CHECKLIST_STORAGE_KEY = 'kyushu_2027_trip_checklist_v1';
+      const CHECKLIST_STORAGE_KEY = 'kyushu_2027_trip_checklist_v3';
       const defaultChecklist = [
         {
           id: 'chk-1',
@@ -1377,8 +1312,8 @@
         {
           id: 'chk-5',
           category: '2027 列車與巴士時刻核對',
-          text: '核對 2027 年九州新幹線（D4 鹿兒島中央→熊本）與九州橫斷特急 1 號（D5 08:25 熊本→09:54 阿蘇）班次',
-          sub: '以及 D5 回程 16:45 阿蘇→17:29 肥後大津（17:31 轉乘）→18:06 熊本班次',
+          text: '核對 2027 年九州新幹線（D4 鹿兒島中央→熊本）與 Day 5 阿蘇中岳來回時刻（07:49 熊本→08:25 肥後大津、08:36 轉車→09:27 阿蘇、09:40 巴士→10:15 阿蘇山上；回程 15:40 巴士→16:13 阿蘇站、16:45 JR 經肥後大津約 18:06 回熊本）',
+          sub: '10:30 起登走皿山迂迴 → 南岳急登 → 中岳（1,506m），約 13:00–13:15 到，13:35 前下山，約 15:20 回山上',
           done: false
         },
         {
@@ -1398,8 +1333,8 @@
         {
           id: 'chk-8',
           category: '票券・現金與現場提醒',
-          text: '出發前查閱「阿蘇火山火口規制情報」，決定 Day 5 走情況 A（中岳火口）或情況 B（杵島岳／烏帽子岳）',
-          sub: '行前一日與當日早晨再次確認官方開放等級',
+          text: '出發前查閱「阿蘇火山火口規制情報」，確認 Day 5 路線與火口開放狀況（經過草千里但不下車）',
+          sub: '07:25 飯店出發（假設步行到熊本站約 10 分鐘），建議備妥行動糧與保暖裝備',
           done: false
         },
         {
@@ -1536,7 +1471,7 @@
         { name: '霧島・丸尾溫泉', lat: 31.883, lon: 130.867, note: '11 月下旬早晚偏涼，注意山區起霧' },
         { name: '韓國岳・蝦野高原', lat: 31.928, lon: 130.855, note: '海拔高、陣風強，務必嚴守停損點' },
         { name: '鹿兒島市區・櫻島', lat: 31.596, lon: 130.557, note: '留意櫻島火山風向與渡輪航班' },
-        { name: '阿蘇山上・草千里', lat: 32.884, lon: 131.083, note: '高海拔體感低，備防風與保暖層' },
+        { name: '阿蘇中岳（1,506m）・山上', lat: 32.884, lon: 131.083, note: '皿山與南岳急登風大氣溫低，13:35 前下山' },
         { name: '高森・上色見神社', lat: 32.805, lon: 131.198, note: '苔蘚石階濕滑，注意腳步安全' },
         { name: '熊本市區・熊本城', lat: 32.806, lon: 130.705, note: '市區日夜溫差大，適時增減衣物' },
       ];
@@ -1601,7 +1536,7 @@
       }
       loadWeather();
 
-      // 5. 日語翻譯字卡（含神社回高森站約 10 分鐘預約計程車字卡）
+      // 5. 日語翻譯字卡
       const phrases = [
         {
           category: 'Day 6 回程預約計程車',
@@ -1749,7 +1684,7 @@
         { day: 'Day 2', route: '丸尾 ⇄ 蝦野高原／大浪池周遊巴士', pay: '💴 現金', free: 1200, reserved: 1200 },
         { day: 'Day 3', route: '丸尾巴士＋JR隼人＋特急きりしま＋鹿兒島市電', pay: '💴 / ⭕ / 🎫', free: 3000, reserved: 3530 },
         { day: 'Day 4', route: '櫻島渡輪＋九州新幹線（鹿兒島中央 ➔ 熊本）', pay: '💳 / 🎫 紙本票', free: 7690, reserved: 8220 },
-        { day: 'Day 5', route: '熊本 ⇄ 阿蘇特急／JR＋產交巴士＋火口接駁', pay: '🎫 / 💳', free: 5630, reserved: 6160 },
+        { day: 'Day 5', route: '熊本 ⇄ 阿蘇 JR（07:49 發 / 16:45 回）＋產交巴士往返阿蘇山上（15:40 回）', pay: '🎫 / 💳', free: 5350, reserved: 5880 },
         { day: 'Day 6', route: '熊本 ⇄ 高森（JR＋南阿蘇鐵道＋去程町民巴士¥200；回程預約計程車另計）', pay: '💴 現金（回程計程車另計）', free: 1070, reserved: 1070 },
         { day: 'Day 7', route: '熊本市電＋熊本空港利木津巴士', pay: '💳 感應式信用卡/付現', free: 1400, reserved: 1400 },
       ];
@@ -1801,6 +1736,7 @@
   </script>
 </body>
 </html>
+
 
 
 
