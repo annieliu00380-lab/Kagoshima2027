@@ -3,1127 +3,1576 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 九州火山健行與溫泉行程（11/18–11/24）</title>
+  <title>2027 九州火山健行與溫泉 7 日行程及預算規劃（11/18–11/24）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            sand: {
+              50: '#FAF6F0',
+              100: '#F3ECE1',
+              200: '#E5D8C5',
+            },
+            terracotta: {
+              500: '#C0563A',
+              600: '#A5432A',
+              700: '#85321D',
+            },
+            moss: {
+              600: '#4F6D52',
+              700: '#3B543E',
+              800: '#2A3D2C',
+            },
+            volcano: {
+              800: '#2C2522',
+              900: '#1D1816',
+            }
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root {
-      --bg: #f6f4ef;
-      --surface: #ffffff;
-      --surface-alt: #efece4;
-      --text: #1f2421;
-      --muted: #5c665f;
-      --primary: #2d5a4c;
-      --primary-ink: #ffffff;
-      --accent: #b85d3b;
-      --accent-soft: #f7eae4;
-      --border: #dcd7cc;
-      --tag-bg: #e4ebe8;
-      --tag-text: #22473b;
-      --shadow: 0 8px 24px rgba(31, 36, 33, 0.06);
-      --radius: 14px;
+    html {
+      scroll-behavior: smooth;
     }
-
-    body[data-theme="volcano"] {
-      --bg: #f5f2ed;
-      --surface: #fffdfb;
-      --surface-alt: #ece6dc;
-      --text: #221f1d;
-      --muted: #635b53;
-      --primary: #8f3b22;
-      --primary-ink: #ffffff;
-      --accent: #355c6b;
-      --accent-soft: #e6f0f3;
-      --border: #ddd4c7;
-      --tag-bg: #f5e6e0;
-      --tag-text: #7a2f19;
-    }
-
-    body[data-theme="kumano"] {
-      --bg: #f2f4f0;
-      --surface: #fcfdfb;
-      --surface-alt: #e6ebe3;
-      --text: #1b221d;
-      --muted: #536056;
-      --primary: #2f4f3e;
-      --primary-ink: #ffffff;
-      --accent: #9c522b;
-      --accent-soft: #f6ebe4;
-      --border: #ced7ca;
-      --tag-bg: #dde8df;
-      --tag-text: #233f30;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      padding-bottom: 64px;
-      transition: background 0.25s ease, color 0.25s ease;
+      background-color: #FAF6F0;
+      color: #2C2522;
+      font-family: 'Noto Sans TC', 'Inter', system-ui, sans-serif;
     }
-
-    a {
-      color: var(--primary);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    header {
-      background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 72%, #111));
-      color: var(--primary-ink);
-      padding: 28px 20px 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .container {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    .header-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-    }
-
-    h1 {
-      font-size: clamp(1.45rem, 3vw, 2.05rem);
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .subtitle {
-      margin-top: 6px;
-      opacity: 0.92;
-      font-size: 0.96rem;
-    }
-
-    .theme-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-    }
-
-    .theme-btn {
-      border: none;
-      background: transparent;
-      color: var(--primary-ink);
-      padding: 5px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.84rem;
-      font-weight: 600;
-    }
-
-    .theme-btn.active {
-      background: var(--primary-ink);
-      color: var(--primary);
-    }
-
-    .summary-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      margin-top: 20px;
-    }
-
-    .summary-card {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.9rem;
-    }
-
-    .summary-card strong {
-      display: block;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      opacity: 0.85;
-      margin-bottom: 2px;
-    }
-
-    nav.main-nav {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
-    }
-
-    .nav-inner {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding: 10px 16px;
-      scrollbar-width: thin;
-    }
-
-    .nav-tab {
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s ease;
-    }
-
-    .nav-tab.active {
-      background: var(--primary);
-      color: var(--primary-ink);
-      border-color: var(--primary);
-    }
-
-    main {
-      margin-top: 22px;
-    }
-
-    .section-panel {
+    .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
-
-    .section-panel.active {
-      display: block;
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
-
-    .day-tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 16px;
+    .timeline-line::before {
+      content: '';
+      position: absolute;
+      left: 0.55rem;
+      top: 1.5rem;
+      bottom: -0.75rem;
+      width: 2px;
+      background: linear-gradient(to bottom, #C0563A, #4F6D52, #E5D8C5);
     }
-
-    .day-tab {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 12px;
-      cursor: pointer;
-      min-width: 112px;
-      text-align: left;
-      transition: all 0.2s ease;
-    }
-
-    .day-tab .d-num {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .day-tab .d-title {
-      display: block;
-      font-size: 0.92rem;
-      font-weight: 700;
-    }
-
-    .day-tab.active {
-      border-color: var(--primary);
-      background: var(--tag-bg);
-      color: var(--tag-text);
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-
-    .card-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--tag-bg);
-      color: var(--tag-text);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-right: 6px;
-    }
-
-    .badge.warn {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .timeline {
-      display: grid;
-      gap: 12px;
-    }
-
-    .slot {
-      display: grid;
-      grid-template-columns: 112px 1fr;
-      gap: 14px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--surface-alt);
-      border-left: 4px solid var(--primary);
-    }
-
-    @media (max-width: 600px) {
-      .slot {
-        grid-template-columns: 1fr;
-        gap: 6px;
-      }
-    }
-
-    .slot-time {
-      font-weight: 700;
-      color: var(--primary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .slot-desc {
-      color: var(--muted);
-      font-size: 0.93rem;
-      margin-top: 4px;
-    }
-
-    .aso-switch {
-      display: inline-flex;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      margin-bottom: 14px;
-      background: var(--surface-alt);
-    }
-
-    .aso-btn {
-      border: none;
-      background: transparent;
-      padding: 8px 14px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--text);
-    }
-
-    .aso-btn.active {
-      background: var(--primary);
-      color: var(--primary-ink);
-    }
-
-    .food-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
-      margin-top: 10px;
-    }
-
-    .food-item {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      background: var(--surface);
-    }
-
-    .food-rank {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
-
-    .food-name {
-      font-size: 1.02rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .food-note {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.92rem;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      background: var(--surface-alt);
-      font-weight: 700;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    .phrase-filter {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .phrase-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      background: var(--surface-alt);
-      margin-bottom: 12px;
-    }
-
-    .phrase-jp {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
-
-    .phrase-ro {
-      font-size: 0.86rem;
-      color: var(--muted);
-      font-style: italic;
-      margin-bottom: 4px;
-    }
-
-    .phrase-zh {
-      font-size: 0.94rem;
-      font-weight: 600;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-    }
-
-    input, select, button.action-btn {
-      font-family: inherit;
-      font-size: 0.92rem;
-    }
-
-    input, select {
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      color: var(--text);
-    }
-
-    button.action-btn {
-      background: var(--primary);
-      color: var(--primary-ink);
-      border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    button.action-btn.secondary {
-      background: var(--surface-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .weather-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .weather-box {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      background: var(--surface-alt);
-    }
-
-    pre.source-code {
-      background: #181c1a;
-      color: #e9efe9;
-      padding: 16px;
-      border-radius: 12px;
-      overflow-x: auto;
-      font-size: 0.8rem;
-      max-height: 460px;
-      line-height: 1.5;
-    }
-
-    .copy-status {
-      font-size: 0.86rem;
-      color: var(--primary);
-      font-weight: 600;
-      margin-left: 10px;
+    .timeline-item:last-child .timeline-line::before {
+      display: none;
     }
   </style>
 </head>
-<body data-theme="forest">
-  <header>
-    <div class="container">
-      <div class="header-top">
-        <div>
-          <h1>2027 九州火山健行與溫泉行程（7 天 6 夜）</h1>
-          <p class="subtitle">2027/11/18（四）– 2027/11/24（三）｜鹿兒島機場（11:00 抵）進・熊本機場（18:55 飛）出・全程單買票券</p>
-        </div>
-        <div class="theme-bar" aria-label="視覺主題切換">
-          <span>風格：</span>
-          <button class="theme-btn active" data-theme="forest">森林小清新</button>
-          <button class="theme-btn" data-theme="volcano">火山岩</button>
-          <button class="theme-btn" data-theme="kumano">熊野古道</button>
-        </div>
+<body class="min-h-screen flex flex-col selection:bg-terracotta-500 selection:text-white">
+
+  <!-- 頂部主視覺標題區 -->
+  <header class="bg-volcano-900 text-sand-50 border-b border-volcano-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-7 sm:py-9">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-terracotta-600 text-white tracking-wide">
+          2027/11/18 – 2027/11/24（7天6夜）
+        </span>
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-moss-800 text-sand-100 border border-moss-600/40">
+          鹿兒島進（11:00）➔ 熊本出（18:55）
+        </span>
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-volcano-800 text-sand-200 border border-sand-200/15">
+          霧島2・鹿兒島1・熊本3
+        </span>
       </div>
 
-      <div class="summary-strip">
-        <div class="summary-card">
-          <strong>航班與起迄</strong>
-          11/18 11:00 鹿兒島機場（KOJ）<br />11/24 18:55 熊本機場（KMJ）
+      <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
+        南九州到中九州・火山健行與溫泉旅圖
+      </h1>
+      <p class="mt-2.5 text-sm sm:text-base text-sand-200/90 max-w-3xl leading-relaxed">
+        D1 11:00 抵鹿兒島機場搭 12:30 巴士進霧島丸尾（連住 2 晚：韓國岳・大浪池）➔ D3 鹿兒島神宮與鹿兒島城（宿鹿兒島 1 晚）➔ D4 早班櫻島渡輪與周遊巴士、傍晚新幹線回熊本（連住 3 晚：D5 阿蘇火口雙軌／D6 高森去程 10:30 町民巴士參拜上色見熊野座神社＋回程約 12:20 預約計程車約 10 分鐘回高森站吃午餐／D7 上午熊本城 ➔ 18:55 熊本機場返台）。
+      </p>
+
+      <!-- 快速總覽卡片 -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+        <div class="bg-volcano-800/90 border border-sand-200/10 rounded-2xl p-3.5">
+          <div class="text-xs text-sand-200/75">住宿配置（6 晚）</div>
+          <div class="text-sm sm:text-base font-bold text-white mt-0.5">霧島2・鹿兒島1・熊本3</div>
+          <div class="text-[11px] text-sand-200/65 mt-0.5">免拉車去博多・動線最順</div>
         </div>
-        <div class="summary-card">
-          <strong>住宿分佈（6 晚）</strong>
-          霧島丸尾（2 晚）→ 鹿兒島市區（1 晚）<br />→ 熊本市區連住（3 晚）
+        <div class="bg-volcano-800/90 border border-sand-200/10 rounded-2xl p-3.5">
+          <div class="text-xs text-sand-200/75">票券與付款策略</div>
+          <div class="text-sm sm:text-base font-bold text-white mt-0.5">全程單買（免 JR Pass）</div>
+          <div class="text-[11px] text-sand-200/65 mt-0.5">僅一趟新幹線・單買最省</div>
         </div>
-        <div class="summary-card">
-          <strong>核心亮點</strong>
-          韓國岳－大浪池、鹿兒島城、櫻島、<br />阿蘇火山、上色見熊野座神社、熊本城
+        <div class="bg-volcano-800/90 border border-sand-200/10 rounded-2xl p-3.5">
+          <div class="text-xs text-sand-200/75">Day 5 阿蘇雙軌機制</div>
+          <div class="text-sm sm:text-base font-bold text-white mt-0.5">情況 A／B 自由切換</div>
+          <div class="text-[11px] text-sand-200/65 mt-0.5">關閉改杵島岳／烏帽子岳</div>
         </div>
-        <div class="summary-card">
-          <strong>票券策略</strong>
-          全程單買車票（不依賴 JR Pass），<br />偏遠公車與南阿蘇鐵道備妥現金
+        <div class="bg-volcano-800/90 border border-sand-200/10 rounded-2xl p-3.5">
+          <div class="text-xs text-sand-200/75">預估單買交通費</div>
+          <div id="hero-transit-estimate" class="text-sm sm:text-base font-bold text-amber-300 mt-0.5">約 ¥24,490 / 人</div>
+          <div class="text-[11px] text-sand-200/65 mt-0.5">自由席基準・不含高森計程車</div>
         </div>
       </div>
     </div>
   </header>
 
-  <nav class="main-nav">
-    <div class="container nav-inner">
-      <button class="nav-tab active" data-section="itinerary">每日行程與美食</button>
-      <button class="nav-tab" data-section="transport">單買交通費與提醒</button>
-      <button class="nav-tab" data-section="phrasebook">日語會話字卡</button>
-      <button class="nav-tab" data-section="tools">天氣・分帳・稅制</button>
-      <button class="nav-tab" data-section="source">完整 HTML 語法</button>
+  <!-- 黏性導覽列 -->
+  <nav aria-label="行程與工具導覽" class="sticky top-0 z-30 bg-sand-50/95 backdrop-blur border-b border-sand-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6">
+      <div class="flex items-center gap-1.5 sm:gap-2 py-2.5 overflow-x-auto no-scrollbar">
+        <a href="#day-1" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand-100 text-volcano-800 hover:bg-terracotta-600 hover:text-white transition">D1 11/18</a>
+        <a href="#day-2" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand-100 text-volcano-800 hover:bg-terracotta-600 hover:text-white transition">D2 11/19</a>
+        <a href="#day-3" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand-100 text-volcano-800 hover:bg-terracotta-600 hover:text-white transition">D3 11/20</a>
+        <a href="#day-4" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand-100 text-volcano-800 hover:bg-terracotta-600 hover:text-white transition">D4 11/21</a>
+        <a href="#day-5" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand-100 text-volcano-800 hover:bg-terracotta-600 hover:text-white transition">D5 11/22</a>
+        <a href="#day-6" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand-100 text-volcano-800 hover:bg-terracotta-600 hover:text-white transition">D6 11/23</a>
+        <a href="#day-7" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand-100 text-volcano-800 hover:bg-terracotta-600 hover:text-white transition">D7 11/24</a>
+        <a href="#weather-section" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-700 text-white hover:bg-sky-800 transition">⛅ 即時天氣</a>
+        <a href="#food-section" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-600 text-white hover:bg-amber-700 transition">🍜 美食前三名</a>
+        <a href="#translator-section" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-terracotta-600 text-white hover:bg-terracotta-700 transition">🗣️ 日語翻譯</a>
+        <a href="#split-bill-section" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-700 text-white hover:bg-indigo-800 transition">🧾 分帳計算</a>
+        <a href="#expenses-section" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-moss-700 text-white hover:bg-moss-800 transition">¥ 預算與付款</a>
+      </div>
     </div>
   </nav>
 
-  <main class="container">
-    <!-- SECTION 1: ITINERARY & FOOD -->
-    <section id="sec-itinerary" class="section-panel active">
-      <div class="day-tabs" id="dayTabs"></div>
-      <div id="dayContent"></div>
-    </section>
+  <!-- 主內容區 -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
 
-    <!-- SECTION 2: TRANSPORT & REMINDERS -->
-    <section id="sec-transport" class="section-panel">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2>逐日單買交通費與付款方式參考（成人單程／一日券估算）</h2>
-            <p class="slot-desc">实际票价与时刻以 2027 年 10 月出发前 1 个月各营运商公告为准；偏远路线建议随身备妥日圆现金。</p>
-          </div>
-          <span class="badge">無 JR Pass 單買版</span>
+    <!-- 核心原則橫幅＋乘車付款標籤圖例 -->
+    <section class="bg-sand-100 border border-sand-200 rounded-2xl p-4 sm:p-5 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-volcano-900 flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-terracotta-600"></span>
+            核心原則：單買最省事・現金與 IC 卡分流・海關退稅查驗先辦再託運
+          </h2>
+          <p class="text-xs sm:text-sm text-volcano-800/85 mt-1 leading-relaxed">
+            改從熊本機場返台後，整趟僅有一段新幹線（鹿兒島中央 ➔ 熊本），<strong>全程單買車票最省錢省事（不需買 JR Pass）</strong>。霧島巴士、南阿蘇鐵道、高森町民巴士、計程車和阿蘇段 JR 先備現金；<strong>新幹線與阿蘇 JR 不能只靠 IC 餘額進出站，預先買紙本票最簡單</strong>；<strong>阿蘇產交巴士、櫻島渡輪與熊本空港利木津巴士皆可刷感應式信用卡或付現</strong>。
+          </p>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>日期／天數</th>
-                <th>主要路線</th>
-                <th>預估參考費用</th>
-                <th>付款與購票提醒</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Day 1（11/18）</td>
-                <td>鹿兒島機場 → 霧島神宮アクセスバス（12:30 → 13:00 丸尾①）</td>
-                <td>¥1,500（一日券）</td>
-                <td>機場購買一日券；12:30 班次依一日券規則搭乘</td>
-              </tr>
-              <tr>
-                <td>Day 2（11/19）</td>
-                <td>丸尾溫泉⑤ → 蝦野高原／大浪池登山口來回（08:31 去／16:00・16:06 回）</td>
-                <td>依霧島連山周遊巴士票價（備現金）</td>
-                <td><strong>只收現金</strong>或當地指定周遊券，末班車務必準時</td>
-              </tr>
-              <tr>
-                <td>Day 3（11/20）</td>
-                <td>丸尾③ → 國分 → 隼人（鹿兒島神宮） → 鹿兒島中央 + 市電</td>
-                <td>巴士約 ¥1,170 + JR 約 ¥230 + 特急約 ¥1,260–¥1,790 + 市電</td>
-                <td>丸尾→國分備現金；特急きりしま建議售票機買紙本票</td>
-              </tr>
-              <tr>
-                <td>Day 4（11/21）</td>
-                <td>鹿兒島港 ⇄ 櫻島渡輪 + 周遊巴士 + 九州新幹線（鹿兒島中央 → 熊本）</td>
-                <td>渡輪單程約 ¥250 + 新幹線自由席約 ¥7,440／指定席約 ¥7,970</td>
-                <td>渡輪下船付款（IC 卡／感應信用卡）；新幹線需買紙本票</td>
-              </tr>
-              <tr>
-                <td>Day 5（11/22）</td>
-                <td>熊本 ⇄ 阿蘇（九州橫斷特急 1 號 08:25） + 產交登山巴士（10:25）</td>
-                <td>特急單程約 ¥2,050–¥2,580 + 產交巴士約 ¥1,000（火口接駁另計 ¥800）</td>
-                <td>阿蘇段 JR 需買紙本票；產交巴士可刷感應信用卡或付現</td>
-              </tr>
-              <tr>
-                <td>Day 6（11/23）</td>
-                <td>熊本 ⇄ 高森（JR＋南阿蘇鐵道） + 町民巴士（10:30 去）+ 預約計程車（約 12:20 回）</td>
-                <td>肥後大津—高森約 ¥870 + 町民巴士 ¥200 + 計程車約 10 分鐘車資</td>
-                <td>南阿蘇鐵道與町民巴士備現金；12:20 回程計程車建議事前預約</td>
-              </tr>
-              <tr>
-                <td>Day 7（11/24）</td>
-                <td>熊本市電 + 空港利木津巴士（櫻町／通町筋 → 熊本機場）</td>
-                <td>市電 + 利木津巴士 ¥1,400（或 JR＋接駁約 ¥760）</td>
-                <td>利木津巴士免預約、依排隊先後上車，建議提早 15 分鐘排隊</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <button id="toggle-all-notes-btn" type="button" class="shrink-0 self-start sm:self-center px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-sand-200 text-volcano-800 hover:bg-sand-200/60 transition">
+          切換詳細提醒顯示
+        </button>
+      </div>
+
+      <!-- 付款方式色塊圖例 -->
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-sand-200/80 text-xs">
+        <span class="font-bold text-volcano-900 mr-1">乘車付款標籤：</span>
+        <span class="inline-flex items-center px-2.5 py-1 rounded-full font-semibold bg-emerald-100 text-emerald-900 border border-emerald-300">⭕ 可刷 IC 卡</span>
+        <span class="inline-flex items-center px-2.5 py-1 rounded-full font-semibold bg-sky-100 text-sky-900 border border-sky-300">🎫 需買紙本票 / 一日券</span>
+        <span class="inline-flex items-center px-2.5 py-1 rounded-full font-semibold bg-amber-100 text-amber-950 border border-amber-300">💴 現金</span>
+        <span class="inline-flex items-center px-2.5 py-1 rounded-full font-semibold bg-indigo-100 text-indigo-900 border border-indigo-300">💳 感應式信用卡 / 付現</span>
       </div>
     </section>
 
-    <!-- SECTION 3: PHRASEBOOK -->
-    <section id="sec-phrasebook" class="section-panel">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2>九州旅途常用日語字卡</h2>
-            <p class="slot-desc">包含熊本與高森預約計程車、確認 12:20 時間與約 10 分鐘車程、指定神社入口或車站／飯店上車點及現場核對位置。</p>
+    <!-- ========================================================= -->
+    <!-- DAY 1 -->
+    <!-- ========================================================= -->
+    <article id="day-1" class="bg-white border border-sand-200 rounded-3xl p-5 sm:p-7 shadow-sm scroll-mt-16">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-sand-100">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-terracotta-600 text-white">DAY 1</span>
+            <span class="text-sm font-semibold text-terracotta-700">2027/11/18（四）</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-moss-600/15 text-moss-800">宿：Kirishima Kokusai Hotel（第1晚）</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-volcano-900 mt-1.5">台北 → 鹿兒島機場（11:00 抵）→ 丸尾溫泉</h2>
+        </div>
+        <div class="text-xs sm:text-sm font-semibold text-moss-800 bg-sand-100 px-3 py-2 rounded-xl self-start sm:self-auto">
+          預估交通：¥1,500 / 人（霧島一日券）
+        </div>
+      </div>
+
+      <div class="mt-5 space-y-5">
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-terracotta-600 ring-4 ring-terracotta-500/15"></span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs sm:text-sm font-bold text-terracotta-700">11:00 抵達鹿兒島機場 ➔ 12:30 霧島神宮アクセスバス往丸尾①（13:00 到）</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-900 border border-sky-300">🎫 12:30 / 14:30 班次僅限一日券 ¥1,500</span>
+          </div>
+          <p class="text-sm text-volcano-800 mt-1.5 leading-relaxed">
+            <strong>11:00</strong> 抵達鹿兒島機場，入境領行李後於機場巴士櫃檯／售票機購買「霧島のったりおりたりマイプラン」一日券（<strong>¥1,500</strong>），至 <strong>9 號站牌</strong>搭乘 <strong>12:30</strong> 霧島神宮アクセスバス，<strong>13:00</strong> 抵達「丸尾①」（比原本早 2 小時！若班機延誤備案為 <strong>14:30 → 15:00</strong>；此接駁路線只能用一日券，不是抽整理券投現）。
+          </p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <a href="https://www.google.com/maps/search/?api=1&query=Kagoshima+Airport" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 鹿兒島機場地圖
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Maruo+Onsen+Kirishima" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 丸尾溫泉地圖
+            </a>
           </div>
         </div>
-        <div class="phrase-filter" id="phraseFilter"></div>
-        <div id="phraseList"></div>
+
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-moss-600 ring-4 ring-moss-600/15"></span>
+          <div class="text-xs sm:text-sm font-bold text-moss-800">13:00 - 16:30｜寄行李 ➔ 下午充裕時段二選一（丸尾散步 或 加碼霧島神宮）</div>
+          <p class="text-sm text-volcano-800 mt-1 leading-relaxed">
+            先至 <strong>Kirishima Kokusai Hotel</strong> 寄放行李，下午有整整 3.5 小時可彈性二選一：<br />
+- <strong>路線 1（悠閒泡湯版）</strong>：逛【霧島溫泉市場】（溫泉蒸點心、黑豬肉包、烤地瓜，停留 45–60 分鐘）、【丸尾瀑布】與足湯散步，15:00 後辦入住先泡一場下午湯。<br />
+- <strong>路線 2（加碼霧島神宮版）</strong>：憑同一張 ¥1,500 一日券免費搭乘 <strong>13:00 或 15:00</strong> 同路線巴士往【霧島神宮】（車程 15 分），參拜後搭 <strong>16:21</strong> 霧島神宮發車（<strong>16:36</strong> 抵丸尾②）回飯店。
+          </p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <a href="https://www.google.com/maps/search/?api=1&query=Kirishima+Onsen+Market" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 霧島溫泉市場地圖
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Maruo+Falls+Kirishima" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 丸尾瀑布地圖
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Kirishima+Jingu+Shrine" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 霧島神宮地圖
+            </a>
+          </div>
+        </div>
+
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-volcano-800 ring-4 ring-volcano-800/15"></span>
+          <div class="text-xs sm:text-sm font-bold text-volcano-900">17:30 - 20:30｜晚餐、泡溫泉與整理隔日登山裝備</div>
+          <p class="text-sm text-volcano-800 mt-1 leading-relaxed">
+            入住 <strong>Kirishima Kokusai Hotel</strong>，於超商備妥隔日登山行動糧與飲水，早點休息。
+          </p>
+          <div class="mt-2">
+            <a href="https://www.google.com/maps/search/?api=1&query=Kirishima+Kokusai+Hotel" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 Kirishima Kokusai Hotel 地圖
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-note mt-4 bg-amber-50/90 border border-amber-200/80 rounded-2xl p-3.5 text-xs sm:text-sm text-volcano-900">
+        <strong>班次與票種提醒：</strong>霧島神宮アクセスバス（12:30 / 14:30 機場發）限定使用一日券 ¥1,500，不是抽整理券投現；16:35 與末班 17:40 為一般路線巴士。
+      </div>
+
+      <!-- Day 1 當日平價美食前三名 -->
+      <div class="mt-5 pt-4 border-t border-sand-200/90">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-2.5">
+          <h3 class="text-sm font-bold text-volcano-900">🍽️ Day 1 當日平價美食前三名（霧島溫泉・丸尾周邊）</h3>
+          <span class="text-[11px] font-semibold text-moss-800 bg-sand-100 px-2.5 py-0.5 rounded-full">預算友善・順路補給</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+          <div class="bg-sand-50 border border-sand-200 rounded-xl p-3 flex flex-col justify-between space-y-2">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500 text-white">第 1 名</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥500–¥1,200</span>
+              </div>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">霧島溫泉市場</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">溫泉蒸蛋、黑豬肉包與烤地瓜，抵達丸尾後最快、最平價的輕食補給。</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E9%9C%A7%E5%B3%B6%E6%B8%A9%E6%B3%89%E5%B8%82%E5%A0%B4" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+              📍 Google Maps 搜尋
+            </a>
+          </div>
+          <div class="bg-sand-50 border border-sand-200 rounded-xl p-3 flex flex-col justify-between space-y-2">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-stone-600 text-white">第 2 名</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥1,100 起</span>
+              </div>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">Gamakoan</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">地頭雞蕎麥麵與手打麵食，口味相對清爽，適合不想吃太重鹹油膩時。</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Gamakoan%20%E9%9C%A7%E5%B3%B6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+              📍 Google Maps 搜尋
+            </a>
+          </div>
+          <div class="bg-sand-50 border border-sand-200 rounded-xl p-3 flex flex-col justify-between space-y-2">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-terracotta-600 text-white">第 3 名</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥1,200–¥2,200</span>
+              </div>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">黑豬之館</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">黑豬炸豬排丼與定食料理，霧島一帶人氣餐館，順路用餐選擇。</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E9%BB%92%E7%8C%AA%E4%B9%8B%E9%A4%A8%20%E9%9C%A7%E5%B3%B6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+              📍 Google Maps 搜尋
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- DAY 2 -->
+    <!-- ========================================================= -->
+    <article id="day-2" class="bg-white border border-sand-200 rounded-3xl p-5 sm:p-7 shadow-sm scroll-mt-16">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-sand-100">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-terracotta-600 text-white">DAY 2</span>
+            <span class="text-sm font-semibold text-terracotta-700">2027/11/19（五）</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-moss-600/15 text-moss-800">宿：Kirishima Kokusai Hotel（第2晚・連住）</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-volcano-900 mt-1.5">韓國岳 – 大浪池火山健行</h2>
+        </div>
+        <div class="text-xs sm:text-sm font-semibold text-moss-800 bg-sand-100 px-3 py-2 rounded-xl self-start sm:self-auto">
+          預估交通：約 ¥1,200 / 人
+        </div>
+      </div>
+
+      <div class="mt-5 space-y-5">
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-terracotta-600 ring-4 ring-terracotta-500/15"></span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs sm:text-sm font-bold text-terracotta-700">08:31 丸尾溫泉⑤搭首班霧島連山周遊巴士 ➔ 08:56 蝦野高原 ➔ 約 09:10 起登</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-950 border border-amber-300">💴 現金先備</span>
+          </div>
+          <p class="text-sm text-volcano-800 mt-1.5 leading-relaxed">
+            <strong>07:00 - 08:15</strong> 早餐並至「丸尾溫泉⑤」站牌排隊；<strong>08:31</strong> 搭霧島連山周遊巴士（首班車，<strong>只收現金</strong>），<strong>08:56</strong> 抵達蝦野高原，約 <strong>09:10</strong> 起登韓國岳。
+          </p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <a href="https://www.google.com/maps/search/?api=1&query=Ebino+Plateau+Kirishima" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 蝦野高原地圖
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Mount+Karakuni" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 韓國岳地圖
+            </a>
+          </div>
+        </div>
+
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-terracotta-700 ring-4 ring-terracotta-500/20"></span>
+          <div class="text-xs sm:text-sm font-bold text-terracotta-700">停損點｜11:30 韓國岳山頂・13:30 大浪池休憩所・末班 16:00／16:06</div>
+          <p class="text-sm text-volcano-800 mt-1 leading-relaxed">
+- <strong>停損點 ①</strong>：<strong>11:30 前</strong>沒離開韓國岳山頂就不走完整環形，改原路折返蝦野高原。<br />
+- <strong>停損點 ②</strong>：<strong>13:30 前</strong>沒離開大浪池休憩所就直接下「大浪池登山口」，不繞池半圈。<br />
+- <strong>末班巴士</strong>：蝦野高原發 <strong>16:00</strong>、大浪池登山口發 <strong>16:06</strong>（<strong>只收現金</strong>），約 16:25 返抵丸尾。
+          </p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <a href="https://www.google.com/maps/search/?api=1&query=Lake+Onami+Kirishima" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 大浪池地圖
+            </a>
+          </div>
+        </div>
+
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-volcano-800 ring-4 ring-volcano-800/15"></span>
+          <div class="text-xs sm:text-sm font-bold text-volcano-900">16:30 - 20:30｜回丸尾泡湯舒緩 ➔ 連住同飯店</div>
+          <p class="text-sm text-volcano-800 mt-1 leading-relaxed">
+            返回 <strong>Kirishima Kokusai Hotel</strong> 泡湯放鬆雙腿，連住同飯店。
+          </p>
+        </div>
+      </div>
+
+      <div class="detail-note mt-4 bg-red-50/90 border border-red-200/80 rounded-2xl p-3.5 text-xs sm:text-sm text-volcano-900">
+        <strong>停損與末班車提醒：</strong>高海拔陣風強、日落早，務必嚴守 11:30 韓國岳山頂與 13:30 大浪池休憩所停損點，並備妥現金搭 16:00 / 16:06 末班巴士。
+      </div>
+
+      <!-- Day 2 當日平價美食前三名 -->
+      <div class="mt-5 pt-4 border-t border-sand-200/90">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-2.5">
+          <h3 class="text-sm font-bold text-volcano-900">🍽️ Day 2 當日平價美食前三名（霧島健行・丸尾溫泉周邊）</h3>
+          <span class="text-[11px] font-semibold text-moss-800 bg-sand-100 px-2.5 py-0.5 rounded-full">暖身補給・平價實惠</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+          <div class="bg-sand-50 border border-sand-200 rounded-xl p-3 flex flex-col justify-between space-y-2">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500 text-white">第 1 名</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥1,000–¥1,800</span>
+              </div>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">丸尾溫泉周邊食堂／簡餐</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">定食、咖哩與烏龍麵，下山回丸尾後不用再跑遠，快速補充熱量。</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E4%B8%B8%E5%B0%BE%E6%B8%A9%E6%B3%89%20%E9%A3%9F%E5%A0%82%20%E9%B9%BF%E5%85%90%E5%B3%B6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+              📍 Google Maps 搜尋
+            </a>
+          </div>
+          <div class="bg-sand-50 border border-sand-200 rounded-xl p-3 flex flex-col justify-between space-y-2">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-stone-600 text-white">第 2 名</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥500–¥1,200</span>
+              </div>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">霧島溫泉市場</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">溫泉蛋與在地小點，健行後想吃點輕食或等晚餐前的墊胃點心。</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E9%9C%A7%E5%B3%B6%E6%B8%A9%E6%B3%89%E5%B8%82%E5%A0%B4" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+              📍 Google Maps 搜尋
+            </a>
+          </div>
+          <div class="bg-sand-50 border border-sand-200 rounded-xl p-3 flex flex-col justify-between space-y-2">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-terracotta-600 text-white">第 3 名</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥1,100–¥2,000</span>
+              </div>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">霧島神宮周邊蕎麥麵／定食店</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">清爽麵食或定食選擇，適合想吃熱湯麵或搭配少鹽口味調整。</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E9%9C%A7%E5%B3%B6%E7%A5%9E%E5%AE%AE%20%E8%95%8E%E9%BA%A6%E9%BA%B5%20%E6%9C%AC%E5%B1%85%E9%BA%A5" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+              📍 Google Maps 搜尋
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- DAY 3 -->
+    <!-- ========================================================= -->
+    <article id="day-3" class="bg-white border border-sand-200 rounded-3xl p-5 sm:p-7 shadow-sm scroll-mt-16">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-sand-100">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-terracotta-600 text-white">DAY 3</span>
+            <span class="text-sm font-semibold text-terracotta-700">2027/11/20（六）</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-moss-600/15 text-moss-800">宿：鹿兒島市區（1 晚）</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-volcano-900 mt-1.5">丸尾 → 國分 → 鹿兒島神宮 → 鹿兒島城（鶴丸城跡）</h2>
+        </div>
+        <div class="text-xs sm:text-sm font-semibold text-moss-800 bg-sand-100 px-3 py-2 rounded-xl self-start sm:self-auto">
+          預估交通：約 ¥3,000 / 人（含市電）
+        </div>
+      </div>
+
+      <div class="mt-5 space-y-5">
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-terracotta-600 ring-4 ring-terracotta-500/15"></span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs sm:text-sm font-bold text-terracotta-700">08:58 丸尾③搭巴士 ➔ 09:52 到國分站（約 ¥1,170）</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-950 border border-amber-300">💴 現金</span>
+          </div>
+          <p class="text-sm text-volcano-800 mt-1.5 leading-relaxed">
+            <strong>08:58</strong> 於「丸尾③」搭路線巴士，<strong>09:52</strong> 抵達國分站，車資約 <strong>¥1,170</strong>（付現）。
+          </p>
+          <div class="mt-2">
+            <a href="https://www.google.com/maps/search/?api=1&query=Kokubu+Station+Kirishima" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 國分站地圖
+            </a>
+          </div>
+        </div>
+
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-emerald-600 ring-4 ring-emerald-500/15"></span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs sm:text-sm font-bold text-emerald-900">09:59 JR 日豐本線 ➔ 10:02 隼人（約 ¥230；備案 10:36→10:40）➔ 鹿兒島神宮</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900 border border-emerald-300">⭕ 可刷 IC</span>
+          </div>
+          <p class="text-sm text-volcano-800 mt-1.5 leading-relaxed">
+            <strong>09:59</strong> 搭 JR 日豐本線普通車，<strong>10:02</strong> 到隼人站，約 <strong>¥230</strong>（可刷 IC；備案 <strong>10:36→10:40</strong>）。大行李可寄放隼人站置物櫃，步行約 15 分鐘去【鹿兒島神宮】，實際停留約 70 分鐘，<strong>11:30</strong> 離開回隼人站。
+          </p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <a href="https://www.google.com/maps/search/?api=1&query=Hayato+Station+Kirishima" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 隼人站地圖
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Kagoshima+Jingu+Shrine" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 鹿兒島神宮地圖
+            </a>
+          </div>
+        </div>
+
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-sky-600 ring-4 ring-sky-500/15"></span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs sm:text-sm font-bold text-sky-900">11:56 特急きりしま 7 號 ➔ 12:27 鹿兒島中央（自由席約 ¥1,260 / 指定席約 ¥1,790）➔ 黑豚午餐</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-900 border border-sky-300">🎫 預先買紙本票</span>
+          </div>
+          <p class="text-sm text-volcano-800 mt-1.5 leading-relaxed">
+            <strong>11:56</strong> 搭特急きりしま 7 號，<strong>12:27</strong> 抵達鹿兒島中央站（自由席約 <strong>¥1,260</strong>／指定席通常期約 <strong>¥1,790</strong>）。<strong>12:27–14:00</strong> 於鹿兒島中央站周邊享用黑豚炸豬排午餐。
+          </p>
+          <div class="mt-2">
+            <a href="https://www.google.com/maps/search/?api=1&query=Kagoshima-Chuo+Station" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 鹿兒島中央站地圖
+            </a>
+          </div>
+        </div>
+
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-volcano-800 ring-4 ring-volcano-800/15"></span>
+          <div class="text-xs sm:text-sm font-bold text-volcano-900">14:30 - 17:00｜鹿兒島城（鶴丸城跡）與市區散策 ➔ 宿鹿兒島市區</div>
+          <p class="text-sm text-volcano-800 mt-1 leading-relaxed">
+            下午前往鹿兒島市區飯店寄放行李，走訪【鹿兒島城（鶴丸城跡）】石垣、御樓門與周邊文化散步區，晚間於市區用餐並入住鹿兒島（1 晚）。
+          </p>
+          <div class="mt-2">
+            <a href="https://www.google.com/maps/search/?api=1&query=Kagoshima+Castle+Tsurumaru+Castle" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 鹿兒島城地圖
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-note mt-4 bg-amber-50/90 border border-amber-200/80 rounded-2xl p-3.5 text-xs sm:text-sm text-volcano-900">
+        <strong>行李與銜接提醒：</strong>隼人站置物櫃數量有限，建議一到站先寄放；特急きりしま建議於售票機購買紙本車票，並留意 11 月下旬約 17:15 日落時間。
+      </div>
+
+      <!-- Day 3 當日平價美食前三名 -->
+      <div class="mt-5 pt-4 border-t border-sand-200/90">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-2.5">
+          <h3 class="text-sm font-bold text-volcano-900">🍽️ Day 3 當日平價美食前三名（鹿兒島中央・鹿兒島市區）</h3>
+          <span class="text-[11px] font-semibold text-moss-800 bg-sand-100 px-2.5 py-0.5 rounded-full">順路用餐・CP值高</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+          <div class="bg-sand-50 border border-sand-200 rounded-xl p-3 flex flex-col justify-between space-y-2">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500 text-white">第 1 名</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥1,500–¥2,500</span>
+              </div>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">黑勝亭（Kurokatsutei）</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">鹿兒島中央站周邊黑豚炸豬排人氣店，中午抵達後直接用餐最順。</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E9%BB%92%E5%8B%9D%E4%BA%AD%20%E9%B9%BF%E5%85%90%E5%B3%B6%E4%B8%AD%E5%A4%AE" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+              📍 Google Maps 搜尋
+            </a>
+          </div>
+          <div class="bg-sand-50 border border-sand-200 rounded-xl p-3 flex flex-col justify-between space-y-2">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-stone-600 text-white">第 2 名</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥900–¥1,500</span>
+              </div>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">鹿兒島中央站／天文館平價拉麵・食堂</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">晚餐選擇多且出餐快，逛完鹿兒島城後散步或搭市電即達。</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E6%96%87%E9%A4%A8%20%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%20%E9%B9%BF%E5%85%90%E5%B3%B6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+              📍 Google Maps 搜尋
+            </a>
+          </div>
+          <div class="bg-sand-50 border border-sand-200 rounded-xl p-3 flex flex-col justify-between space-y-2">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-terracotta-600 text-white">第 3 名</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥1,000–¥1,800</span>
+              </div>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">鹿兒島市區定食／蕎麥麵店</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">適合想吃清爽家常定食或控制鹹度與份量的夜晚。</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%20%E5%AE%9A%E9%A3%9F" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+              📍 Google Maps 搜尋
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- DAY 4 -->
+    <!-- ========================================================= -->
+    <article id="day-4" class="bg-white border border-sand-200 rounded-3xl p-5 sm:p-7 shadow-sm scroll-mt-16">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-sand-100">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-terracotta-600 text-white">DAY 4</span>
+            <span class="text-sm font-semibold text-terracotta-700">2027/11/21（日）</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-moss-600/15 text-moss-800">宿：熊本市區（連住第 1 晚）</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-volcano-900 mt-1.5">鹿兒島港 ⇄ 櫻島 → 傍晚九州新幹線回熊本</h2>
+        </div>
+        <div class="text-xs sm:text-sm font-semibold text-moss-800 bg-sand-100 px-3 py-2 rounded-xl self-start sm:self-auto">
+          預估交通：渡輪約 ¥250 + 新幹線約 ¥7,440–¥7,970
+        </div>
+      </div>
+
+      <div class="mt-5 space-y-5">
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-indigo-600 ring-4 ring-indigo-500/15"></span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs sm:text-sm font-bold text-indigo-900">07:30 - 08:45｜退房寄行李 → 08:30 櫻島渡輪往櫻島港（約 15 分鐘）</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-900 border border-indigo-300">💳 感應式信用卡 / IC 卡 / 付現（下船付款）</span>
+          </div>
+          <p class="text-sm text-volcano-800 mt-1.5 leading-relaxed">
+            退房並寄放行李後前往鹿兒島港碼頭，搭乘<strong>櫻島渡輪</strong>（航程約 15 分鐘，不用先買票，抵達櫻島港下船時付款約 <strong>¥250</strong>）。
+          </p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <a href="https://www.google.com/maps/search/?api=1&query=Sakurajima+Ferry+Terminal+Kagoshima" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 鹿兒島港渡輪碼頭地圖
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Yunohira+Observatory+Sakurajima" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 湯之平展望所地圖
+            </a>
+          </div>
+        </div>
+
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-moss-600 ring-4 ring-moss-600/15"></span>
+          <div class="text-xs sm:text-sm font-bold text-moss-800">09:00 - 12:00｜櫻島精華（湯之平展望所＋溶岩なぎさ公園足湯）➔ 返鹿兒島市區午餐</div>
+          <p class="text-sm text-volcano-800 mt-1 leading-relaxed">
+            搭乘觀光周遊巴士前往【湯之平展望所】近距離仰望櫻島北岳岩壁與錦江灣，並到【溶岩なぎさ公園足湯】泡腳與走熔岩步道，中午搭渡輪返回鹿兒島市區享用午餐。
+          </p>
+          <div class="mt-2">
+            <a href="https://www.google.com/maps/search/?api=1&query=Yogan+Nagisa+Park+Footbath+Sakurajima" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 溶岩なぎさ公園足湯地圖
+            </a>
+          </div>
+        </div>
+
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-sky-600 ring-4 ring-sky-500/15"></span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs sm:text-sm font-bold text-sky-900">14:00 - 17:00｜取行李 → 九州新幹線（鹿兒島中央 → 熊本）➔ 宿熊本市區</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-900 border border-sky-300">🎫 需買紙本票</span>
+          </div>
+          <p class="text-sm text-volcano-800 mt-1.5 leading-relaxed">
+            回到鹿兒島中央站取行李並購買紙本新幹線車票（自由席約 <strong>¥7,440</strong>／指定席約 <strong>¥7,970</strong>），搭九州新幹線（如 14:09 或 16:09 班次，車程約 43–54 分鐘）前往<strong>熊本站</strong>，辦理入住並於熊本市區用餐（連住 3 晚第 1 晚）。
+          </p>
+          <div class="mt-2">
+            <a href="https://www.google.com/maps/search/?api=1&query=Kumamoto+Station" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 熊本站地圖
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-note mt-4 bg-amber-50/90 border border-amber-200/80 rounded-2xl p-3.5 text-xs sm:text-sm text-volcano-900">
+        <strong>新幹線與行李提醒：</strong>九州新幹線無法僅靠 IC 卡餘額直接進出站，請於車站售票機或窗口購買紙本車票；11 月下旬約 17:15 日落，建議傍晚前完成入城與飯店入住。
+      </div>
+
+      <!-- Day 4 當日平價美食前三名 -->
+      <div class="mt-5 pt-4 border-t border-sand-200/90">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-2.5">
+          <h3 class="text-sm font-bold text-volcano-900">🍽️ Day 4 當日平價美食前三名（鹿兒島中午・熊本市區晚餐）</h3>
+          <span class="text-[11px] font-semibold text-moss-800 bg-sand-100 px-2.5 py-0.5 rounded-full">雙城銜接・順路用餐</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+          <div class="bg-sand-50 border border-sand-200 rounded-xl p-3 flex flex-col justify-between space-y-2">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500 text-white">第 1 名</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥1,000–¥1,800</span>
+              </div>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">鹿兒島市區／中央站午間定食</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">從櫻島搭船回市區後用餐，不耽誤下午搭新幹線去熊本。</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E9%B9%BF%E5%85%90%E5%B3%B6%E4%B8%AD%E5%A4%AE%E9%A7%85%20%E3%83%A9%E3%83%B3%E3%83%81" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+              📍 Google Maps 搜尋
+            </a>
+          </div>
+          <div class="bg-sand-50 border border-sand-200 rounded-xl p-3 flex flex-col justify-between space-y-2">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-stone-600 text-white">第 2 名</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥900–¥1,400</span>
+              </div>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">熊本市區／上下通拉麵店</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">黑麻油蒜香熊本拉麵，傍晚抵達熊本後暖身快又方便。</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E7%86%8A%E6%9C%AC%E5%B8%82%20%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+              📍 Google Maps 搜尋
+            </a>
+          </div>
+          <div class="bg-sand-50 border border-sand-200 rounded-xl p-3 flex flex-col justify-between space-y-2">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-terracotta-600 text-white">第 3 名</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥1,000–¥1,900</span>
+              </div>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">熊本市區定食／蕎麥麵食堂</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">口味溫和、選擇彈性，適合連日移動後的晚餐。</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E7%86%8A%E6%9C%AC%E5%B8%82%20%E5%AE%9A%E9%A3%9F" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+              📍 Google Maps 搜尋
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- DAY 5（阿蘇火口開放／火口關閉雙軌切換） -->
+    <!-- ========================================================= -->
+    <article id="day-5" class="bg-white border border-sand-200 rounded-3xl p-5 sm:p-7 shadow-sm scroll-mt-16">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-sand-100">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-terracotta-600 text-white">DAY 5</span>
+            <span class="text-sm font-semibold text-terracotta-700">2027/11/22（一）</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-moss-600/15 text-moss-800">宿：熊本市區（連住第 2 晚）</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-volcano-900 mt-1.5">阿蘇火山（火口開放／火口關閉雙軌備案）</h2>
+        </div>
+        <div class="text-xs sm:text-sm font-semibold text-moss-800 bg-sand-100 px-3 py-2 rounded-xl self-start sm:self-auto">
+          預估交通：約 ¥4,350–¥5,680 / 人
+        </div>
+      </div>
+
+      <!-- 火口狀態切換器 -->
+      <div class="mt-4 bg-sand-100 border border-sand-200 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm text-volcano-900">
+          <strong class="text-terracotta-700">當日火口管制切換：</strong>依阿蘇火山火口警戒與開放公告切換下方山上午餐與健行路線。
+        </div>
+        <div class="inline-flex rounded-xl bg-white p-1 border border-sand-200 self-start sm:self-auto shrink-0">
+          <button id="aso-btn-open" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-terracotta-600 text-white transition">
+            情況 A：火口開放
+          </button>
+          <button id="aso-btn-closed" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-volcano-800 hover:bg-sand-100 transition">
+            情況 B：火口關閉備案
+          </button>
+        </div>
+      </div>
+
+      <!-- 情況 A -->
+      <div id="aso-panel-open" class="mt-5 space-y-5">
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-sky-600 ring-4 ring-sky-500/15"></span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs sm:text-sm font-bold text-sky-900">08:25 九州橫斷特急 1 號 ➔ 09:54 阿蘇站 ➔ 10:25 產交巴士（10:51 草千里 / 11:00 山上）</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-900 border border-sky-300">🎫 阿蘇 JR 須買紙本票</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-900 border border-indigo-300">💳 產交巴士可刷感應卡/付現</span>
+          </div>
+          <p class="text-sm text-volcano-800 mt-1.5 leading-relaxed">
+            <strong>08:25</strong> 搭九州橫斷特急 1 號（自由席約 <strong>¥2,050</strong>／指定席約 <strong>¥2,580</strong>），<strong>09:54</strong> 抵阿蘇站；<strong>10:25</strong> 搭產交巴士「阿蘇登山線」（約 <strong>¥1,000</strong>），<strong>10:51</strong> 經草千里、<strong>11:00</strong> 抵阿蘇山上。
+          </p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <a href="https://www.google.com/maps/search/?api=1&query=Aso+Station+Kumamoto" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 JR 阿蘇站地圖
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Mount+Aso+Nakadake+Crater" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 阿蘇中岳火口地圖
+            </a>
+          </div>
+        </div>
+
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-terracotta-600 ring-4 ring-terracotta-500/15"></span>
+          <div class="text-xs sm:text-sm font-bold text-terracotta-700">11:00 - 13:15｜【情況 A：火口開放】中岳火口與砂千里分開排 ➔ 13:15 回草千里（¥330）</div>
+          <p class="text-sm text-volcano-800 mt-1 leading-relaxed">
+            中岳火口與砂千里分開排隊參觀（火口接駁巴士成人單程 <strong>¥800</strong>），搭山上 <strong>13:15</strong> 巴士於 <strong>13:20</strong> 返回「草千里阿蘇火山博物館前」（車資 <strong>¥330</strong>）。
+          </p>
+          <div class="mt-2">
+            <a href="https://www.google.com/maps/search/?api=1&query=Kusasenrigahama+Aso" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 草千里地圖
+            </a>
+          </div>
+        </div>
+
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-moss-600 ring-4 ring-moss-600/15"></span>
+          <div class="text-xs sm:text-sm font-bold text-moss-800">13:20 - 18:06｜草千里停留約 2 小時 ➔ 15:45 巴士下山 ➔ 16:45 JR 轉乘 18:06 返熊本</div>
+          <p class="text-sm text-volcano-800 mt-1 leading-relaxed">
+            草千里停留約 2 小時用餐與散步；<strong>15:45</strong> 搭產交巴士下山，<strong>16:13</strong> 到阿蘇站；搭 <strong>16:45</strong> JR 豐肥本線（<strong>17:29</strong> 到肥後大津，<strong>17:31</strong> 轉乘，<strong>18:06</strong> 返抵熊本站，單程約 <strong>¥1,300</strong>）。
+          </p>
+        </div>
+      </div>
+
+      <!-- 情況 B -->
+      <div id="aso-panel-closed" class="hidden mt-5 space-y-5">
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-sky-600 ring-4 ring-sky-500/15"></span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs sm:text-sm font-bold text-sky-900">08:25 九州橫斷特急 1 號 ➔ 09:54 阿蘇站 ➔ 10:25 產交巴士 ➔ 10:51 抵草千里</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-900 border border-sky-300">🎫 阿蘇 JR 須買紙本票</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-900 border border-indigo-300">💳 產交巴士可刷感應卡/付現</span>
+          </div>
+          <p class="text-sm text-volcano-800 mt-1.5 leading-relaxed">
+            <strong>08:25</strong> 搭九州橫斷特急 1 號抵阿蘇站（09:54），轉 <strong>10:25</strong> 產交巴士，<strong>10:51</strong> 於「草千里阿蘇火山博物館前」下車。
+          </p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <a href="https://www.google.com/maps/search/?api=1&query=Mount+Kishima+Aso" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 杵島岳地圖
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Mount+Eboshi+Aso" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 烏帽子岳地圖
+            </a>
+          </div>
+        </div>
+
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-terracotta-600 ring-4 ring-terracotta-500/15"></span>
+          <div class="text-xs sm:text-sm font-bold text-terracotta-700">11:00 - 13:15｜【情況 B：火口關閉】改登杵島岳或烏帽子岳＋草千里午餐散步</div>
+          <p class="text-sm text-volcano-800 mt-1 leading-relaxed">
+            中岳火口關閉時，改登<strong>杵島岳</strong>（約 11:00–12:30）或<strong>烏帽子岳</strong>（官方步行約 1 小時 55 分，抓 11:00–13:15），並於草千里用餐與草原散步。
+          </p>
+        </div>
+
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-moss-600 ring-4 ring-moss-600/15"></span>
+          <div class="text-xs sm:text-sm font-bold text-moss-800">15:45 - 18:06｜15:45 草千里搭巴士下山 ➔ 16:45 JR 轉乘 18:06 返熊本</div>
+          <p class="text-sm text-volcano-800 mt-1 leading-relaxed">
+            <strong>15:45</strong> 搭產交巴士下山（16:13 抵阿蘇站），搭 <strong>16:45</strong> JR 豐肥本線（17:29 肥後大津、17:31 轉乘、18:06 返抵熊本站）。
+          </p>
+        </div>
+      </div>
+
+      <div class="detail-note mt-4 bg-amber-50/90 border border-amber-200/80 rounded-2xl p-3.5 text-xs sm:text-sm text-volcano-900">
+        <strong>阿蘇乘車提醒：</strong>JR 豐肥本線阿蘇段無法刷 IC 卡進站，務必事先購買紙本票；肥後大津轉乘僅 2 分鐘（17:29 到／17:31 開），請提前走到月台準備換車。
+      </div>
+
+      <!-- Day 5 當日平價美食前三名 -->
+      <div class="mt-5 pt-4 border-t border-sand-200/90">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-2.5">
+          <h3 class="text-sm font-bold text-volcano-900">🍽️ Day 5 當日平價美食前三名（阿蘇草千里・阿蘇站周邊）</h3>
+          <span class="text-[11px] font-semibold text-moss-800 bg-sand-100 px-2.5 py-0.5 rounded-full">山上草原補給・平價實惠</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+          <div class="bg-sand-50 border border-sand-200 rounded-xl p-3 flex flex-col justify-between space-y-2">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500 text-white">第 1 名</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥1,000–¥1,600</span>
+              </div>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">草千里食堂／草千里周邊餐飲</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">在草千里旁直接解決午餐，省去往返時間，適合搭配 2 小時草原停留。</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E8%8D%89%E5%8D%83%E9%87%8C%E9%A3%9F%E5%A0%82%20%E9%98%BF%E8%98%87" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+              📍 Google Maps 搜尋
+            </a>
+          </div>
+          <div class="bg-sand-50 border border-sand-200 rounded-xl p-3 flex flex-col justify-between space-y-2">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-stone-600 text-white">第 2 名</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥1,200–¥2,200</span>
+              </div>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">Douce Nucca</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">草千里周邊人氣餐廳，景觀與餐點兼具，適合想坐下來慢慢休息。</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Douce%20Nucca%20%E9%98%BF%E8%98%87" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+              📍 Google Maps 搜尋
+            </a>
+          </div>
+          <div class="bg-sand-50 border border-sand-200 rounded-xl p-3 flex flex-col justify-between space-y-2">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-terracotta-600 text-white">第 3 名</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥900–¥1,600</span>
+              </div>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">阿蘇站周邊食堂／咖啡簡餐</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">上下山前後在阿蘇站附近用餐或買輕食帶上山都很方便。</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E8%98%87%E9%A7%85%20%E3%83%A9%E3%83%B3%E3%83%81" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+              📍 Google Maps 搜尋
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- DAY 6（高森去程 10:30 町民巴士・回程約 12:20 預約計程車約 10 分鐘回高森站吃午餐） -->
+    <!-- ========================================================= -->
+    <article id="day-6" class="bg-white border border-sand-200 rounded-3xl p-5 sm:p-7 shadow-sm scroll-mt-16">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-sand-100">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-terracotta-600 text-white">DAY 6</span>
+            <span class="text-sm font-semibold text-terracotta-700">2027/11/23（二・日本國定假日）</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-moss-600/15 text-moss-800">宿：熊本市區（連住第 3 晚）</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-volcano-900 mt-1.5">上色見熊野座神社 → 預約計程車回高森站吃午餐 → 熊本</h2>
+        </div>
+        <div class="text-xs sm:text-sm font-semibold text-moss-800 bg-sand-100 px-3 py-2 rounded-xl self-start sm:self-auto">
+          預估交通：約 ¥1,070 / 人 + 預約計程車（約 10 分鐘）
+        </div>
+      </div>
+
+      <div class="mt-5 space-y-5">
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-amber-600 ring-4 ring-amber-500/15"></span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs sm:text-sm font-bold text-amber-900">08:15 熊本搭 JR 豐肥本線 ➔ 08:52 肥後大津 ➔ 09:26 南阿蘇鐵道 ➔ 10:15 高森站</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-950 border border-amber-300">💴 南阿蘇鐵道備現金</span>
+          </div>
+          <p class="text-sm text-volcano-800 mt-1.5 leading-relaxed">
+            <strong>08:15</strong> 從熊本搭 JR 豐肥本線，<strong>08:52</strong> 抵肥後大津，轉 <strong>09:26</strong> 南阿蘇鐵道直通車，<strong>10:15</strong> 抵達高森站（肥後大津—高森合計約 <strong>¥870</strong>，備現金）。
+          </p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <a href="https://www.google.com/maps/search/?api=1&query=Takamori+Station+Kumamoto" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 高森站地圖
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Kamishikimi+Kumanoimasu+Shrine" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 上色見熊野座神社地圖
+            </a>
+          </div>
+        </div>
+
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-moss-600 ring-4 ring-moss-600/15"></span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs sm:text-sm font-bold text-moss-800">10:30 高森站前搭町民巴士 ➔ 10:46 神社入口（¥200）➔ 神社停留約 90 分鐘</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-950 border border-amber-300">💴 町民巴士 ¥200（現金）</span>
+          </div>
+          <p class="text-sm text-volcano-800 mt-1.5 leading-relaxed">
+            <strong>10:30</strong> 於高森站前搭高森町民巴士「上色見熊野座神社線」（去程搭巴士），<strong>10:46</strong> 抵達「上色見熊野座神社入口」（<strong>¥200</strong>，只收現金）；在神社停留約 <strong>90 分鐘</strong>（約 <strong>12:16</strong> 結束參拜），走石燈籠苔蘚參道、參拜本殿並往穿戶岩方向散步拍照。
+          </p>
+        </div>
+
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-terracotta-600 ring-4 ring-terracotta-500/15"></span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs sm:text-sm font-bold text-terracotta-700">約 12:20 搭預約計程車約 10 分鐘回高森站 ➔ 高森站周邊午餐（忠・王来軒・蘭）➔ 14:34 火車回熊本</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-950 border border-amber-300">💴 回程計程車建議事前預約</span>
+          </div>
+          <p class="text-sm text-volcano-800 mt-1.5 leading-relaxed">
+            約 <strong>12:20</strong> 搭乘<strong>預約計程車</strong>由神社返回高森站周邊（車程約 <strong>10 分鐘</strong>，回程搭計程車）；<strong>12:30–14:10</strong> 於高森站附近享用午餐（<strong>御食事処 忠</strong>、<strong>王来軒</strong>、<strong>食堂 蘭</strong>），並預留時間購票與備妥現金，搭 <strong>14:34</strong> 火車返回熊本（<strong>16:15</strong> 抵達）。
+          </p>
+        </div>
+      </div>
+
+      <div class="detail-note mt-4 bg-amber-50/90 border border-amber-200/80 rounded-2xl p-3.5 text-xs sm:text-sm text-volcano-900">
+        <strong>假日與回程計程車提醒：</strong>11/23 為日本國定假日，高森一帶計程車數量有限，建議提前預約約 <strong>12:20</strong> 從上色見熊野座神社回高森站的計程車，並核對上車點與 14:34 火車發車時間。
+      </div>
+
+      <!-- Day 6 當日平價美食前三名（高森站周邊：忠・王来軒・蘭） -->
+      <div class="mt-5 pt-4 border-t border-sand-200/90">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-2.5">
+          <h3 class="text-sm font-bold text-volcano-900">🍽️ Day 6 當日平價美食前三名（高森站周邊午餐精選）</h3>
+          <span class="text-[11px] font-semibold text-moss-800 bg-sand-100 px-2.5 py-0.5 rounded-full">高森站午餐・好接 14:34 火車</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+          <div class="bg-sand-50 border border-sand-200 rounded-xl p-3 flex flex-col justify-between space-y-2">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500 text-white">第 1 名</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥900–¥1,600</span>
+              </div>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">御食事処 忠</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">高森站周邊老字號食堂，提供定食、高菜飯與麵類，約 12:30 回高森站後順路用餐。</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E5%BE%A1%E9%A3%9F%E4%BA%8B%E5%87%A6%20%E5%BF%A0%20%E9%AB%98%E6%A3%AE" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+              📍 Google Maps 搜尋
+            </a>
+          </div>
+          <div class="bg-sand-50 border border-sand-200 rounded-xl p-3 flex flex-col justify-between space-y-2">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-stone-600 text-white">第 2 名</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥800–¥1,300</span>
+              </div>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">王来軒</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">高森站周邊平價中華麵飯食堂，拉麵、什錦麵與炒飯出餐快，方便銜接 14:34 火車。</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E7%8E%8B%E6%9D%A5%E8%BB%92%20%E9%AB%98%E6%A3%AE" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+              📍 Google Maps 搜尋
+            </a>
+          </div>
+          <div class="bg-sand-50 border border-sand-200 rounded-xl p-3 flex flex-col justify-between space-y-2">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-terracotta-600 text-white">第 3 名</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥900–¥1,500</span>
+              </div>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">食堂 蘭</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">高森站周邊在地食堂，提供定食與丼飯等家常選擇，吃飽後再從容前往車站。</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E9%A3%9F%E5%A0%82%20%E8%98%AD%20%E9%AB%98%E6%A3%AE" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+              📍 Google Maps 搜尋
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- DAY 7 -->
+    <!-- ========================================================= -->
+    <article id="day-7" class="bg-white border border-sand-200 rounded-3xl p-5 sm:p-7 shadow-sm scroll-mt-16">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-sand-100">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-terracotta-600 text-white">DAY 7</span>
+            <span class="text-sm font-semibold text-terracotta-700">2027/11/24（三）</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-moss-600/15 text-moss-800">熊本機場（18:55 飛）→ 台北</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-volcano-900 mt-1.5">熊本城 → 熊本機場（18:55 返台）→ 台北</h2>
+        </div>
+        <div class="text-xs sm:text-sm font-semibold text-moss-800 bg-sand-100 px-3 py-2 rounded-xl self-start sm:self-auto">
+          預估交通：市電 + 利木津巴士約 ¥1,400 / 人
+        </div>
+      </div>
+
+      <div class="mt-5 space-y-5">
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-terracotta-600 ring-4 ring-terracotta-500/15"></span>
+          <div class="text-xs sm:text-sm font-bold text-terracotta-700">08:30 - 11:30｜退房寄行李 ➔ 參訪【熊本城】天守閣與城彩苑</div>
+          <p class="text-sm text-volcano-800 mt-1 leading-relaxed">
+            退房並寄放行李後前往【熊本城】（門票約 ¥800），參觀天守閣、特別見學通路與城彩苑，中午享用午餐並採買伴手禮。
+          </p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <a href="https://www.google.com/maps/search/?api=1&query=Kumamoto+Castle" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 熊本城地圖
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Kumamoto+Airport" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              📍 阿蘇熊本機場地圖
+            </a>
+          </div>
+        </div>
+
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-indigo-600 ring-4 ring-indigo-500/15"></span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs sm:text-sm font-bold text-indigo-900">約 15:00 - 15:30 搭熊本空港利木津巴士往阿蘇熊本機場（車程約 50–65 分鐘）</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-900 border border-indigo-300">💳 感應式信用卡 / 付現</span>
+          </div>
+          <p class="text-sm text-volcano-800 mt-1.5 leading-relaxed">
+            取行李後搭乘<strong>熊本空港利木津巴士</strong>（約 <strong>¥1,100–¥1,200</strong>，可刷感應式信用卡或付現），於 <strong>18:55</strong> 航班起飛前約 2.5–3 小時抵達阿蘇熊本機場辦理登機手續。
+          </p>
+        </div>
+
+        <div class="timeline-item relative pl-7 timeline-line">
+          <span class="absolute left-0 top-1 w-4 h-4 rounded-full bg-moss-700 ring-4 ring-moss-700/15"></span>
+          <div class="text-xs sm:text-sm font-bold text-moss-800">18:55 熊本機場起飛 ➔ 返抵台北</div>
+          <p class="text-sm text-volcano-800 mt-1 leading-relaxed">
+            <strong>18:55</strong> 搭乘航班返回台北，結束 7 天 6 夜南九州到中九州火山健行與溫泉之旅。
+          </p>
+        </div>
+      </div>
+
+      <div class="detail-note mt-4 bg-sky-50/90 border border-sky-200/80 rounded-2xl p-3.5 text-xs sm:text-sm text-volcano-900">
+        <strong>退稅與託運提醒：</strong>若攜帶需海關查驗的免稅品，請<strong>先至海關櫃檯辦理查驗，再辦理行李託運</strong>；托運行李前請先確認免稅商品是否需隨身或符合海關規定。
+      </div>
+
+      <!-- Day 7 當日平價美食前三名 -->
+      <div class="mt-5 pt-4 border-t border-sand-200/90">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-2.5">
+          <h3 class="text-sm font-bold text-volcano-900">🍽️ Day 7 當日平價美食前三名（熊本城・櫻町・熊本機場）</h3>
+          <span class="text-[11px] font-semibold text-moss-800 bg-sand-100 px-2.5 py-0.5 rounded-full">返台前最後一餐・方便趕機</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+          <div class="bg-sand-50 border border-sand-200 rounded-xl p-3 flex flex-col justify-between space-y-2">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500 text-white">第 1 名</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥900–¥1,600</span>
+              </div>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">櫻之馬場 城彩苑（櫻花小路）</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">就在熊本城旁，海苔飯糰、炸物與在地小吃多，逛完熊本城直接吃最省時。</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E6%A1%9C%E3%81%AE%E9%A6%AC%E5%A0%B4%20%E5%9F%8E%E5%BD%A9%E8%8B%91" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+              📍 Google Maps 搜尋
+            </a>
+          </div>
+          <div class="bg-sand-50 border border-sand-200 rounded-xl p-3 flex flex-col justify-between space-y-2">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-stone-600 text-white">第 2 名</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥1,000–¥1,800</span>
+              </div>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">SAKURA MACHI Kumamoto 美食街</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">就在利木津巴士乘車點旁，用餐、買伴手禮與搭巴士去機場一條龍。</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=SAKURA%20MACHI%20Kumamoto" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+              📍 Google Maps 搜尋
+            </a>
+          </div>
+          <div class="bg-sand-50 border border-sand-200 rounded-xl p-3 flex flex-col justify-between space-y-2">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-terracotta-600 text-white">第 3 名</span>
+                <span class="text-xs font-bold text-moss-800">約 ¥1,000–¥2,000</span>
+              </div>
+              <div class="font-bold text-xs sm:text-sm text-volcano-900 mt-1.5">阿蘇熊本機場 航廈餐廳／簡餐</div>
+              <p class="text-xs text-volcano-800/85 mt-1 leading-relaxed">若市區時間較趕，到機場後於航廈內輕鬆用餐再通關候機最安心。</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E8%98%87%E7%86%8A%E6%9C%AC%E7%A9%BA%E6%B8%AF%20%E3%83%A9%E3%83%B3%E3%83%81" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition self-start">
+              📍 Google Maps 搜尋
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- ⛅ 即時天氣與 11 月下旬健行穿著參考 -->
+    <!-- ========================================================= -->
+    <section id="weather-section" class="bg-white border border-sand-200 rounded-3xl p-5 sm:p-7 shadow-sm scroll-mt-16">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-sand-100">
+        <div>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-700 text-white">即時天氣</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-volcano-900 mt-1.5">各站即時天氣（Open-Meteo）與 11 月下旬健行建議</h2>
+        </div>
+        <button id="refresh-weather-btn" type="button" class="self-start sm:self-auto px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sky-700 text-white hover:bg-sky-800 transition">
+          重新整理即時天氣
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-volcano-800/85 mt-3 leading-relaxed">
+        下方即時天氣由 <strong>Open-Meteo</strong> 擷取各停靠站目前氣溫、體感、降雨機率與風速；11 月下旬前往<strong>韓國岳（1,700m）</strong>、<strong>大浪池</strong>與<strong>阿蘇山上</strong>時，山頂風大且氣溫明顯低於平地，請務必備妥防風外套、保暖中層、手套與毛帽。
+      </p>
+
+      <div id="weather-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 mt-4">
+        <div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 text-xs text-volcano-800">正在載入各站即時天氣...</div>
       </div>
     </section>
 
-    <!-- SECTION 4: TOOLS (WEATHER, SPLIT BILL, TAX-FREE) -->
-    <section id="sec-tools" class="section-panel">
-      <div class="grid-2">
-        <div class="card">
-          <h2>即時天氣參考（Open-Meteo）</h2>
-          <p class="slot-desc">顯示鹿兒島、霧島（丸尾）、阿蘇／高森與熊本目前即時天氣（2027 年 11 月實際氣溫請於出發前 1 週查看當地預報）。</p>
-          <button class="action-btn" id="refreshWeatherBtn" style="margin-top:10px;">重新整理天氣</button>
-          <div class="weather-grid" id="weatherGrid">
-            <div class="weather-box">載入中...</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2>旅伴分帳計算器</h2>
-          <p class="slot-desc">適合記錄計程車、共同餐飲或共用票券支出並平均分攤。</p>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; margin-bottom:12px;">
-            <input type="text" id="expTitle" placeholder="項目（例如：12:20 高森計程車）" style="flex:1; min-width:150px;" />
-            <input type="number" id="expAmount" placeholder="金額 (¥)" min="0" step="1" style="width:110px;" />
-            <input type="number" id="expPeople" value="2" min="1" max="20" style="width:74px;" title="分攤人數" />
-            <button class="action-btn" id="addExpBtn">新增</button>
-          </div>
-          <div id="expList"></div>
-          <div id="expSummary" style="margin-top:12px; font-weight:700; color:var(--primary);"></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>Day 7 熊本機場退稅查驗提醒</h2>
-        <p class="slot-desc">
-          若在日本店鋪以先付含稅價方式辦理免稅購物，抵達熊本機場後、<strong>在航空公司櫃檯託運行李前</strong>，務必攜帶免稅商品與護照前往海關辦理確認與退稅手續，切勿提前將免稅品封入託運行李。航班 <strong>18:55</strong> 起飛，建議 <strong>16:00–16:15</strong> 前抵達熊本機場。
+    <!-- ========================================================= -->
+    <!-- 🍜 每日平價美食前三名總覽（含高森站午餐前三名） -->
+    <!-- ========================================================= -->
+    <section id="food-section" class="bg-white border border-sand-200 rounded-3xl p-5 sm:p-7 shadow-sm scroll-mt-16">
+      <div class="pb-4 border-b border-sand-100">
+        <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-600 text-white">美食前三名</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-volcano-900 mt-1.5">7 日平價美食前三名快速總覽（含高森站午餐精選）</h2>
+        <p class="text-xs sm:text-sm text-volcano-800/85 mt-1">
+          以行程動線順路、平價實惠與口味彈性為核心整理；Day 6 回高森站後重點精選<strong>御食事処 忠</strong>、<strong>王来軒</strong>與<strong>食堂 蘭</strong>。
         </p>
       </div>
+
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-sand-100 text-volcano-900 border-b border-sand-200">
+              <th class="py-2.5 px-3 font-bold rounded-tl-xl">日期 / 區域</th>
+              <th class="py-2.5 px-3 font-bold">🥇 第 1 名</th>
+              <th class="py-2.5 px-3 font-bold">🥈 第 2 名</th>
+              <th class="py-2.5 px-3 font-bold rounded-tr-xl">🥉 第 3 名</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-sand-100 text-volcano-800">
+            <tr>
+              <td class="py-2.5 px-3 font-semibold">D1 霧島・丸尾</td>
+              <td class="py-2.5 px-3">霧島溫泉市場</td>
+              <td class="py-2.5 px-3">Gamakoan</td>
+              <td class="py-2.5 px-3">黑豬之館</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-semibold">D2 霧島・丸尾</td>
+              <td class="py-2.5 px-3">丸尾溫泉周邊食堂</td>
+              <td class="py-2.5 px-3">霧島溫泉市場</td>
+              <td class="py-2.5 px-3">霧島神宮周邊蕎麥麵／定食</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-semibold">D3 鹿兒島市區</td>
+              <td class="py-2.5 px-3">黑勝亭</td>
+              <td class="py-2.5 px-3">中央站／天文館拉麵・食堂</td>
+              <td class="py-2.5 px-3">鹿兒島市區定食／蕎麥麵</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-semibold">D4 鹿兒島 ➔ 熊本</td>
+              <td class="py-2.5 px-3">鹿兒島中央站午間定食</td>
+              <td class="py-2.5 px-3">熊本市區／上下通拉麵</td>
+              <td class="py-2.5 px-3">熊本市區定食／蕎麥麵</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-semibold">D5 阿蘇・草千里</td>
+              <td class="py-2.5 px-3">草千里食堂／周邊餐飲</td>
+              <td class="py-2.5 px-3">Douce Nucca</td>
+              <td class="py-2.5 px-3">阿蘇站周邊食堂／簡餐</td>
+            </tr>
+            <tr class="bg-amber-50/50">
+              <td class="py-2.5 px-3 font-bold text-terracotta-700">D6 高森站午餐</td>
+              <td class="py-2.5 px-3 font-semibold">御食事処 忠</td>
+              <td class="py-2.5 px-3 font-semibold">王来軒</td>
+              <td class="py-2.5 px-3 font-semibold">食堂 蘭</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-semibold">D7 熊本城・機場</td>
+              <td class="py-2.5 px-3">櫻之馬場 城彩苑</td>
+              <td class="py-2.5 px-3">SAKURA MACHI Kumamoto</td>
+              <td class="py-2.5 px-3">阿蘇熊本機場航廈餐飲</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
-    <!-- SECTION 5: FULL SOURCE VIEWER -->
-    <section id="sec-source" class="section-panel">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2>完整單檔 HTML 語法</h2>
-            <p class="slot-desc">可直接複製下方完整原始碼存為 <code>kyushu-itinerary-2027.html</code> 使用。</p>
-          </div>
-          <div>
-            <button class="action-btn" id="copySourceBtn">複製全部語法</button>
-            <span class="copy-status" id="copyStatus"></span>
-          </div>
+    <!-- ========================================================= -->
+    <!-- 🗣️ 旅途實用日語翻譯卡 -->
+    <!-- ========================================================= -->
+    <section id="translator-section" class="bg-white border border-sand-200 rounded-3xl p-5 sm:p-7 shadow-sm scroll-mt-16">
+      <div class="pb-4 border-b border-sand-100">
+        <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-terracotta-600 text-white">日語翻譯</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-volcano-900 mt-1.5">現場即用日語字卡（交通・回程計程車・餐廳口味）</h2>
+        <p class="text-xs sm:text-sm text-volcano-800/85 mt-1">
+          點選「朗讀日語」可透過瀏覽器語音播放，或直接放大螢幕給司機與店員看。
+        </p>
+      </div>
+
+      <div id="phrase-cards" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-4"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 🧾 分帳計算機 -->
+    <!-- ========================================================= -->
+    <section id="split-bill-section" class="bg-white border border-sand-200 rounded-3xl p-5 sm:p-7 shadow-sm scroll-mt-16">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-sand-100">
+        <div>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-700 text-white">分帳計算</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-volcano-900 mt-1.5">同行分帳與高森回程計程車分攤計算機</h2>
         </div>
-        <pre class="source-code" id="sourceCodeBlock"></pre>
+        <button id="reset-split-btn" type="button" class="self-start sm:self-auto px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+          重設預設分帳項目
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4 bg-sand-50 border border-sand-200 rounded-2xl p-4">
+        <div>
+          <label for="split-people-count" class="block text-xs font-bold text-volcano-900 mb-1">同行人數</label>
+          <input id="split-people-count" type="number" min="1" max="20" value="2" class="w-full px-3 py-2 rounded-xl border border-sand-200 bg-white text-sm font-semibold text-volcano-900" />
+        </div>
+        <div>
+          <label for="split-jpy-to-twd" class="block text-xs font-bold text-volcano-900 mb-1">日圓匯率參考（1 JPY = ? TWD）</label>
+          <input id="split-jpy-to-twd" type="number" step="0.001" min="0.01" value="0.215" class="w-full px-3 py-2 rounded-xl border border-sand-200 bg-white text-sm font-semibold text-volcano-900" />
+        </div>
+        <div class="flex flex-col justify-center bg-white border border-sand-200 rounded-xl px-3.5 py-2">
+          <div class="text-xs text-volcano-800/75">每人平均應付（JPY / 約 TWD）</div>
+          <div id="split-per-person" class="text-base sm:text-lg font-bold text-indigo-800 mt-0.5">¥0（約 NT$0）</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 mt-4">
+        <input id="split-item-name" type="text" placeholder="項目名稱（例如：神社回高森站計程車）" class="sm:col-span-2 px-3 py-2 rounded-xl border border-sand-200 bg-white text-xs sm:text-sm" />
+        <input id="split-item-amount" type="number" min="0" placeholder="金額（¥）" class="px-3 py-2 rounded-xl border border-sand-200 bg-white text-xs sm:text-sm" />
+        <button id="add-split-item-btn" type="button" class="px-4 py-2 rounded-xl bg-indigo-700 text-white text-xs sm:text-sm font-bold hover:bg-indigo-800 transition">
+          + 新增分帳項目
+        </button>
+      </div>
+
+      <div id="split-items-list" class="mt-4 space-y-2"></div>
+
+      <div class="mt-4 pt-3 border-t border-sand-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <span class="font-bold text-volcano-900">分帳項目總計：<span id="split-total-jpy" class="text-terracotta-700">¥0</span></span>
+        <span class="text-volcano-800/80">約合台幣：<strong id="split-total-twd">NT$0</strong></span>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ¥ 預估單買交通預算與付款方式總表 -->
+    <!-- ========================================================= -->
+    <section id="expenses-section" class="bg-white border border-sand-200 rounded-3xl p-5 sm:p-7 shadow-sm scroll-mt-16">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-sand-100">
+        <div>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-moss-700 text-white">預算與付款</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-volcano-900 mt-1.5">單買交通預算明細（免 JR Pass）與付款分流</h2>
+        </div>
+        <div class="inline-flex rounded-xl bg-sand-100 p-1 border border-sand-200 self-start sm:self-auto">
+          <button id="seat-mode-free" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-moss-700 text-white transition">
+            自由席基準
+          </button>
+          <button id="seat-mode-reserved" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-volcano-800 hover:bg-white transition">
+            指定席參考
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-sand-100 text-volcano-900 border-b border-sand-200">
+              <th class="py-2.5 px-3 font-bold rounded-tl-xl">天數</th>
+              <th class="py-2.5 px-3 font-bold">主要交通路段</th>
+              <th class="py-2.5 px-3 font-bold">付款方式</th>
+              <th class="py-2.5 px-3 font-bold text-right rounded-tr-xl">預估費用（/人）</th>
+            </tr>
+          </thead>
+          <tbody id="budget-table-body" class="divide-y divide-sand-100 text-volcano-800"></tbody>
+          <tfoot>
+            <tr class="bg-sand-100/90 font-bold text-volcano-900 border-t-2 border-sand-200">
+              <td colspan="3" class="py-3 px-3">每人預估單買交通合計（不含高森回程預約計程車車資）</td>
+              <td id="budget-total-cell" class="py-3 px-3 text-right text-terracotta-700">約 ¥24,490</td>
+            </tr>
+          </tfoot>
+        </table>
       </div>
     </section>
   </main>
 
+  <!-- 頁尾 -->
+  <footer class="bg-volcano-900 text-sand-200/80 border-t border-volcano-800 mt-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>2027/11/18 – 2027/11/24 南九州到中九州・火山健行與溫泉旅圖</div>
+      <div class="text-sand-200/60">實際班次與火口開放以當季官方公告為準</div>
+    </div>
+  </footer>
+
   <script>
-    const ITINERARY_DAYS = [
-      {
-        day: "Day 1",
-        date: "2027/11/18（四）",
-        title: "鹿兒島機場（11:00 抵）→ 丸尾溫泉",
-        stay: "Kirishima Kokusai Hotel（第 1 晚）",
-        tags: ["11:00 抵達", "12:30 接駁巴士", "溫泉市場／霧島神宮二選一"],
-        slots: [
-          { time: "11:00 - 12:00", place: "鹿兒島機場入境與購票", desc: "辦理入境領行李，購買「霧島のったりおりたりマイプラン」一日券（¥1,500），前往 9 號巴士站牌。" },
-          { time: "12:30 - 13:00", place: "霧島神宮アクセスバス → 丸尾①", desc: "搭乘 12:30 直達丸尾①（30 分鐘；若延誤則搭 14:30 → 15:00 班次）。" },
-          { time: "13:00 - 13:20", place: "Kirishima Kokusai Hotel 寄放行李", desc: "步行前往飯店寄放行李，下午時間充裕。" },
-          { time: "13:20 - 16:30", place: "下午充裕時段（二選一）", desc: "路線 A：逛霧島溫泉市場、丸尾瀑布散步與泡足湯；路線 B：善用一日券搭巴士往返霧島神宮參拜。" },
-          { time: "17:30 - 20:30", place: "晚餐與泡湯休息", desc: "於飯店或丸尾周邊用餐並泡溫泉，為隔日火山健行儲備體力。" }
-        ],
-        foods: [
-          { rank: "第 1 名", name: "霧島溫泉市場（溫泉蒸蛋・黑豬肉包）", note: "丸尾溫泉區步行可達，適合午後當點心或輕食。", query: "霧島温泉市場" },
-          { rank: "第 2 名", name: "丸尾周邊在地食堂／定食店", note: "提供黑豬肉、烏龍麵或簡餐，適合傍晚不想走太遠時用餐。", query: "丸尾 食事処 霧島" },
-          { rank: "第 3 名", name: "霧島神宮參道周邊茶屋／食堂", note: "若下午加碼去霧島神宮，可在參道附近吃碗蕎麥麵或點心。", query: "霧島神宮 食事" }
-        ]
-      },
-      {
-        day: "Day 2",
-        date: "2027/11/19（五）",
-        title: "韓國岳－大浪池火山健行",
-        stay: "Kirishima Kokusai Hotel（第 2 晚）",
-        tags: ["08:31 巴士", "11:30／13:30 停損點", "16:00／16:06 末班車"],
-        slots: [
-          { time: "07:00 - 08:15", place: "早餐與行前整備", desc: "用早餐並備妥行動糧、飲水與防風保暖層，08:15 前至丸尾溫泉⑤站牌排隊。" },
-          { time: "08:31 - 08:56", place: "霧島連山周遊巴士 → 蝦野高原", desc: "丸尾溫泉⑤出發，約 08:56 抵蝦野高原（備現金），09:10 左右起登。" },
-          { time: "11:00 - 13:30", place: "韓國岳山頂 → 大浪池休憩所", desc: "11:30 前未離韓國岳山頂則原路折返；13:30 前未離大浪池休憩所則直接下大浪池登山口。" },
-          { time: "16:00 / 16:06", place: "末班巴士返丸尾溫泉", desc: "蝦野高原 16:00／大浪池登山口 16:06 搭末班車回丸尾（只收現金），回飯店泡湯與晚餐。" }
-        ],
-        foods: [
-          { rank: "第 1 名", name: "超商／丸尾自備飯糰與行動糧", note: "健行日最省時可靠，建議前一晚或一早備齊。", query: "霧島 丸尾 コンビニ" },
-          { rank: "第 2 名", name: "蝦野高原／登山口周邊輕食", note: "視當日營業狀況補充熱飲或簡餐。", query: "えびの高原 レストハウス" },
-          { rank: "第 3 名", name: "丸尾溫泉區晚餐食堂", note: "下山回丸尾後吃熱食補充體力，口味適中不重鹹。", query: "霧島 丸尾 居酒屋 定食" }
-        ]
-      },
-      {
-        day: "Day 3",
-        date: "2027/11/20（六）",
-        title: "丸尾 → 國分 → 鹿兒島神宮 → 鹿兒島城",
-        stay: "鹿兒島市區飯店（1 晚）",
-        tags: ["08:58 巴士", "鹿兒島神宮", "鹿兒島城（鶴丸城跡）"],
-        slots: [
-          { time: "08:58 - 09:52", place: "丸尾③ → JR 國分站", desc: "搭路線巴士往國分站（約 ¥1,170，只收現金）。" },
-          { time: "09:59 - 10:20", place: "國分 → 隼人 → 鹿兒島神宮", desc: "09:59 JR 往隼人（約 ¥230，可刷 IC 卡），步行約 15 分鐘抵鹿兒島神宮。" },
-          { time: "10:20 - 11:30", place: "參拜鹿兒島神宮", desc: "停留約 70 分鐘，11:30 準時離開步行回隼人站。" },
-          { time: "11:56 - 12:27", place: "隼人 → 鹿兒島中央站", desc: "搭 JR 特急きりしま 7 號抵鹿兒島中央站，享用午餐後前往市區寄行李。" },
-          { time: "14:30 - 17:00", place: "鹿兒島城（鶴丸城跡）與市區散策", desc: "下午走訪鹿兒島城石垣、御樓門與周邊文化散步路線，晚間於市區用餐並入住鹿兒島。" }
-        ],
-        foods: [
-          { rank: "第 1 名", name: "鹿兒島中央站周邊黑豚豬排／定食店", note: "中午抵達中央站後方便用餐，出餐效率高。", query: "鹿児島中央駅 とんかつ" },
-          { rank: "第 2 名", name: "天文館通平價拉麵／食堂", note: "晚餐選擇多，適合逛完鹿兒島城後散步前往。", query: "天文館 ラーメン 定食" },
-          { rank: "第 3 名", name: "鹿兒島中央站地下街／周邊食堂", note: "想吃清爽或家常定食、麵食時的方便選擇。", query: "鹿児島中央駅 食堂" }
-        ]
-      },
-      {
-        day: "Day 4",
-        date: "2027/11/21（日）",
-        title: "鹿兒島港 ⇄ 櫻島 → 傍晚新幹線回熊本",
-        stay: "熊本市區飯店（連住第 1 晚）",
-        tags: ["08:30 櫻島渡輪", "湯之平展望所・溶岩足湯", "傍晚新幹線赴熊本"],
-        slots: [
-          { time: "07:30 - 08:45", place: "退房寄行李 → 鹿兒島港", desc: "寄放行李後搭市電或巴士至鹿兒島港櫻島渡輪碼頭。" },
-          { time: "08:30 - 12:00", place: "櫻島渡輪 ⇄ 櫻島精華遊覽", desc: "渡輪約 15 分鐘（下船付約 ¥250），搭乘觀光周遊巴士前往湯之平展望所，並至溶岩なぎさ公園足湯與步道散步，中午返回市區。" },
-          { time: "14:00 - 17:00", place: "取行李 → 九州新幹線 → 熊本", desc: "於鹿兒島中央站買紙本新幹線車票（自由席約 ¥7,440／指定席約 ¥7,970），傍晚抵達熊本站辦理入住。" },
-          { time: "18:00 - 20:30", place: "熊本市區晚餐與散步", desc: "搭市電逛上下通或市區餐館，享用晚餐並早點休息。" }
-        ],
-        foods: [
-          { rank: "第 1 名", name: "鹿兒島市區／中央站午餐", note: "12:00 過後回到鹿兒島市區用餐，時間充裕不趕車。", query: "鹿児島中央駅 ランチ" },
-          { rank: "第 2 名", name: "熊本站／市區平價拉麵店", note: "傍晚抵熊本後快速暖胃的經典選擇。", query: "熊本 ラーメン" },
-          { rank: "第 3 名", name: "熊本市區定食／居酒屋小食", note: "適合挑選口味適中、份量剛好的餐點。", query: "熊本 定食" }
-        ]
-      },
-      {
-        day: "Day 5",
-        date: "2027/11/22（一）",
-        title: "阿蘇火山（火口開放／火口關閉雙軌備案）",
-        stay: "熊本市區飯店（連住第 2 晚）",
-        tags: ["08:25 九州橫斷特急 1 號", "10:25 產交巴士", "火口雙軌切換"],
-        isAso: true,
-        slotsOpen: [
-          { time: "08:25 - 09:54", place: "熊本站 → JR 阿蘇站", desc: "搭九州橫斷特急 1 號（需買紙本車票，阿蘇站不可刷 IC 卡）。" },
-          { time: "10:25 - 11:00", place: "阿蘇站前 → 草千里／阿蘇山上", desc: "搭產交巴士「阿蘇登山線」（約 ¥1,000），10:51 經草千里、11:00 抵阿蘇山上。" },
-          { time: "11:00 - 13:15", place: "【情況 A：火口開放】中岳火口與砂千里", desc: "分開排隊參觀中岳火口與砂千里（火口接駁成人單程 ¥800），13:15 搭巴士回草千里（¥330）。" },
-          { time: "13:20 - 15:45", place: "草千里午餐與草原散步", desc: "停留約 2 小時用餐與散步，15:45 搭產交巴士下山（16:13 抵阿蘇站）。" },
-          { time: "16:45 - 18:06", place: "阿蘇站 → 肥後大津 → 熊本站", desc: "搭 JR 豐肥本線（17:29 抵肥後大津，17:31 轉乘，18:06 返抵熊本站）。" }
-        ],
-        slotsClosed: [
-          { time: "08:25 - 09:54", place: "熊本站 → JR 阿蘇站", desc: "搭九州橫斷特急 1 號（需買紙本車票）。" },
-          { time: "10:25 - 10:51", place: "阿蘇站前 → 草千里阿蘇火山博物館前", desc: "搭產交巴士於草千里下車。" },
-          { time: "11:00 - 13:15", place: "【情況 B：火口關閉】杵島岳或烏帽子岳", desc: "改登杵島岳（約 11:00–12:30）或烏帽子岳（官方約 1 小時 55 分），眺望阿蘇破火山口與草千里。" },
-          { time: "13:15 - 15:45", place: "草千里午餐與休息", desc: "下山後於草千里用餐、喝熱飲與散步，15:45 搭產交巴士下山（16:13 抵阿蘇站）。" },
-          { time: "16:45 - 18:06", place: "阿蘇站 → 肥後大津 → 熊本站", desc: "搭 JR 豐肥本線經肥後大津轉乘，18:06 返回熊本站。" }
-        ],
-        foods: [
-          { rank: "第 1 名", name: "草千里食堂／草千里周邊餐飲", note: "在草原旁用餐最順路，省去往返火口與市區的移動。", query: "草千里 食事" },
-          { rank: "第 2 名", name: "阿蘇站周邊食堂／咖啡簡餐", note: "適合搭車前後快速補充能量或買輕食帶上山。", query: "阿蘇駅 ランチ" },
-          { rank: "第 3 名", name: "熊本市區晚餐食堂", note: "18:06 回到熊本後在市區悠閒吃晚餐。", query: "熊本 夕食" }
-        ]
-      },
-      {
-        day: "Day 6",
-        date: "2027/11/23（二・國定假日）",
-        title: "上色見熊野座神社 → 預約計程車回高森吃午餐 → 熊本",
-        stay: "熊本市區飯店（連住第 3 晚）",
-        tags: ["08:15→10:15 抵高森", "10:30 町民巴士去", "約 12:20 預約計程車回", "14:34 火車回熊本"],
-        slots: [
-          { time: "08:15 - 10:15", place: "熊本 → 肥後大津 → 高森站", desc: "搭 JR 豐肥本線轉南阿蘇鐵道，10:15 抵達高森站（肥後大津—高森合計約 ¥870，備現金）。" },
-          { time: "10:30 - 10:46", place: "高森站前 → 上色見熊野座神社入口", desc: "於高森站前搭高森町民巴士「上色見熊野座神社線」，10:46 抵達神社入口（¥200，只收現金）。" },
-          { time: "10:46 - 12:16", place: "上色見熊野座神社參拜（約 90 分鐘）", desc: "走石燈籠參道、參拜本殿並往穿戶岩方向散步拍照，留意階梯防滑。" },
-          { time: "約 12:20 - 12:30", place: "搭預約計程車返回高森站", desc: "約 12:20 搭乘預約計程車由神社返回高森站周邊，車程約 10 分鐘。" },
-          { time: "12:30 - 14:10", place: "高森站周邊午餐與候車準備", desc: "於高森站周邊用餐（忠、王来軒、蘭），並預留時間購票與備妥現金。" },
-          { time: "14:34 - 16:15", place: "高森站 → 立野／肥後大津 → 熊本站", desc: "14:34 搭火車（南阿蘇鐵道轉 JR 豐肥本線）返回熊本站，16:15 抵達。" }
-        ],
-        foods: [
-          { rank: "第 1 名", name: "御食事処 忠", note: "高森站周邊傳統食堂，適合中午回高森站後用餐。", query: "御食事処 忠 高森" },
-          { rank: "第 2 名", name: "王来軒", note: "高森站周邊中華麵飯食堂，出餐節奏快，方便銜接 14:34 火車。", query: "王来軒 高森" },
-          { rank: "第 3 名", name: "食堂 蘭", note: "高森站周邊在地食堂，提供定食與家常料理選擇。", query: "食堂 蘭 高森" }
-        ]
-      },
-      {
-        day: "Day 7",
-        date: "2027/11/24（三）",
-        title: "上午熊本城 → 熊本機場（18:55 航班）→ 台北",
-        stay: "返抵台灣",
-        tags: ["上午熊本城", "15:10 利木津巴士", "18:55 熊本機場起飛"],
-        slots: [
-          { time: "08:00 - 08:30", place: "退房寄行李 → 搭市電往熊本城", desc: "退房並將行李寄放飯店櫃檯，搭熊本市電前往熊本城。" },
-          { time: "09:00 - 13:15", place: "熊本城與櫻之馬場城彩苑", desc: "上午參觀熊本城天守閣與園區，中午於城彩苑用餐與採買伴手禮，時間充裕。" },
-          { time: "15:10 - 16:15", place: "空港利木津巴士 → 熊本機場", desc: "於櫻町巴士總站或通町筋搭利木津巴士直達熊本機場（¥1,400，免預約、依排隊上車，建議 15:00 前排隊）。" },
-          { time: "16:15 - 18:55", place: "退稅查驗、報到與 18:55 返台", desc: "託運行李前先帶免稅品與護照至海關辦理確認與退稅手續，再完成報到、安檢並搭乘 18:55 航班返台。" }
-        ],
-        foods: [
-          { rank: "第 1 名", name: "櫻之馬場 城彩苑餐飲店", note: "逛完熊本城後順路用餐與買伴手禮，動線最順。", query: "桜の馬場 城彩苑 食事" },
-          { rank: "第 2 名", name: "通町筋／櫻町周邊定食或麵店", note: "下午搭利木津巴士前在市中心輕鬆用餐。", query: "熊本 桜町 ランチ" },
-          { rank: "第 3 名", name: "熊本機場航廈內輕食", note: "若時間較緊或想留胃口到機場，可在航廈內簡餐。", query: "熊本空港 飲食店" }
-        ]
-      }
-    ];
-
-    const PHRASES = [
-      {
-        cat: "taxi",
-        jp: "12時20分頃に上色見熊野座神社から高森駅までタクシーを予約したいです。",
-        ro: "Jūni-ji nijuppun-goro ni Kamishikimi Kumanoimasu Jinja kara Takamori-eki made takushī o yoyaku shitai desu.",
-        zh: "我想預約 12:20 左右從上色見熊野座神社到高森站的計程車。"
-      },
-      {
-        cat: "taxi",
-        jp: "片道だいたい何分かかりますか？大人〇人で乗ります。",
-        ro: "Katamichi daitai nanpun kakarimasu ka? Otona 〇-nin de norimasu.",
-        zh: "單程大約需要幾分鐘？我們有 〇 位大人搭乘。（高森神社回高森站約 10 分鐘）"
-      },
-      {
-        cat: "pickup",
-        jp: "乗車場所は上色見熊野座神社の入り口付近で大丈夫ですか？",
-        ro: "Jōsha basho wa Kamishikimi Kumanoimasu Jinja no iriguchi fukin de daijōbu desu ka?",
-        zh: "上車地點在上色見熊野座神社入口附近可以嗎？"
-      },
-      {
-        cat: "pickup",
-        jp: "今そちらに着きました。どこで待てばいいですか？",
-        ro: "Ima sochira ni tsukimashita. Doko de mateba ī desu ka?",
-        zh: "我現在已經到那邊了。請問要在哪裡等比較好？"
-      },
-      {
-        cat: "taxi",
-        jp: "すみません、今すぐ（または〇時に）タクシーを呼んでいただけますか？",
-        ro: "Sumimasen, ima sugu (mata wa 〇-ji ni) takushī o yonde itadakemasu ka?",
-        zh: "不好意思，請問可以幫我現在（或於 〇 點）叫計程車嗎？"
-      },
-      {
-        cat: "general",
-        jp: "高森駅まで14時34分の電車に間に合うように行きたいです。",
-        ro: "Takamori-eki made jūyo-ji sanjūyon-pun no densha ni maniau yō ni ikitai desu.",
-        zh: "我想趕上 14:34 從高森站出發的電車。"
-      }
-    ];
-
-    let activeDayIdx = 0;
-    let asoMode = "open";
-    let phraseCat = "all";
-    let expenses = [
-      { title: "Day 6 約 12:20 高森神社→高森站計程車", amount: 1800, people: 2 }
-    ];
-
-    // Theme switching
-    document.querySelectorAll(".theme-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".theme-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        document.body.setAttribute("data-theme", btn.dataset.theme);
-        syncSourceBlock();
-      });
-    });
-
-    // Main section tabs
-    document.querySelectorAll(".nav-tab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        document.querySelectorAll(".nav-tab").forEach((t) => t.classList.remove("active"));
-        document.querySelectorAll(".section-panel").forEach((p) => p.classList.remove("active"));
-        tab.classList.add("active");
-        document.getElementById("sec-" + tab.dataset.section).classList.add("active");
-        if (tab.dataset.section === "source") {
-          syncSourceBlock();
-        }
-      });
-    });
-
-    function renderDayTabs() {
-      const wrap = document.getElementById("dayTabs");
-      wrap.innerHTML = ITINERARY_DAYS.map((d, idx) => `
-        <button class="day-tab ${idx === activeDayIdx ? "active" : ""}" data-idx="${idx}">
-          <span class="d-num">${d.day} · ${d.date.split("（")[0].slice(5)}</span>
-          <span class="d-title">${d.title.split("→")[0].trim().slice(0, 10)}</span>
-        </button>
-      `).join("");
-
-      wrap.querySelectorAll(".day-tab").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeDayIdx = Number(btn.dataset.idx);
-          renderDayTabs();
-          renderDayContent();
+    (function () {
+      // 1. 詳細提醒顯示切換
+      const toggleNotesBtn = document.getElementById('toggle-all-notes-btn');
+      let notesVisible = true;
+      if (toggleNotesBtn) {
+        toggleNotesBtn.addEventListener('click', () => {
+          notesVisible = !notesVisible;
+          document.querySelectorAll('.detail-note').forEach((el) => {
+            el.classList.toggle('hidden', !notesVisible);
+          });
+          toggleNotesBtn.textContent = notesVisible ? '隱藏詳細提醒' : '顯示詳細提醒';
         });
-      });
-    }
+      }
 
-    function renderDayContent() {
-      const d = ITINERARY_DAYS[activeDayIdx];
-      const slots = d.isAso
-        ? (asoMode === "open" ? d.slotsOpen : d.slotsClosed)
-        : d.slots;
+      // 2. Day 5 阿蘇火口雙軌切換
+      const asoBtnOpen = document.getElementById('aso-btn-open');
+      const asoBtnClosed = document.getElementById('aso-btn-closed');
+      const asoPanelOpen = document.getElementById('aso-panel-open');
+      const asoPanelClosed = document.getElementById('aso-panel-closed');
 
-      const asoToggleHtml = d.isAso ? `
-        <div class="aso-switch" role="group" aria-label="阿蘇火口狀態切換">
-          <button class="aso-btn ${asoMode === "open" ? "active" : ""}" data-aso="open">情況 A：火口開放</button>
-          <button class="aso-btn ${asoMode === "closed" ? "active" : ""}" data-aso="closed">情況 B：火口關閉備案</button>
-        </div>
-      ` : "";
+      if (asoBtnOpen && asoBtnClosed && asoPanelOpen && asoPanelClosed) {
+        asoBtnOpen.addEventListener('click', () => {
+          asoPanelOpen.classList.remove('hidden');
+          asoPanelClosed.classList.add('hidden');
+          asoBtnOpen.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-terracotta-600 text-white transition';
+          asoBtnClosed.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-volcano-800 hover:bg-sand-100 transition';
+        });
+        asoBtnClosed.addEventListener('click', () => {
+          asoPanelClosed.classList.remove('hidden');
+          asoPanelOpen.classList.add('hidden');
+          asoBtnClosed.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-terracotta-600 text-white transition';
+          asoBtnOpen.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-volcano-800 hover:bg-sand-100 transition';
+        });
+      }
 
-      const foodHtml = d.foods.map((f) => {
-        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.query)}`;
-        return `
-          <div class="food-item">
-            <div class="food-rank">${f.rank}</div>
-            <div class="food-name">${f.name}</div>
-            <div class="food-note">${f.note}</div>
-            <a href="${mapUrl}" target="_blank" rel="noopener noreferrer">在 Google Maps 開啟 ↗</a>
-          </div>
-        `;
-      }).join("");
+      // 3. 即時天氣（Open-Meteo）
+      const weatherStations = [
+        { name: '霧島・丸尾溫泉', lat: 31.883, lon: 130.867, note: '11 月下旬早晚偏涼，注意山區起霧' },
+        { name: '韓國岳・蝦野高原', lat: 31.928, lon: 130.855, note: '海拔高、陣風強，務必嚴守停損點' },
+        { name: '鹿兒島市區・櫻島', lat: 31.596, lon: 130.557, note: '留意櫻島火山風向與渡輪航班' },
+        { name: '阿蘇山上・草千里', lat: 32.884, lon: 131.083, note: '高海拔體感低，備防風與保暖層' },
+        { name: '高森・上色見神社', lat: 32.805, lon: 131.198, note: '苔蘚石階濕滑，注意腳步安全' },
+        { name: '熊本市區・熊本城', lat: 32.806, lon: 130.705, note: '市區日夜溫差大，適時增減衣物' },
+      ];
 
-      document.getElementById("dayContent").innerHTML = `
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h2>${d.day}｜${d.date} — ${d.title}</h2>
-              <p class="slot-desc">住宿安排：${d.stay}</p>
+      function weatherCodeText(code) {
+        if (code === 0) return '晴朗';
+        if ([1, 2].includes(code)) return '多雲時晴';
+        if (code === 3) return '陰天';
+        if ([45, 48].includes(code)) return '有霧';
+        if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return '降雨';
+        if ([71, 73, 75, 77, 85, 86].includes(code)) return '降雪／雨夾雪';
+        if ([95, 96, 99].includes(code)) return '雷雨';
+        return '多雲';
+      }
+
+      async function loadWeather() {
+        const grid = document.getElementById('weather-grid');
+        if (!grid) return;
+        grid.innerHTML = '<div class="col-span-full bg-sand-50 border border-sand-200 rounded-2xl p-4 text-xs text-volcano-800">正在更新各站即時天氣...</div>';
+
+        try {
+          const cards = await Promise.all(
+            weatherStations.map(async (st) => {
+              const url = `https://api.open-meteo.com/v1/forecast?latitude=${st.lat}&longitude=${st.lon}&current=temperature_2m,apparent_temperature,precipitation_probability,weather_code,wind_speed_10m&timezone=Asia%2FTokyo`;
+              const res = await fetch(url);
+              const data = await res.json();
+              const cur = data.current || {};
+              const temp = cur.temperature_2m !== undefined ? `${cur.temperature_2m.toFixed(1)}°C` : '--';
+              const feels = cur.apparent_temperature !== undefined ? `${cur.apparent_temperature.toFixed(1)}°C` : '--';
+              const pop = cur.precipitation_probability !== undefined ? `${cur.precipitation_probability}%` : '--';
+              const wind = cur.wind_speed_10m !== undefined ? `${cur.wind_speed_10m.toFixed(1)} km/h` : '--';
+              const desc = weatherCodeText(cur.weather_code);
+
+              return `
+                <div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="font-bold text-sm text-volcano-900">${st.name}</div>
+                    <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-900">${desc}</span>
+                  </div>
+                  <div class="flex items-baseline gap-3">
+                    <span class="text-2xl font-bold text-terracotta-700">${temp}</span>
+                    <span class="text-xs text-volcano-800/80">體感 ${feels}</span>
+                  </div>
+                  <div class="text-xs text-volcano-800/85 flex flex-wrap gap-3">
+                    <span>💧 降雨機率：<strong>${pop}</strong></span>
+                    <span>💨 風速：<strong>${wind}</strong></span>
+                  </div>
+                  <p class="text-[11px] text-volcano-800/70 pt-1 border-t border-sand-200/70">${st.note}</p>
+                </div>
+              `;
+            })
+          );
+          grid.innerHTML = cards.join('');
+        } catch (err) {
+          grid.innerHTML = '<div class="col-span-full bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-volcano-900">目前無法取得即時天氣，請稍後再按「重新整理即時天氣」。</div>';
+        }
+      }
+
+      const refreshWeatherBtn = document.getElementById('refresh-weather-btn');
+      if (refreshWeatherBtn) {
+        refreshWeatherBtn.addEventListener('click', loadWeather);
+      }
+      loadWeather();
+
+      // 4. 日語翻譯字卡（含神社回高森站約 10 分鐘預約計程車字卡）
+      const phrases = [
+        {
+          category: 'Day 6 回程預約計程車',
+          zh: '12點20分左右請到上色見熊野座神社接我們，約10分鐘到高森站附近。',
+          ja: '12時20分ごろに上色見熊野座神社へお迎えをお願いできますか？約10分で高森駅周辺へ行きたいです。',
+          kana: 'じゅうにじ にじゅっぷん ごろ に かみしきみ くまのいます じんじゃ へ おむかえ を おねがい できますか？ やく じゅっぷん で たかもりえき しゅうへん へ いきたい です。',
+        },
+        {
+          category: '高森站午餐／點餐',
+          zh: '請問可以點這道嗎？請幫我把醬汁或口味做清淡一點（少鹽）。',
+          ja: 'こちらを注文できますか？味付けを少し薄め（減塩）にしていただけますか？',
+          kana: 'こちら を ちゅうもん できますか？ あじつけ を すこし うすめ に して いただけますか？',
+        },
+        {
+          category: 'JR / 新幹線紙本票購票',
+          zh: '我想買今天從鹿兒島中央到熊本地車票（自由席／指定席）。',
+          ja: '今日、鹿児島中央から熊本までの新幹線の切符を買いたいです。',
+          kana: 'きょう、かごしまちゅうおう から くまもと まで の しんかんせん の きっぷ を かいたい です。',
+        },
+        {
+          category: '行李寄放與入住',
+          zh: '請問可以先幫我們寄放行李嗎？我們晚上會回來辦理入住。',
+          ja: '荷物を預かっていただけますか？夜にチェックインに戻ります。',
+          kana: 'にもつ を あずかって いただけますか？ よる に ちぇっくいん に もどり ます。',
+        },
+      ];
+
+      const phraseContainer = document.getElementById('phrase-cards');
+      if (phraseContainer) {
+        phraseContainer.innerHTML = phrases
+          .map(
+            (p, idx) => `
+            <div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 flex flex-col justify-between space-y-3">
+              <div class="space-y-1.5">
+                <span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-terracotta-600/15 text-terracotta-700">${p.category}</span>
+                <div class="text-xs sm:text-sm font-semibold text-volcano-900">${p.zh}</div>
+                <div class="text-base sm:text-lg font-bold text-moss-800 leading-snug">${p.ja}</div>
+                <div class="text-xs text-volcano-800/75 leading-relaxed">${p.kana}</div>
+              </div>
+              <button type="button" data-speak-index="${idx}" class="speak-ja-btn self-start px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-sand-200 text-volcano-900 hover:bg-sand-200/70 transition">
+                🔊 朗讀日語
+              </button>
             </div>
-            <div>
-              ${d.tags.map((t) => `<span class="badge">${t}</span>`).join("")}
-            </div>
-          </div>
-          ${asoToggleHtml}
-          <div class="timeline">
-            ${slots.map((s) => `
-              <div class="slot">
-                <div class="slot-time">${s.time}</div>
-                <div>
-                  <strong>${s.place}</strong>
-                  <div class="slot-desc">${s.desc}</div>
+          `
+          )
+          .join('');
+
+        phraseContainer.addEventListener('click', (e) => {
+          const btn = e.target.closest('.speak-ja-btn');
+          if (!btn || !('speechSynthesis' in window)) return;
+          const idx = Number(btn.getAttribute('data-speak-index'));
+          const item = phrases[idx];
+          if (!item) return;
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(item.ja);
+          utter.lang = 'ja-JP';
+          window.speechSynthesis.speak(utter);
+        });
+      }
+
+      // 5. 分帳計算機
+      const defaultSplitItems = [
+        { id: 1, name: 'Day 6 上色見熊野座神社 ➔ 高森站 預約計程車（約10分鐘）', amount: 2200 },
+        { id: 2, name: 'Day 6 高森站午餐（御食事処 忠／王来軒／食堂 蘭 估算）', amount: 2400 },
+      ];
+      let splitItems = JSON.parse(JSON.stringify(defaultSplitItems));
+
+      const peopleInput = document.getElementById('split-people-count');
+      const rateInput = document.getElementById('split-jpy-to-twd');
+      const nameInput = document.getElementById('split-item-name');
+      const amountInput = document.getElementById('split-item-amount');
+      const addSplitBtn = document.getElementById('add-split-item-btn');
+      const resetSplitBtn = document.getElementById('reset-split-btn');
+      const splitListEl = document.getElementById('split-items-list');
+
+      function renderSplitBill() {
+        const people = Math.max(1, Number(peopleInput?.value) || 1);
+        const rate = Math.max(0, Number(rateInput?.value) || 0.215);
+        const totalJpy = splitItems.reduce((sum, it) => sum + (Number(it.amount) || 0), 0);
+        const perJpy = Math.round(totalJpy / people);
+        const totalTwd = Math.round(totalJpy * rate);
+        const perTwd = Math.round(perJpy * rate);
+
+        if (splitListEl) {
+          splitListEl.innerHTML = splitItems
+            .map(
+              (it) => `
+              <div class="flex items-center justify-between gap-2 bg-sand-50 border border-sand-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm">
+                <span class="font-medium text-volcano-900">${it.name}</span>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span class="font-bold text-moss-800">¥${Number(it.amount).toLocaleString()}</span>
+                  <button type="button" data-del-id="${it.id}" class="del-split-btn text-xs font-bold text-terracotta-700 hover:underline">移除</button>
                 </div>
               </div>
-            `).join("")}
-          </div>
-        </div>
+            `
+            )
+            .join('');
+        }
 
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h3>${d.day} 平價美食前三名</h3>
-              <p class="slot-desc">點擊連結可直接於 Google Maps 查看位置與營業時間。</p>
-            </div>
-          </div>
-          <div class="food-grid">${foodHtml}</div>
-        </div>
-      `;
+        const totalJpyEl = document.getElementById('split-total-jpy');
+        const totalTwdEl = document.getElementById('split-total-twd');
+        const perPersonEl = document.getElementById('split-per-person');
+        if (totalJpyEl) totalJpyEl.textContent = `¥${totalJpy.toLocaleString()}`;
+        if (totalTwdEl) totalTwdEl.textContent = `NT$${totalTwd.toLocaleString()}`;
+        if (perPersonEl) perPersonEl.textContent = `¥${perJpy.toLocaleString()}（約 NT$${perTwd.toLocaleString()}）`;
+      }
 
-      document.querySelectorAll(".aso-btn").forEach((b) => {
-        b.addEventListener("click", () => {
-          asoMode = b.dataset.aso;
-          renderDayContent();
+      if (addSplitBtn) {
+        addSplitBtn.addEventListener('click', () => {
+          const name = (nameInput?.value || '').trim();
+          const amt = Number(amountInput?.value);
+          if (!name || !Number.isFinite(amt) || amt <= 0) return;
+          splitItems.push({ id: Date.now(), name, amount: Math.round(amt) });
+          if (nameInput) nameInput.value = '';
+          if (amountInput) amountInput.value = '';
+          renderSplitBill();
         });
-      });
-    }
+      }
 
-    function renderPhrasebook() {
-      const cats = [
-        { id: "all", label: "全部會話" },
-        { id: "taxi", label: "預約與叫車" },
-        { id: "pickup", label: "確認上車地點" },
-        { id: "general", label: "時間與乘車提醒" }
+      if (splitListEl) {
+        splitListEl.addEventListener('click', (e) => {
+          const btn = e.target.closest('.del-split-btn');
+          if (!btn) return;
+          const id = Number(btn.getAttribute('data-del-id'));
+          splitItems = splitItems.filter((it) => it.id !== id);
+          renderSplitBill();
+        });
+      }
+
+      if (resetSplitBtn) {
+        resetSplitBtn.addEventListener('click', () => {
+          splitItems = JSON.parse(JSON.stringify(defaultSplitItems));
+          renderSplitBill();
+        });
+      }
+
+      [peopleInput, rateInput].forEach((el) => {
+        if (el) el.addEventListener('input', renderSplitBill);
+      });
+      renderSplitBill();
+
+      // 6. 單買交通預算明細（自由席／指定席切換）
+      const budgetRows = [
+        { day: 'Day 1', route: '鹿兒島機場 ➔ 丸尾（霧島一日券）', pay: '🎫 需買一日券 ¥1,500', free: 1500, reserved: 1500 },
+        { day: 'Day 2', route: '丸尾 ⇄ 蝦野高原／大浪池周遊巴士', pay: '💴 現金', free: 1200, reserved: 1200 },
+        { day: 'Day 3', route: '丸尾巴士＋JR隼人＋特急きりしま＋鹿兒島市電', pay: '💴 / ⭕ / 🎫', free: 3000, reserved: 3530 },
+        { day: 'Day 4', route: '櫻島渡輪＋九州新幹線（鹿兒島中央 ➔ 熊本）', pay: '💳 / 🎫 紙本票', free: 7690, reserved: 8220 },
+        { day: 'Day 5', route: '熊本 ⇄ 阿蘇特急／JR＋產交巴士＋火口接駁', pay: '🎫 / 💳', free: 5630, reserved: 6160 },
+        { day: 'Day 6', route: '熊本 ⇄ 高森（JR＋南阿蘇鐵道＋去程町民巴士¥200；回程預約計程車另計）', pay: '💴 現金（回程計程車另計）', free: 1070, reserved: 1070 },
+        { day: 'Day 7', route: '熊本市電＋熊本空港利木津巴士', pay: '💳 感應式信用卡/付現', free: 1400, reserved: 1400 },
       ];
 
-      document.getElementById("phraseFilter").innerHTML = cats.map((c) => `
-        <button class="nav-tab ${phraseCat === c.id ? "active" : ""}" data-cat="${c.id}">${c.label}</button>
-      `).join("");
+      let seatMode = 'free';
+      const freeBtn = document.getElementById('seat-mode-free');
+      const reservedBtn = document.getElementById('seat-mode-reserved');
+      const budgetBody = document.getElementById('budget-table-body');
+      const budgetTotalCell = document.getElementById('budget-total-cell');
+      const heroTransitEl = document.getElementById('hero-transit-estimate');
 
-      document.querySelectorAll("#phraseFilter .nav-tab").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          phraseCat = btn.dataset.cat;
-          renderPhrasebook();
+      function renderBudget() {
+        const total = budgetRows.reduce((sum, r) => sum + (seatMode === 'free' ? r.free : r.reserved), 0);
+        if (budgetBody) {
+          budgetBody.innerHTML = budgetRows
+            .map((r) => {
+              const amt = seatMode === 'free' ? r.free : r.reserved;
+              return `
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold">${r.day}</td>
+                  <td class="py-2.5 px-3">${r.route}</td>
+                  <td class="py-2.5 px-3">${r.pay}</td>
+                  <td class="py-2.5 px-3 text-right font-bold">約 ¥${amt.toLocaleString()}</td>
+                </tr>
+              `;
+            })
+            .join('');
+        }
+        if (budgetTotalCell) budgetTotalCell.textContent = `約 ¥${total.toLocaleString()}`;
+        if (heroTransitEl) heroTransitEl.textContent = `約 ¥${total.toLocaleString()} / 人`;
+      }
+
+      if (freeBtn && reservedBtn) {
+        freeBtn.addEventListener('click', () => {
+          seatMode = 'free';
+          freeBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-moss-700 text-white transition';
+          reservedBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-volcano-800 hover:bg-white transition';
+          renderBudget();
         });
-      });
-
-      const list = phraseCat === "all" ? PHRASES : PHRASES.filter((p) => p.cat === phraseCat);
-      document.getElementById("phraseList").innerHTML = list.map((p) => `
-        <div class="phrase-card">
-          <div class="phrase-jp">${p.jp}</div>
-          <div class="phrase-ro">${p.ro}</div>
-          <div class="phrase-zh">${p.zh}</div>
-        </div>
-      `).join("");
-    }
-
-    async function loadWeather() {
-      const grid = document.getElementById("weatherGrid");
-      const places = [
-        { name: "鹿兒島／櫻島", lat: 31.5966, lon: 130.5571 },
-        { name: "霧島丸尾", lat: 31.9267, lon: 130.8489 },
-        { name: "高森／阿蘇", lat: 32.8258, lon: 131.1233 },
-        { name: "熊本市區", lat: 32.8031, lon: 130.7079 }
-      ];
-
-      grid.innerHTML = places.map((p) => `<div class="weather-box"><strong>${p.name}</strong><br />更新中...</div>`).join("");
-
-      try {
-        const results = await Promise.all(
-          places.map(async (p) => {
-            const url = `https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,weather_code,wind_speed_10m&timezone=Asia%2FTokyo`;
-            const res = await fetch(url);
-            if (!res.ok) throw new Error("network");
-            const data = await res.json();
-            return { ...p, cur: data.current };
-          })
-        );
-
-        grid.innerHTML = results.map((r) => `
-          <div class="weather-box">
-            <strong>${r.name}</strong>
-            <div style="font-size:1.35rem; font-weight:700; color:var(--primary); margin:4px 0;">
-              ${r.cur?.temperature_2m ?? "--"}°C
-            </div>
-            <div class="slot-desc">風速：${r.cur?.wind_speed_10m ?? "--"} km/h（日本時間）</div>
-          </div>
-        `).join("");
-      } catch (e) {
-        grid.innerHTML = `<div class="weather-box" style="grid-column:1/-1;">目前無法連線取得即時天氣，請於出發前查看當地氣象預報。</div>`;
-      }
-    }
-
-    function renderExpenses() {
-      const listEl = document.getElementById("expList");
-      const sumEl = document.getElementById("expSummary");
-
-      if (!expenses.length) {
-        listEl.innerHTML = `<p class="slot-desc">尚未新增分帳項目。</p>`;
-        sumEl.textContent = "";
-        return;
-      }
-
-      let total = 0;
-      let perPersonSum = 0;
-
-      listEl.innerHTML = expenses.map((item, i) => {
-        const share = item.people > 0 ? item.amount / item.people : item.amount;
-        total += item.amount;
-        perPersonSum += share;
-        return `
-          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border); font-size:0.9rem;">
-            <div>
-              <strong>${item.title}</strong>
-              <span class="slot-desc">（¥${item.amount.toLocaleString()} ÷ ${item.people} 人 = 每人 ¥${Math.round(share).toLocaleString()}）</span>
-            </div>
-            <button class="action-btn secondary" style="padding:4px 9px; font-size:0.8rem;" data-del="${i}">刪除</button>
-          </div>
-        `;
-      }).join("");
-
-      listEl.querySelectorAll("[data-del]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          expenses.splice(Number(btn.dataset.del), 1);
-          renderExpenses();
+        reservedBtn.addEventListener('click', () => {
+          seatMode = 'reserved';
+          reservedBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-moss-700 text-white transition';
+          freeBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-volcano-800 hover:bg-white transition';
+          renderBudget();
         });
-      });
-
-      sumEl.textContent = `合計支出：¥${total.toLocaleString()}｜每人分攤合計約：¥${Math.round(perPersonSum).toLocaleString()}`;
-    }
-
-    document.getElementById("addExpBtn").addEventListener("click", () => {
-      const title = document.getElementById("expTitle").value.trim() || "旅途支出";
-      const amount = Number(document.getElementById("expAmount").value);
-      const people = Math.max(1, Number(document.getElementById("expPeople").value) || 1);
-      if (!amount || amount <= 0) return;
-      expenses.push({ title, amount, people });
-      document.getElementById("expTitle").value = "";
-      document.getElementById("expAmount").value = "";
-      renderExpenses();
-    });
-
-    document.getElementById("refreshWeatherBtn").addEventListener("click", loadWeather);
-
-    function syncSourceBlock() {
-      const codeEl = document.getElementById("sourceCodeBlock");
-      if (codeEl) {
-        codeEl.textContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
       }
-    }
-
-    document.getElementById("copySourceBtn").addEventListener("click", async () => {
-      syncSourceBlock();
-      const text = document.getElementById("sourceCodeBlock").textContent;
-      const status = document.getElementById("copyStatus");
-      try {
-        await navigator.clipboard.writeText(text);
-        status.textContent = "已複製完整語法";
-      } catch {
-        status.textContent = "請手動選取下方語法複製";
-      }
-    });
-
-    renderDayTabs();
-    renderDayContent();
-    renderPhrasebook();
-    renderExpenses();
-    loadWeather();
+      renderBudget();
+    })();
   </script>
 </body>
 </html>
+
