@@ -131,6 +131,7 @@
         <a href="#day-5" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand-100 text-volcano-800 hover:bg-terracotta-600 hover:text-white transition">D5 11/22</a>
         <a href="#day-6" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand-100 text-volcano-800 hover:bg-terracotta-600 hover:text-white transition">D6 11/23</a>
         <a href="#day-7" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand-100 text-volcano-800 hover:bg-terracotta-600 hover:text-white transition">D7 11/24</a>
+        <a href="#checklist-section" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white hover:bg-emerald-800 transition">✅ 待辦檢核</a>
         <a href="#weather-section" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-700 text-white hover:bg-sky-800 transition">⛅ 即時天氣</a>
         <a href="#food-section" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-600 text-white hover:bg-amber-700 transition">🍜 美食前三名</a>
         <a href="#translator-section" class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-terracotta-600 text-white hover:bg-terracotta-700 transition">🗣️ 日語翻譯</a>
@@ -1068,6 +1069,43 @@
     </article>
 
     <!-- ========================================================= -->
+    <!-- ✅ 待辦與行前檢核清單（高森預約計程車・2027 列車時刻表・票務） -->
+    <!-- ========================================================= -->
+    <section id="checklist-section" class="bg-white border border-sand-200 rounded-3xl p-5 sm:p-7 shadow-sm scroll-mt-16">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-sand-100">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-700 text-white">待辦檢核</span>
+            <span id="checklist-progress-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900">已完成 0 / 0 項</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-volcano-900 mt-1.5">行前與現場待辦檢核清單（高森預約計程車・2027 列車時刻）</h2>
+        </div>
+        <button id="reset-checklist-btn" type="button" class="self-start sm:self-auto px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+          重設檢核清單
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-volcano-800/85 mt-3 leading-relaxed">
+        勾選狀態會自動保存在本機瀏覽器中；您也可以在下方自行新增臨時待辦項目。
+      </p>
+
+      <!-- 新增自訂檢核項目 -->
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 mt-4">
+        <select id="checklist-new-cat" class="px-3 py-2 rounded-xl border border-sand-200 bg-sand-50 text-xs sm:text-sm font-semibold text-volcano-900">
+          <option value="Day 6 高森預約計程車">Day 6 高森預約計程車</option>
+          <option value="2027 列車與巴士時刻核對">2027 列車與巴士時刻核對</option>
+          <option value="票券・現金與現場提醒">票券・現金與現場提醒</option>
+        </select>
+        <input id="checklist-new-text" type="text" placeholder="輸入新的檢核事項..." class="sm:col-span-2 px-3 py-2 rounded-xl border border-sand-200 bg-white text-xs sm:text-sm" />
+        <button id="add-checklist-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs sm:text-sm font-bold hover:bg-emerald-800 transition">
+          + 新增檢核項目
+        </button>
+      </div>
+
+      <div id="checklist-container" class="mt-5 space-y-5"></div>
+    </section>
+
+    <!-- ========================================================= -->
     <!-- ⛅ 即時天氣與 11 月下旬健行穿著參考 -->
     <!-- ========================================================= -->
     <section id="weather-section" class="bg-white border border-sand-200 rounded-3xl p-5 sm:p-7 shadow-sm scroll-mt-16">
@@ -1305,7 +1343,195 @@
         });
       }
 
-      // 3. 即時天氣（Open-Meteo）
+      // 3. 待辦與行前檢核清單（localStorage 持久化）
+      const CHECKLIST_STORAGE_KEY = 'kyushu_2027_trip_checklist_v1';
+      const defaultChecklist = [
+        {
+          id: 'chk-1',
+          category: 'Day 6 高森預約計程車',
+          text: '事前預約 2027/11/23（國定假日）約 12:20 從上色見熊野座神社接駁回高森站周邊的計程車（車程約 10 分鐘）',
+          sub: '建議請熊本飯店櫃檯協助致電高森當地計程車行預約，並確認上車點（神社入口停車場／鳥居前）與聯絡電話',
+          done: false
+        },
+        {
+          id: 'chk-2',
+          category: 'Day 6 高森預約計程車',
+          text: '確認高森站周邊午餐三家（御食事処 忠、王来軒、食堂 蘭）11/23 國定假日營業情況與公休日',
+          sub: '12:30 抵達高森站周邊用餐，最晚 14:15 前結束用餐走回高森站購票',
+          done: false
+        },
+        {
+          id: 'chk-3',
+          category: 'Day 6 高森預約計程車',
+          text: '確認 Day 6 去程 10:30 高森站前町民巴士「上色見熊野座神社線」假日運行班表與 ¥200 零錢',
+          sub: '10:15 南阿蘇鐵道抵高森站 ➔ 10:30 搭町民巴士 ➔ 10:46 抵神社入口（停留約 90 分鐘）',
+          done: false
+        },
+        {
+          id: 'chk-4',
+          category: '2027 列車與巴士時刻核對',
+          text: '核對 2027 年 3 月 JR 九州改點後之時刻表：D3 特急きりしま 7 號（11:56 隼人→12:27 鹿兒島中央）',
+          sub: '一併確認 09:59 國分→10:02 隼人普通車銜接時間',
+          done: false
+        },
+        {
+          id: 'chk-5',
+          category: '2027 列車與巴士時刻核對',
+          text: '核對 2027 年九州新幹線（D4 鹿兒島中央→熊本）與九州橫斷特急 1 號（D5 08:25 熊本→09:54 阿蘇）班次',
+          sub: '以及 D5 回程 16:45 阿蘇→17:29 肥後大津（17:31 轉乘）→18:06 熊本班次',
+          done: false
+        },
+        {
+          id: 'chk-6',
+          category: '2027 列車與巴士時刻核對',
+          text: '核對 2027 年 D6 南阿蘇鐵道時刻：08:15 熊本→08:52 肥後大津、09:26→10:15 高森，以及回程 14:34 高森發車班次',
+          sub: '南阿蘇鐵道與肥後大津轉乘區間需備現金購票',
+          done: false
+        },
+        {
+          id: 'chk-7',
+          category: '2027 列車與巴士時刻核對',
+          text: '核對霧島巴士（D1 12:30 鹿兒島機場→丸尾①；D2 08:31 丸尾⑤→蝦野高原、末班 16:00/16:06）與 D7 熊本空港利木津巴士時刻',
+          sub: '確認 18:55 熊本機場起飛前 2.5–3 小時抵達航廈',
+          done: false
+        },
+        {
+          id: 'chk-8',
+          category: '票券・現金與現場提醒',
+          text: '出發前查閱「阿蘇火山火口規制情報」，決定 Day 5 走情況 A（中岳火口）或情況 B（杵島岳／烏帽子岳）',
+          sub: '行前一日與當日早晨再次確認官方開放等級',
+          done: false
+        },
+        {
+          id: 'chk-9',
+          category: '票券・現金與現場提醒',
+          text: '分裝日圓現金與千元鈔／硬幣（霧島巴士、南阿蘇鐵道、高森町民巴士、計程車、阿蘇 JR 紙本票用）',
+          sub: '新幹線與阿蘇段 JR 無法只靠 IC 卡進出站，務必購買紙本車票',
+          done: false
+        }
+      ];
+
+      let checklistItems = [];
+      try {
+        const saved = localStorage.getItem(CHECKLIST_STORAGE_KEY);
+        checklistItems = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(defaultChecklist));
+      } catch (e) {
+        checklistItems = JSON.parse(JSON.stringify(defaultChecklist));
+      }
+
+      function saveChecklist() {
+        try {
+          localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(checklistItems));
+        } catch (e) {
+          // 忽略無痕模式儲存限制
+        }
+      }
+
+      const checklistContainer = document.getElementById('checklist-container');
+      const checklistBadge = document.getElementById('checklist-progress-badge');
+
+      function renderChecklist() {
+        const total = checklistItems.length;
+        const doneCount = checklistItems.filter((it) => it.done).length;
+        if (checklistBadge) {
+          checklistBadge.textContent = `已完成 ${doneCount} / ${total} 項`;
+        }
+        if (!checklistContainer) return;
+
+        const categories = ['Day 6 高森預約計程車', '2027 列車與巴士時刻核對', '票券・現金與現場提醒'];
+        const extraCats = [...new Set(checklistItems.map((it) => it.category))].filter((c) => !categories.includes(c));
+        const allCats = [...categories, ...extraCats];
+
+        checklistContainer.innerHTML = allCats
+          .map((cat) => {
+            const items = checklistItems.filter((it) => it.category === cat);
+            if (!items.length) return '';
+            return `
+              <div class="bg-sand-50/80 border border-sand-200 rounded-2xl p-4 space-y-2.5">
+                <h3 class="text-xs sm:text-sm font-bold text-volcano-900 flex items-center gap-2">
+                  <span class="inline-block w-2 h-2 rounded-full bg-emerald-600"></span>
+                  ${cat}
+                </h3>
+                <div class="space-y-2">
+                  ${items
+                    .map(
+                      (it) => `
+                      <label class="flex items-start justify-between gap-3 bg-white border border-sand-200/90 rounded-xl p-3 cursor-pointer hover:bg-sand-100/50 transition">
+                        <div class="flex items-start gap-2.5">
+                          <input type="checkbox" data-chk-id="${it.id}" ${it.done ? 'checked' : ''} class="chk-toggle mt-1 w-4 h-4 accent-emerald-700 rounded cursor-pointer shrink-0" />
+                          <div>
+                            <div class="text-xs sm:text-sm font-semibold ${it.done ? 'line-through text-volcano-800/50' : 'text-volcano-900'}">${it.text}</div>
+                            ${it.sub ? `<div class="text-[11px] sm:text-xs text-volcano-800/70 mt-0.5 leading-relaxed">${it.sub}</div>` : ''}
+                          </div>
+                        </div>
+                        <button type="button" data-del-chk="${it.id}" class="del-chk-btn shrink-0 text-[11px] font-semibold text-terracotta-700 hover:underline px-1.5 py-0.5">刪除</button>
+                      </label>
+                    `
+                    )
+                    .join('')}
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      if (checklistContainer) {
+        checklistContainer.addEventListener('change', (e) => {
+          const cb = e.target.closest('.chk-toggle');
+          if (!cb) return;
+          const id = cb.getAttribute('data-chk-id');
+          const target = checklistItems.find((it) => it.id === id);
+          if (target) {
+            target.done = cb.checked;
+            saveChecklist();
+            renderChecklist();
+          }
+        });
+
+        checklistContainer.addEventListener('click', (e) => {
+          const delBtn = e.target.closest('.del-chk-btn');
+          if (!delBtn) return;
+          e.preventDefault();
+          const id = delBtn.getAttribute('data-del-chk');
+          checklistItems = checklistItems.filter((it) => it.id !== id);
+          saveChecklist();
+          renderChecklist();
+        });
+      }
+
+      const addChecklistBtn = document.getElementById('add-checklist-btn');
+      const newChkCat = document.getElementById('checklist-new-cat');
+      const newChkText = document.getElementById('checklist-new-text');
+      if (addChecklistBtn) {
+        addChecklistBtn.addEventListener('click', () => {
+          const text = (newChkText?.value || '').trim();
+          const category = newChkCat?.value || '票券・現金與現場提醒';
+          if (!text) return;
+          checklistItems.push({
+            id: 'chk-' + Date.now(),
+            category,
+            text,
+            sub: '',
+            done: false
+          });
+          if (newChkText) newChkText.value = '';
+          saveChecklist();
+          renderChecklist();
+        });
+      }
+
+      const resetChecklistBtn = document.getElementById('reset-checklist-btn');
+      if (resetChecklistBtn) {
+        resetChecklistBtn.addEventListener('click', () => {
+          checklistItems = JSON.parse(JSON.stringify(defaultChecklist));
+          saveChecklist();
+          renderChecklist();
+        });
+      }
+      renderChecklist();
+
+      // 4. 即時天氣（Open-Meteo）
       const weatherStations = [
         { name: '霧島・丸尾溫泉', lat: 31.883, lon: 130.867, note: '11 月下旬早晚偏涼，注意山區起霧' },
         { name: '韓國岳・蝦野高原', lat: 31.928, lon: 130.855, note: '海拔高、陣風強，務必嚴守停損點' },
@@ -1375,7 +1601,7 @@
       }
       loadWeather();
 
-      // 4. 日語翻譯字卡（含神社回高森站約 10 分鐘預約計程車字卡）
+      // 5. 日語翻譯字卡（含神社回高森站約 10 分鐘預約計程車字卡）
       const phrases = [
         {
           category: 'Day 6 回程預約計程車',
@@ -1436,7 +1662,7 @@
         });
       }
 
-      // 5. 分帳計算機
+      // 6. 分帳計算機
       const defaultSplitItems = [
         { id: 1, name: 'Day 6 上色見熊野座神社 ➔ 高森站 預約計程車（約10分鐘）', amount: 2200 },
         { id: 2, name: 'Day 6 高森站午餐（御食事処 忠／王来軒／食堂 蘭 估算）', amount: 2400 },
@@ -1517,7 +1743,7 @@
       });
       renderSplitBill();
 
-      // 6. 單買交通預算明細（自由席／指定席切換）
+      // 7. 單買交通預算明細（自由席／指定席切換）
       const budgetRows = [
         { day: 'Day 1', route: '鹿兒島機場 ➔ 丸尾（霧島一日券）', pay: '🎫 需買一日券 ¥1,500', free: 1500, reserved: 1500 },
         { day: 'Day 2', route: '丸尾 ⇄ 蝦野高原／大浪池周遊巴士', pay: '💴 現金', free: 1200, reserved: 1200 },
@@ -1575,4 +1801,6 @@
   </script>
 </body>
 </html>
+
+
 
