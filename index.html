@@ -898,11 +898,19 @@
           <p class="text-sm text-volcano-800 mt-1.5 leading-relaxed">
             約 <strong>12:20</strong> 搭乘<strong>預約計程車</strong>由神社返回高森站周邊（車程約 <strong>10 分鐘</strong>，回程搭計程車）；<strong>12:30–14:10</strong> 於高森站附近享用午餐（<strong>御食事処 忠</strong>、<strong>王来軒</strong>、<strong>食堂 蘭</strong>），並預留時間購票與備妥現金，搭 <strong>14:34</strong> 火車返回熊本（<strong>16:15</strong> 抵達）。
           </p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <a href="https://www.sankobus.jp/busportal/wp-content/uploads/tt-comm_takamori-kamishikimi-20250701.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-sand-100 text-volcano-800 hover:bg-sand-200 transition">
+              🚌 高森町民巴士時刻表 PDF
+            </a>
+            <a href="#translator-section" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-terracotta-600/10 text-terracotta-700 hover:bg-terracotta-600/20 transition">
+              🗣️ 開啟案內所預約／滿車備案字卡
+            </a>
+          </div>
         </div>
       </div>
 
       <div class="detail-note mt-4 bg-amber-50/90 border border-amber-200/80 rounded-2xl p-3.5 text-xs sm:text-sm text-volcano-900">
-        <strong>假日與回程計程車提醒：</strong>11/23 為日本國定假日，高森一帶計程車數量有限，建議提前預約約 <strong>12:20</strong> 從上色見熊野座神社回高森站的計程車，並核對上車點與 14:34 火車發車時間。
+        <strong>假日與回程保底提醒：</strong>11/23 為日本國定假日，建議優先於高森站案內所出示「第一張字卡」預約 4 名・12:20・鳥居前の駐車場 → 高森駅；若滿車，請改用「第二張字卡」洽詢<strong>阿蘇観光タクシー（0967-62-0029）</strong>、<strong>高森駅前タクシー（0967-62-0383）</strong>，並同步向案內所／司機核對<strong>高森町民巴士（產交バス 高森バスセンター 0570-030-212）</strong>當日回程班次（公開路線如 15:30 方向班次較少，務必當日再次確認）。
       </div>
 
       <div class="mt-5 pt-4 border-t border-sand-200/90">
@@ -1197,9 +1205,9 @@
     <section id="translator-section" class="bg-white border border-sand-200 rounded-3xl p-5 sm:p-7 shadow-sm scroll-mt-16">
       <div class="pb-4 border-b border-sand-100">
         <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-terracotta-600 text-white">日語翻譯</span>
-        <h2 class="text-xl sm:text-2xl font-bold text-volcano-900 mt-1.5">現場即用日語字卡（草千里下車・回程計程車・餐廳口味）</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-volcano-900 mt-1.5">現場即用日語字卡（高森案內所預約・滿車保底・草千里下車）</h2>
         <p class="text-xs sm:text-sm text-volcano-800/85 mt-1">
-          點選「朗讀日語」可透過瀏覽器語音播放，或直接放大螢幕給司機與店員看。
+          點選「朗讀日語」可透過瀏覽器語音播放，或直接放大螢幕給案內所人員、司機與店員看。
         </p>
       </div>
 
@@ -1223,7 +1231,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4 bg-sand-50 border border-sand-200 rounded-2xl p-4">
         <div>
           <label for="split-people-count" class="block text-xs font-bold text-volcano-900 mb-1">同行人數</label>
-          <input id="split-people-count" type="number" min="1" max="20" value="2" class="w-full px-3 py-2 rounded-xl border border-sand-200 bg-white text-sm font-semibold text-volcano-900" />
+          <input id="split-people-count" type="number" min="1" max="20" value="4" class="w-full px-3 py-2 rounded-xl border border-sand-200 bg-white text-sm font-semibold text-volcano-900" />
         </div>
         <div>
           <label for="split-jpy-to-twd" class="block text-xs font-bold text-volcano-900 mb-1">日圓匯率參考（1 JPY = ? TWD）</label>
@@ -1337,27 +1345,27 @@
       }
 
       // 3. 待辦與行前檢核清單（localStorage 持久化）
-      const CHECKLIST_STORAGE_KEY = 'kyushu_2027_trip_checklist_v4';
+      const CHECKLIST_STORAGE_KEY = 'kyushu_2027_trip_checklist_v5';
       const defaultChecklist = [
         {
           id: 'chk-1',
           category: 'Day 6 高森預約計程車',
-          text: '事前預約 2027/11/23（國定假日）約 12:20 從上色見熊野座神社接駁回高森站周邊的計程車（車程約 10 分鐘）',
-          sub: '建議請熊本飯店櫃檯協助致電高森當地計程車行預約，並確認上車點（神社入口停車場／鳥居前）與聯絡電話',
+          text: '一抵高森站即出示「第一張字卡」向案內所預約：4名・12:20・上色見熊野座神社（鳥居前の駐車場）➔ 高森駅',
+          sub: '11/23 為國定假日，建議同步準備「第二張字卡」與車行電話保底',
           done: false
         },
         {
           id: 'chk-2',
           category: 'Day 6 高森預約計程車',
-          text: '確認高森站周邊午餐三家（御食事処 忠、王来軒、食堂 蘭）11/23 國定假日營業情況與公休日',
-          sub: '12:30 抵達高森站周邊用餐，最晚 14:15 前結束用餐走回高森站購票',
+          text: '滿車保底聯絡清單：阿蘇観光タクシー（0967-62-0029）、高森駅前タクシー（0967-62-0383）、產交バス 高森バスセンター（0570-030-212）',
+          sub: '若叫不到車，立即核對高森町民巴士「上色見熊野座神社線」當日回程班次與乘車點，避免空等',
           done: false
         },
         {
           id: 'chk-3',
           category: 'Day 6 高森預約計程車',
-          text: '確認 Day 6 去程 10:30 高森站前町民巴士「上色見熊野座神社線」假日運行班表與 ¥200 零錢',
-          sub: '10:15 南阿蘇鐵道抵高森站 ➔ 10:30 搭町民巴士 ➔ 10:46 抵神社入口（停留約 90 分鐘）',
+          text: '確認高森站周邊午餐三家（御食事処 忠、王来軒、食堂 蘭）11/23 國定假日營業情況與公休日',
+          sub: '12:30 抵達高森站周邊用餐，最晚 14:15 前結束用餐走回高森站購票',
           done: false
         },
         {
@@ -1594,8 +1602,20 @@
       }
       loadWeather();
 
-      // 5. 日語翻譯字卡
+      // 5. 日語翻譯字卡（含 Day 6 第一張：案內所預約、第二張：滿車備案）
       const phrases = [
+        {
+          category: '第一張（案內所預約・直接出示）',
+          zh: '4名・12時20分・上色見熊野座神社（鳥居前の駐車場）➔ 目的地：高森駅。請幫我們預約這趟計程車。',
+          ja: '4名、12時20分に上色見熊野座神社（鳥居前の駐車場）へお迎え、目的地は高森駅でタクシーの予約をお願いします。',
+          kana: 'よんめい、じゅうにじ にじゅっぷん に かみしきみ くまのいます じんじゃ（とりいまえ の ちゅうしゃじょう）へ おむかえ、もくてきち は たかもりえき で たくしー の よやく を おねがい します。',
+        },
+        {
+          category: '第二張（滿車備案・車行電話與町民巴士）',
+          zh: '11/23 國定假日若滿車，請幫我們問阿蘇観光タクシー（0967-62-0029）或高森駅前タクシー（0967-62-0383），並確認高森町民巴士回程時間。',
+          ja: '満車の場合、阿蘇観光タクシー（0967-62-0029）か高森駅前タクシー（0967-62-0383）に確認できますか？また、高森町民バスの帰り時刻も教えてください。',
+          kana: 'まんしゃ の ばあい、あそかんこうたくしー か たかもりえきまえたくしー に かくにん できますか？ また、たかもりちょうみんばす の かえり じこく も おしえて ください。',
+        },
         {
           category: 'Day 5 草千里下車（火口關閉備案）',
           zh: '請問這班巴士有停「草千里阿蘇火山博物館前」嗎？我們想在那裡下車。',
@@ -1603,22 +1623,10 @@
           kana: 'この ばす は「くさせんり あそ かざん はくぶつかん まえ」に とまります か？ そこ で おりたい です。',
         },
         {
-          category: 'Day 6 回程預約計程車',
-          zh: '12點20分左右請到上色見熊野座神社接我們，約10分鐘到高森站附近。',
-          ja: '12時20分ごろに上色見熊野座神社へお迎えをお願いできますか？約10分で高森駅周辺へ行きたいです。',
-          kana: 'じゅうにじ にじゅっぷん ごろ に かみしきみ くまのいます じんじゃ へ おむかえ を おねがい できますか？ やく じゅっぷん で たかもりえき しゅうへん へ いきたい です。',
-        },
-        {
           category: '高森站午餐／點餐',
           zh: '請問可以點這道嗎？請幫我把醬汁或口味做清淡一點（少鹽）。',
           ja: 'こちらを注文できますか？味付けを少し薄め（減塩）にしていただけますか？',
           kana: 'こちら を ちゅうもん できますか？ あじつけ を すこし うすめ に して いただけますか？',
-        },
-        {
-          category: 'JR / 新幹線紙本票購票',
-          zh: '我想買今天從鹿兒島中央到熊本地車票（自由席／指定席）。',
-          ja: '今日、鹿児島中央から熊本までの新幹線の切符を買いたいです。',
-          kana: 'きょう、かごしまちゅうおう から くまもと まで の しんかんせん の きっぷ を かいたい です。',
         },
       ];
 
@@ -1657,8 +1665,8 @@
 
       // 6. 分帳計算機
       const defaultSplitItems = [
-        { id: 1, name: 'Day 6 上色見熊野座神社 ➔ 高森站 預約計程車（約10分鐘）', amount: 2200 },
-        { id: 2, name: 'Day 6 高森站午餐（御食事処 忠／王来軒／食堂 蘭 估算）', amount: 2400 },
+        { id: 1, name: 'Day 6 上色見熊野座神社（鳥居前の駐車場）➔ 高森駅 預約計程車（4名・約10分鐘）', amount: 2200 },
+        { id: 2, name: 'Day 6 高森站午餐（御食事処 忠／王来軒／食堂 蘭 估算）', amount: 4800 },
       ];
       let splitItems = JSON.parse(JSON.stringify(defaultSplitItems));
 
@@ -1794,6 +1802,7 @@
   </script>
 </body>
 </html>
+
 
 
 
