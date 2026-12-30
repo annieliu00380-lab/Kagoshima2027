@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>九州旅遊網頁｜2027/11/18–11/25 八天行程</title>
+    <meta name="description" content="2027年11月18日至25日九州八天旅遊行程：霧島、鹿兒島、櫻島、熊本城、阿蘇、上色見熊野座神社、久住山、黑川溫泉。單一 HTML 檔案，下載後離線也能開。" />
+    <style>
+      :root{
+        color-scheme:light dark;
+        --bg:#f4f1e8; --surface:#fffdf7; --surface-alt:#ece7d8;
+        --text:#23272e; --dim:#5f6875; --border:#ddd5c2;
+        --accent:#1f3a5f; --on-accent:#ffffff;
+        --vermillion:#c8402a; --moss:#5a7d4f;
+        --warn-bg:#fbeae4; --radius:14px;
+      }
+      @media (prefers-color-scheme:dark){
+        :root{
+          --bg:#14181f; --surface:#1e242e; --surface-alt:#262e3a;
+          --text:#ece7da; --dim:#a7b0bb; --border:#39424f;
+          --accent:#7fa8d9; --on-accent:#10151d;
+          --vermillion:#e06a52; --moss:#93b483; --warn-bg:#3a2723;
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0; color:var(--text); background-color:var(--bg);
+        background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+        background-size:28px 28px; background-position:center top;
+        font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,-apple-system,sans-serif;
+        line-height:1.65; -webkit-text-size-adjust:100%;
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+      }
+      .serif{font-family:"Songti TC","PMingLiU","Noto Serif TC",serif}
+      .wrap{max-width:880px;margin:0 auto;padding:0 16px 64px}
+      button{font:inherit;cursor:pointer;min-height:44px}
+      a{color:var(--accent)}
+      /* hero */
+      .hero{margin:18px 0 0;border:1px solid var(--border);border-radius:20px;overflow:hidden;background:var(--surface)}
+      .hero-art{display:block;width:100%;height:auto}
+      .hero-body{padding:20px 22px 22px}
+      .hero h1{margin:0;font-size:clamp(26px,6vw,38px);line-height:1.25;letter-spacing:.02em}
+      .hero .sub{margin:8px 0 0;color:var(--dim);font-size:15px}
+      .route-line{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;font-size:14px;font-weight:700}
+      .route-line .stop{background:var(--surface-alt);border:1px solid var(--border);border-radius:999px;padding:3px 12px}
+      .route-line .arrow{color:var(--vermillion);font-weight:900}
+      /* download */
+      .download{margin-top:16px;border:2px solid var(--vermillion);border-radius:20px;background:var(--surface);padding:18px 20px}
+      .download h2{margin:0;font-size:19px}
+      .download p{margin:6px 0 0;color:var(--dim);font-size:14.5px}
+      .download .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+      .btn-primary{background:var(--vermillion);color:#fff;border:0;border-radius:999px;padding:12px 26px;font-size:17px;font-weight:800}
+      .btn-ghost{background:transparent;color:var(--text);border:1.5px solid var(--border);border-radius:999px;padding:11px 22px;font-size:15.5px;font-weight:700}
+      .btn-primary:active,.btn-ghost:active{transform:translateY(1px)}
+      .dl-status{margin-top:10px;font-size:14px;font-weight:700;color:var(--moss);min-height:1.4em}
+      /* nav */
+      nav.tabs{position:sticky;top:0;z-index:20;margin:18px -16px 0;padding:10px 16px;
+        background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);
+        display:flex;flex-wrap:wrap;gap:7px}
+      nav.tabs button{border:1.5px solid var(--border);background:var(--surface);color:var(--text);
+        border-radius:999px;padding:7px 15px;font-size:15px;font-weight:700;min-height:40px}
+      nav.tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+      /* sections */
+      .sec-title{display:flex;align-items:center;gap:10px;margin:30px 0 12px}
+      .stamp{flex:none;width:34px;height:34px;border-radius:8px;background:var(--vermillion);color:#fff;
+        display:grid;place-items:center;font-weight:900;font-size:17px;transform:rotate(-3deg)}
+      .sec-title h2{margin:0;font-size:20px;letter-spacing:.03em}
+      .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px}
+      .note{font-size:15px}
+      .principles{margin:0;padding-left:1.25em;display:grid;gap:10px;font-size:15px}
+      .day-grid{display:grid;gap:12px}
+      @media(min-width:640px){.day-grid{grid-template-columns:1fr 1fr}}
+      .day-card{text-align:left;width:100%;background:var(--surface);border:1px solid var(--border);
+        border-radius:var(--radius);padding:16px 18px;color:var(--text);display:block}
+      .day-card .dnum{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:900;
+        border-radius:8px;padding:1px 10px;font-size:14px;letter-spacing:.05em}
+      .day-card .date{margin-left:8px;font-weight:800;color:var(--vermillion)}
+      .day-card h3{margin:9px 0 4px;font-size:17.5px;line-height:1.45}
+      .day-card p{margin:0;color:var(--dim);font-size:14px}
+      /* day view */
+      .day-head{margin-top:22px}
+      .day-head .kicker{font-weight:900;color:var(--vermillion);letter-spacing:.08em;font-size:15px}
+      .day-head h2{margin:4px 0 6px;font-size:clamp(23px,5.4vw,31px);line-height:1.35}
+      .stay{display:inline-block;background:var(--surface-alt);border:1px solid var(--border);
+        border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700}
+      .timeline{margin-top:18px;display:grid;gap:10px}
+      .item{display:grid;grid-template-columns:118px 1fr;gap:14px;background:var(--surface);
+        border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
+      .item.warn{background:var(--warn-bg)}
+      .item .time{font-weight:800;color:var(--accent);font-size:14.5px;line-height:1.5;word-break:break-word}
+      .item h3{margin:0;font-size:16.5px;line-height:1.5}
+      .item p{margin:5px 0 0;color:var(--dim);font-size:14.5px}
+      .warn-tag{display:inline-block;background:var(--vermillion);color:#fff;font-size:12px;font-weight:800;
+        border-radius:6px;padding:0 8px;margin-left:8px;vertical-align:2px}
+      .item .links,.food .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+      .chip-link{display:inline-flex;align-items:center;min-height:38px;border:1.5px solid var(--border);
+        border-radius:999px;padding:5px 14px;font-size:14px;font-weight:700;text-decoration:none;background:var(--surface);color:var(--accent)}
+      @media(max-width:560px){
+        .item{grid-template-columns:1fr;gap:4px}
+        .item .time{color:var(--vermillion)}
+      }
+      /* bus table */
+      .bus-leg{margin-top:14px}
+      .bus-leg h3{margin:0 0 8px;font-size:16px}
+      .bus-rows{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+      .bus-row{display:flex;justify-content:space-between;gap:14px;padding:10px 16px;font-size:15px}
+      .bus-row+.bus-row{border-top:1px solid var(--border)}
+      .bus-row .t{font-weight:800;white-space:nowrap;color:var(--accent)}
+      .bus-row .mark{color:var(--vermillion);font-weight:800;font-size:13px;margin-left:8px;white-space:nowrap}
+      /* food */
+      .food-grid{display:grid;gap:12px}
+      @media(min-width:640px){.food-grid{grid-template-columns:repeat(3,1fr)}}
+      .food{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:15px 16px}
+      .food h3{margin:0;font-size:16px;line-height:1.5}
+      .food .dish{margin:6px 0 0;font-weight:700;color:var(--moss);font-size:14.5px}
+      .food .price{margin:2px 0 0;font-size:14px;color:var(--dim)}
+      .food .fnote{margin:8px 0 0;font-size:14px;color:var(--dim)}
+      /* phrases */
+      .phrase{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:15px 17px;margin-bottom:10px}
+      .phrase .zh{margin:0;color:var(--dim);font-size:14.5px}
+      .phrase .ja{margin:3px 0 0;font-size:22px;font-weight:800;line-height:1.45}
+      .phrase .romaji{margin:2px 0 0;color:var(--dim);font-style:italic;font-size:14px}
+      .phrase .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+      .phrase button{border-radius:999px;padding:6px 18px;font-size:14.5px;font-weight:700;min-height:40px}
+      .speak{background:var(--vermillion);color:#fff;border:0}
+      .copybtn{background:transparent;border:1.5px solid var(--border);color:var(--text)}
+      .translate-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+      .translate-grid a{display:block;text-align:center;text-decoration:none;font-weight:800;border-radius:var(--radius);padding:14px 10px}
+      .translate-grid a span{display:block;font-size:12.5px;font-weight:500;opacity:.85;margin-top:2px}
+      .tg-a{background:var(--accent);color:var(--on-accent)}
+      .tg-b{background:var(--surface);border:1.5px solid var(--accent);color:var(--accent)}
+      footer{margin-top:44px;color:var(--dim);font-size:13.5px;text-align:center;line-height:1.8}
+      @media print{
+        nav.tabs,.download,.phrase .btns{display:none}
+        body{background:#fff}
+        .card,.item,.food,.phrase,.day-card{break-inside:avoid}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <svg class="hero-art" viewBox="0 0 880 300" role="img" aria-label="櫻島火山與錦江灣插圖">
+          <rect width="880" height="300" fill="#dce8f2"/>
+          <circle cx="712" cy="70" r="38" fill="#c8402a"/>
+          <path d="M60 232 L300 84 L430 190 L520 118 L700 232 Z" fill="#1f3a5f"/>
+          <path d="M300 84 L352 128 L322 138 L292 122 L262 134 Z" fill="#f4f1e8"/>
+          <path d="M520 118 L558 152 L534 160 L508 146 L488 156 Z" fill="#f4f1e8"/>
+          <path d="M338 66 q10-16 0-30 q-10-14 2-28" fill="none" stroke="#8fa9c4" stroke-width="7" stroke-linecap="round"/>
+          <path d="M372 74 q10-16 0-30 q-10-14 2-28" fill="none" stroke="#b9cbdd" stroke-width="7" stroke-linecap="round"/>
+          <rect y="232" width="880" height="68" fill="#3d6b8e"/>
+          <g stroke="#dce8f2" stroke-width="4" stroke-linecap="round" opacity=".8">
+            <path d="M60 256 h90"/><path d="M210 274 h120"/><path d="M430 254 h80"/>
+            <path d="M580 276 h130"/><path d="M750 256 h80"/>
+          </g>
+          <g fill="#c8402a">
+            <rect x="118" y="168" width="10" height="66"/>
+            <rect x="168" y="168" width="10" height="66"/>
+            <rect x="102" y="158" width="92" height="11" rx="3"/>
+            <rect x="112" y="186" width="72" height="8" rx="3"/>
+          </g>
+          <g fill="#5a7d4f">
+            <circle cx="806" cy="214" r="17"/><circle cx="838" cy="222" r="13"/>
+            <rect x="802" y="224" width="7" height="16"/>
+          </g>
+        </svg>
+        <div class="hero-body">
+          <h1 class="serif">九州八日・2027/11/18–11/25</h1>
+          <p class="sub">霧島火山、櫻島、熊本城、阿蘇中岳、久住山與黑川溫泉——每天行程、巴士時刻表、平價美食和常用日文都在這一頁。</p>
+          <div class="route-line" aria-label="路線">
+            <span class="stop">霧島丸尾</span><span class="arrow">→</span>
+            <span class="stop">鹿兒島</span><span class="arrow">→</span>
+            <span class="stop">櫻島</span><span class="arrow">→</span>
+            <span class="stop">熊本</span><span class="arrow">→</span>
+            <span class="stop">阿蘇・高森</span><span class="arrow">→</span>
+            <span class="stop">久住山</span><span class="arrow">→</span>
+            <span class="stop">黑川溫泉</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="download" aria-label="下載 HTML 檔案">
+        <h2>把這頁存成 HTML 檔案</h2>
+        <p>按下面按鈕，就會下載一個 <strong>九州旅遊網頁.html</strong>。存到手機或電腦後，用瀏覽器打開就能看，行程內容不用網路（地圖和來源連結才需要網路）。</p>
+        <div class="btns">
+          <button type="button" class="btn-primary" id="dl-btn">下載 HTML 檔案</button>
+          <button type="button" class="btn-ghost" id="copy-btn">複製 HTML 原始碼</button>
+        </div>
+        <p class="dl-status" id="dl-status" role="status"></p>
+      </section>
+
+      <nav class="tabs" id="tabs" aria-label="行程分頁"></nav>
+      <main id="view"></main>
+
+      <footer>
+        2027 年 11 月班表、票價、火山管制與餐廳營業都還無法確認，<br />
+        2027 年 3 月改點後與出發前要再對一次。機票與住宿尚未訂。
+      </footer>
+    </div>
+
+    <script>
+      var DATA = {"DAYS":[{"index":0,"dateLabel":"11/18","weekday":"四","title":"台北 → 鹿兒島機場 → 丸尾 → 霧島神宮","route":"鹿兒島機場・丸尾・霧島神宮","stay":"Kirishima Kokusai Hotel（霧島國際飯店，連住第 1 晚）","items":[{"id":"d1-1","time":"08:25 – 11:20","title":"CI118 桃園 → 鹿兒島機場（機票尚未訂）","detail":"11:20 落地、12:30 巴士，只有 70 分鐘辦入境加領行李，銜接偏緊；班機或入境稍有延誤就改搭下面備案的 12:50 一般路線或 14:30 アクセスバス。","warn":true},{"id":"d1-2","time":"12:30 – 13:00","title":"鹿兒島機場⑨ 霧島神宮アクセスバス → 丸尾①","detail":"只能用一日券 ¥1,500，可在車上買，也可感應信用卡。"},{"id":"d1-3","time":"13:00 – 13:20","title":"先去飯店寄行李","detail":"能否提早寄放，訂房後再向飯店確認。"},{"id":"d1-4","time":"13:20 – 14:10","title":"霧島溫泉市場午餐","detail":"市場現行 08:30–18:00；溫泉蒸蛋、地瓜等蒸物。"},{"id":"d1-5","time":"14:10 – 14:45","title":"丸尾瀑布散步","detail":"巴士站步行約 10 分鐘。"},{"id":"d1-6","time":"15:00 – 15:15","title":"丸尾① アクセスバス → 霧島神宮","detail":"參拜約 55 分鐘（用同一張一日券）。"},{"id":"d1-7","time":"16:21 – 16:36","title":"霧島神宮 → 丸尾②，回飯店入住泡湯晚餐"},{"id":"d1-8","time":"備案","title":"錯過 12:30：12:50 一般路線 13:24 到丸尾；再晚搭 14:30 アクセスバス 15:00 到","detail":"搭到 14:30 那班就只逛市場和瀑布，不去霧島神宮。","warn":true}],"foodNote":"午餐就在行程內的霧島溫泉市場；丸尾一帶餐廳不多，下面是步行可達的平價選擇。價格為 2026/12 查詢的參考價，出發前複查。","food":[{"name":"霧島温泉市場 蒸しもの販売所","dish":"溫泉蒸蛋、溫泉饅頭、蒸地瓜/玉米","price":"蒸蛋 ¥100／個，饅頭約 ¥150–200","note":"就在丸尾巴士站旁，13:20 午餐在這裡吃；足湯大人 ¥100。","mapsQuery":"霧島温泉市場 霧島市牧園町高千穂3878-114","sourceUrl":"https://kirishima-marche.com/shop/","sourceLabel":"霧島溫泉市場官方"},{"name":"きままな台所","dish":"披薩套餐、森のワンプレート","price":"披薩套餐 ¥1,200 起","note":"丸尾下車步行約 5 分鐘的森林義式餐廳；營業到 17:00，適合早晚餐。","mapsQuery":"きままな台所 霧島市牧園町高千穂3890","sourceUrl":"https://www.mapple.net/region/a0704030000_g03060100/spot/","sourceLabel":"まっぷる"},{"name":"地鶏炭火焼 古里庵 霧島店","dish":"地雞炭火燒套餐","price":"もも焼きセット ¥1,300 起","note":"只開 11:30–15:30（週一休），今天時間配合不上，留作備案。","mapsQuery":"地鶏炭火焼 古里庵 霧島店 鹿児島県霧島市霧島田口","sourceUrl":"https://www.yukoyuko.net/onsen/0170/kanko/gourmet","sourceLabel":"ゆこゆこ"}]},{"index":1,"dateLabel":"11/19","weekday":"五","title":"韓國岳 – 大浪池火山健行","route":"蝦野高原・韓國岳・大浪池","stay":"Kirishima Kokusai Hotel（連住第 2 晚）","items":[{"id":"d2-1","time":"08:31 – 08:56","title":"丸尾溫泉⑤ 霧島連山周遊巴士 → 蝦野高原","detail":"去程下一班 10:31、12:31，但搭 10:31 只剩約 5 小時，完整環形太趕。出發前備妥午餐與行動糧。"},{"id":"d2-2","time":"約 09:10","title":"蝦野高原起登韓國岳 → 大浪池","detail":"全程約 9.7 公里、約 6.5 小時，照這個速度約 15:40 回到登山口，搭 16:00 末班巴士；13:00 那班只適合縮短路線時搭。"},{"id":"d2-3","time":"停損點","title":"11:30 前沒離開韓國岳山頂，就不走完整大浪池環形","detail":"13:30 大浪池休憩所停損尚未由官方分段時間驗證，不能保證趕上末班；寧可早點下撤。","warn":true},{"id":"d2-4","time":"末班車","title":"蝦野高原 16:00／大浪池登山口 16:06，之後沒巴士","detail":"回程只有 13:00／13:06 與末班 16:00／16:06。火山警戒與步道狀況出發前複查。","warn":true},{"id":"d2-5","time":"下山後","title":"搭巴士回丸尾，回飯店泡湯"}],"foodNote":"山上幾乎沒得吃，午餐靠自備行動糧；下面是下山後補給的平價選擇。價格為參考價，出發前複查。","food":[{"name":"足湯の駅えびの高原「霧の音」","dish":"蝦野產牛肉漢堡、飯糰","price":"平價小吃（價格待複查）","note":"蝦野高原停車場旁，9:00–17:00，各店公休日不同；下山等車時補給。","mapsQuery":"足湯の駅えびの高原 霧の音","sourceUrl":"https://tanopblog.com/kirishima-parking/","sourceLabel":"たのっぷ登山ガイド"},{"name":"霧島温泉市場 蒸しもの販売所","dish":"溫泉蒸蛋、蒸地瓜","price":"蒸蛋 ¥100／個","note":"回丸尾後補充蛋白質，順便泡足湯（大人 ¥100）。","mapsQuery":"霧島温泉市場 霧島市牧園町高千穂3878-114","sourceUrl":"https://kirishima-marche.com/shop/","sourceLabel":"霧島溫泉市場官方"},{"name":"きままな台所","dish":"披薩套餐、ワンプレート","price":"¥1,200 起","note":"丸尾步行約 5 分鐘，17:00 打烊；下山早的話吃這家當早晚餐。","mapsQuery":"きままな台所 霧島市牧園町高千穂3890","sourceUrl":"https://www.mapple.net/region/a0704030000_g03060100/spot/","sourceLabel":"まっぷる"}]},{"index":2,"dateLabel":"11/20","weekday":"六","title":"丸尾 → 國分 → 鹿兒島神宮 → 鹿兒島城","route":"國分・隼人・鹿兒島市區","stay":"鹿兒島中央站周邊飯店（1 晚）","items":[{"id":"d3-1","time":"08:58 – 09:52","title":"丸尾③ 巴士直達 JR 國分站","detail":"約 ¥1,170，現金，票價待複查。09:52 到站轉車只有 7 分鐘，是全程最大銜接風險。","warn":true},{"id":"d3-2","time":"主班 09:59 – 10:02","title":"JR 普通車 國分 → 隼人","detail":"約 ¥230，可刷 IC。趕上就能在鹿兒島神宮停約 70 分鐘，再搭 11:56 特急。"},{"id":"d3-3","time":"備班 10:36 – 10:40","title":"JR 普通車 國分 → 隼人（沒趕上主班時）","detail":"神宮只剩 30 多分鐘；想慢慢逛就改搭隼人 12:41 普通車，13:16 到鹿兒島中央，下午稍微壓縮。"},{"id":"d3-4","time":"步行約 15 分鐘","title":"參拜鹿兒島神宮","detail":"主班約 11:30 離開神宮回隼人站。隼人站大行李置物櫃空位無法確認，要有備案。"},{"id":"d3-5","time":"11:56 – 12:27","title":"特急きりしま 7 號 隼人 → 鹿兒島中央","detail":"先寄行李吃午餐（備班慢慢逛版 13:16 到，午餐往後挪）。"},{"id":"d3-6","time":"下午","title":"先照國神社，再鹿兒島城跡與黎明館","detail":"照國神社受理到 16:30、黎明館開到 18:00，所以先神社再城跡。鹿兒島城沒有完整天守可登，看御樓門、石垣、本丸跡。"},{"id":"d3-7","time":"晚上","title":"天文館一帶晚餐，宿鹿兒島中央站周邊"}],"foodNote":"午餐在鹿兒島中央站內解決最省時間，晚餐到天文館吃鹿兒島拉麵。價格為參考價，出發前複查。","food":[{"name":"とんかつ かつ寿 アミュプラザ店","dish":"鹿兒島黑豚炸豬排定食","price":"預算 ¥1,000–1,999","note":"鹿兒島中央站直結アミュプラザ B1F，12:27 到站後午餐剛好。","mapsQuery":"とんかつ かつ寿 アミュプラザ鹿児島","sourceUrl":"https://tabelog.com/kagoshima/A4601/A460101/46001193/","sourceLabel":"食べログ"},{"name":"遊食豚彩 いちにいさん アミュプラザ鹿児島店","dish":"黑豚野菜蒸套餐等午間定食","price":"午餐平均約 ¥1,000","note":"同在アミュプラザ，午餐 11:00–14:30（週末到 15:00）。","mapsQuery":"遊食豚彩 いちにいさん アミュプラザ鹿児島","sourceUrl":"https://r.gnavi.co.jp/7nczh8xm0000/lunch/","sourceLabel":"楽天ぐるなび"},{"name":"鹿児島ラーメン豚とろ 天文館本店","dish":"豚とろラーメン","price":"預算 ¥1,000–1,999","note":"天文館晚餐，市電高見馬場步行約 3 分鐘；週六營業到深夜。","mapsQuery":"鹿児島ラーメン豚とろ 天文館本店 鹿児島市山之口町9-41","sourceUrl":"https://tabelog.com/kagoshima/A4601/A460101/46000030/dtlrvwlst/","sourceLabel":"食べログ"}]},{"index":3,"dateLabel":"11/21","weekday":"日","title":"櫻島 Island View 周遊 → 新幹線到熊本 → 熊本城","route":"櫻島・なぎさ遊歩道・湯之平展望所・熊本城","stay":"熊本站周邊飯店（連住第 1 晚）","items":[{"id":"d4-1","time":"約 08:30 – 09:15","title":"鹿兒島中央出發去鹿兒島港，搭約 09:00 渡輪 → 09:15 櫻島港","detail":"退房寄行李後早點出發，中央站到港門到門抓 30 分鐘；渡輪航程約 15 分鐘。成人現行 ¥250，預算先抓 ¥400（有 2027/7 調價方案報導）；去回都在櫻島港付款，可刷 IC 或感應信用卡，現場不能加值。2027/11 班次未確認、出發前複查。"},{"id":"d4-2","time":"09:30 – 09:36","title":"櫻島港搭 Island View → 遊客中心下車","detail":"Island View 是西側觀光周遊、不是繞全島：櫻島港→めぐみ館→遊客中心→烏島→赤水→湯之平→櫻島港，一圈約 55 分鐘，首班 09:30、每 30 分鐘一班，一日券 ¥500，備現金。2027/11 班次未確認、出發前複查。"},{"id":"d4-3","time":"09:36 – 約 10:39","title":"櫻島なぎさ遊歩道：遊客中心 → 烏島展望所","detail":"最值得去的其一：走在大正溶岩原上近看熔岩與海邊。整段約 3 公里，約 1 小時走到烏島展望所搭 10:39 的巴士；走不完就中途折返，不要錯過這班。"},{"id":"d4-4","time":"約 10:39 – 11:10","title":"烏島展望所搭 Island View → 湯之平展望所","detail":"經赤水展望廣場（經過看一下即可），約 11:10 到湯之平。"},{"id":"d4-5","time":"11:10 – 11:40","title":"湯之平展望所（標高 373 公尺）停約 30 分鐘","detail":"最值得去的其二：一般人能到櫻島的最高點，山肌、噴煙、大正溶岩原與錦江灣一次看完。巴士不會等你，11:40 搭巴士回櫻島港、11:55 到。"},{"id":"d4-6","time":"約 12:05 – 12:20","title":"渡輪回鹿兒島港，市電回鹿兒島中央取行李","detail":"改搭往後一班新幹線後，中午不用趕：回鹿兒島中央取行李、在站內慢慢吃午餐再上車。當天早上看降灰與火山管制；2027/11 渡輪班次未確認、出發前複查。","warn":true},{"id":"d4-7","time":"13:38 – 14:41","title":"九州新幹線さくら758号 鹿兒島中央 → 熊本（往後一班）","detail":"2026/12/30 查現行班表：原本約 13:00 那班是さくら756号 12:47 → 熊本 13:41，往後一班改搭さくら758号 13:38 → 14:41（約 63 分鐘）。自由席約 ¥7,440／指定席通常期約 ¥7,970，2027 季節分類與班次無法確認，2027 年 3 月改點後複查；預先買票最簡單。","links":[{"label":"駅探：鹿兒島中央→熊本さくら時刻表","url":"https://ekitan.com/timetable/shinkansen/section/901/sf-7886/st-7585/sakura"}]},{"id":"d4-9","time":"約 14:41 – 15:20","title":"行李寄放熊本站（或宅急便寄飯店），搭市電去熊本城","detail":"14:41 到熊本後動作要快：先寄行李再去熊本城，不用拖著行李逛；置物櫃滿了就用宅急便寄到飯店，不要在站內拖太久。","warn":true},{"id":"d4-10","time":"約 15:30 – 17:00","title":"熊本城（天守閣與本丸，逛約 90 分鐘）","detail":"熊本城 11 月開放 09:00–17:00、最後入園 16:00，官方建議停留約 90 分鐘；改搭晚一班新幹線後約 15:30 入園，16:00 最後入園前一定要進去，逛到 17:00 閉園。2027/11 開放時間出發前複查。","warn":true,"links":[{"label":"熊本城官方觀覽案內","url":"https://castle.kumamoto-guide.jp/info/"}]},{"id":"d4-8","time":"約 17:00 後","title":"櫻之馬場城彩苑吃東西、買伴手禮，晚上市區晚餐、熊本站周邊入住"}],"foodNote":"今天櫻島不吃午餐，中午回鹿兒島中央站內慢慢吃；約 17:00 逛完熊本城後在城彩苑邊走邊吃（部分店家可能已打烊，出發前複查）。下面是櫻島港小點心加城彩苑兩樣名物，價格為參考價，出發前複查。","food":[{"name":"馬肉専門店 菅乃屋（城彩苑）","dish":"桜うまトロ寿司（馬肉壽司）","price":"約 ¥500–600／2 貫","note":"約 17:00 逛完熊本城後到城彩苑吃，另有桜メンチカツ約 ¥250–300；營業時間出發前複查。","mapsQuery":"菅乃屋 桜の馬場城彩苑 熊本市中央区二の丸","sourceUrl":"https://www.jalan.net/news/article/798021/","sourceLabel":"じゃらんニュース"},{"name":"いきなりやわたなべ（城彩苑）","dish":"いきなり団子（地瓜紅豆糰子）","price":"約 ¥200 起","note":"熊本鄉土點心，県產地瓜＋北海道紅豆；城彩苑邊走邊吃。","mapsQuery":"いきなりやわたなべ 桜の馬場城彩苑","sourceUrl":"https://www.tabirai.net/sightseeing/article/tatsujin8/","sourceLabel":"たびらい"},{"name":"火の島めぐみ館 物產館","dish":"桜島小みかんソフトクリーム（小蜜柑霜淇淋）","price":"平價小吃（價格待複查）","note":"物產館 9:00–17:00，11:55 回櫻島港等 12:05 渡輪時快速買；也賣櫻島大根、小蜜柑等特產。","mapsQuery":"火の島めぐみ館 桜島横山町1722-48","sourceUrl":"https://www.megumikan.jp/%e7%81%ab%e3%81%ae%e5%b3%b6%e3%82%81%e3%81%90%e3%81%bf%e9%a4%a8%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/","sourceLabel":"火の島めぐみ館官方"}]},{"index":4,"dateLabel":"11/22","weekday":"一","title":"阿蘇中岳來回登山（不去草千里）","route":"熊本・阿蘇山上・中岳 1,506m","stay":"熊本站周邊飯店（連住第 2 晚）","items":[{"id":"d5-m1","time":"07:25","title":"飯店出發往熊本站","detail":"假設步行到熊本站約 10 分鐘；住得較遠就再提早。出門前先買好午餐、行動糧與水，山上無水無廁所。"},{"id":"d5-m2","time":"07:49 – 09:27","title":"JR 熊本 → 肥後大津（08:25 到），08:36 轉車 → 阿蘇 09:27","detail":"阿蘇段不能只靠 IC 卡進出站，紙本車票先買好。再早的火車會在阿蘇站等近 2 小時，沒意義。"},{"id":"d5-m3","time":"09:40 – 10:15","title":"產交巴士阿蘇登山線 阿蘇站 → 阿蘇山上","detail":"經過草千里但不下車，比原版早 45 分鐘到山上。09:27 接 09:40 只有 13 分鐘，火車誤點或巴士滿座就可能變 11:00 才到山上，那天停損要更嚴格。","warn":true},{"id":"d5-m4","time":"10:15 – 10:30","title":"阿蘇山上：上廁所、交登山屆、確認當天管制","detail":"警戒 2 級走皿山迂迴路線（火口 1km 內不可進）；警戒 3 級完全不能登，改走下方備案。2027/11 班表、火山與天氣都無法確認，2027 年 3 月改點後與出發前複查。","warn":true,"links":[{"label":"阿蘇山上遊客中心登山資訊","url":"https://aso-visitorcenter.com/climbing-information/"},{"label":"阿蘇市登山管制","url":"https://www.city.aso.kumamoto.jp/tourism/event_tourist/mountain-climbing/"},{"label":"產交阿蘇登山線班表","url":"https://www.sankobus.jp/busportal/wp-content/uploads/tt-asotozansen-20260511.pdf"}]},{"id":"d5-m5","time":"10:30 起登","title":"阿蘇山上／古坊中 → 皿山迂迴 → 南岳急登 → 中岳（1,506m）","detail":"官方時間上山 130 分鐘、下山 90 分鐘，來回約 8km，火山灰岩場加急登，無水無廁所。頭盔、護目鏡、中高筒登山鞋都建議帶；11 月下旬可能強風結冰，輕冰爪也要考慮。午餐自帶。"},{"id":"d5-m6","time":"約 13:00 – 13:15","title":"抵達中岳山頂，最多停 20 分鐘，13:35 前下山","detail":"停損：13:15 還沒到中岳就折返。氣體味變強、咳嗽頭痛，或結冰打滑，直接下山不硬撐。","warn":true},{"id":"d5-m7","time":"約 15:20","title":"回到阿蘇山上","detail":"末班巴士 16:30 只能當備案；當天日落約 17:11，不要摸黑下山。"},{"id":"d5-m8","time":"15:40 – 16:13","title":"產交巴士 阿蘇山上 → 阿蘇站"},{"id":"d5-m9","time":"16:45 – 約 18:06","title":"JR 經肥後大津轉乘回熊本，站周邊晚餐"},{"id":"d5-3","time":"備案 A","title":"備選：火口開放時看中岳火口與砂千里（原版）","detail":"不登中岳、改輕鬆版時用：火口接駁成人單程約 ¥800；搭山上 13:15 巴士 13:20 回草千里（¥330），停留約 2 小時。"},{"id":"d5-4","time":"備案 B","title":"火口關閉／天氣不佳：杵島岳約 11:00–12:30，或烏帽子岳約 11:00–13:15","detail":"烏帽子岳官方步行約 1 小時 55 分。之後草千里午餐散步；山上風大注意保暖。警戒 3 級時杵島岳、烏帽子岳都可能不可登，要看現場公告，不能保證可登。","warn":true},{"id":"d5-5","time":"備案回程 15:45 – 16:13","title":"草千里搭巴士下山 → 阿蘇站","detail":"提早到站牌等，滿載不保證搭得上。","warn":true},{"id":"d5-6","time":"備案回程 16:45 – 18:06","title":"JR 經肥後大津轉乘回熊本","detail":"肥後大津轉乘只有 2 分鐘，紙本車票先買好。"},{"id":"d5-b3","time":"備案 C（警戒 3 級）","title":"完全不能登：改阿蘇神社、內牧，或提早回熊本","detail":"警戒 3 級時中岳、杵島岳、烏帽子岳都不要上山；當天看現場公告再決定去向。","warn":true}],"foodNote":"主行程午餐自帶（山上無水無廁所、沒有餐廳），不去草千里停留；下面三家是約 18:06 回熊本後的站周邊平價晚餐，都是熊本拉麵。價格與營業時間為 2026/12 查詢的參考，出發前複查。","food":[{"name":"桂花ラーメン 熊本駅店","dish":"桂花拉麵、太肉麺","price":"預算 ¥1,000–1,999","note":"熊本站內肥後よかモン市場，現行 11:00–21:30；下火車直接吃最省力。","mapsQuery":"桂花ラーメン 熊本駅店 熊本市西区春日3-15-1","sourceUrl":"https://tabelog.com/kumamoto/A4301/A430101/43013559/","sourceLabel":"食べログ"},{"name":"ラーメン天外天 熊本駅店","dish":"熊本拉麵（焦香蒜味）","price":"預算 ¥999 以下（食べログ）","note":"同在肥後よかモン市場 1F，現行 11:00–22:00（L.O. 21:30），湯賣完提前打烊。","mapsQuery":"ラーメン天外天 熊本駅店 熊本市西区春日3-15-30","sourceUrl":"https://tabelog.com/kumamoto/A4301/A430101/43013050/","sourceLabel":"食べログ"},{"name":"熊本ラーメン黒亭 本店","dish":"玉子入りラーメン、熊本拉麵","price":"預算 ¥999 以下（食べログ）","note":"熊本站步行約 5–7 分鐘，官方現行 10:30–20:30 最後點餐、無定休（臨時休業看官網）；登山後想走一小段吃老店選這家。","mapsQuery":"熊本ラーメン黒亭 本店 熊本市西区二本木2-1-23","sourceUrl":"https://kokutei.co.jp/access/","sourceLabel":"黒亭官方"}]},{"index":5,"dateLabel":"11/23","weekday":"二・日本國定假日","title":"上色見熊野座神社（去程巴士・回程計程車）","route":"高森・上色見熊野座神社","stay":"熊本站周邊飯店（連住第 3 晚）","items":[{"id":"d6-1","time":"08:15 – 08:52","title":"JR 豐肥本線 熊本 → 肥後大津"},{"id":"d6-2","time":"09:26 – 10:15","title":"南阿蘇鐵道直通車 → 高森","detail":"肥後大津—高森合計約 ¥870，備現金。南阿蘇鐵道已公告 2027/3/13 改點，2027/11 班表無法確認，改點後一定要重查。","warn":true},{"id":"d6-3","time":"10:30 – 10:46","title":"高森駅前搭町民巴士「上色見熊野座神社線」→ 神社入口","detail":"¥200 現金，現行班表；2027/11 班表無法確認，2027 年 3 月改點後複查。"},{"id":"d6-4","time":"10:46 – 約 12:20","title":"參拜石燈籠參道與穿戶岩，約 90 分鐘","detail":"參道到拜殿約 15–20 分鐘，拜殿再上穿戶岩約 10–15 分鐘；石階濕滑、穿戶岩那段較陡。約 12:20 前回到神社入口。"},{"id":"d6-5","time":"約 12:20 – 12:30","title":"神社入口搭事先預約的計程車 → 高森站","detail":"車程約 10 分鐘，費用推估一台約 ¥2,100–2,500，無法確認，預約時再確認。不去吃高森田楽の里。"},{"id":"d6-6","time":"約 12:30 – 14:15","title":"高森站附近午餐、散策，14:15 前回站","detail":"今天是日本國定假日，餐廳是否營業無法確認，出發前複查。"},{"id":"d6-7","time":"14:34 – 16:15","title":"南阿蘇鐵道經立野、肥後大津轉乘回熊本"}],"foodNote":"今天不去高森田楽の里；約 12:30 回到高森站、14:15 前回站搭車，午餐就在站附近步行可達的三家裡挑。2027/11/23 是日本國定假日，三家當天是否營業都無法確認，出發前複查。價格為參考價。","food":[{"name":"御食事処 忠（なり）","dish":"ホルモン味噌煮込み（內臟味噌煮）、高菜めし","price":"預算 ¥1,000–1,999","note":"高森駅前步行 1 分鐘，11:30–18:00、賣完為止，不定休；離站最近、最不趕。","mapsQuery":"御食事処 忠 高森町高森1590-17","sourceUrl":"https://www.town.kumamoto-takamori.lg.jp/site/kanko/9695.html","sourceLabel":"高森町官方"},{"name":"王来軒","dish":"拉麵（熊本拉麵）","price":"預算 ¥999 以下（食べログ）","note":"高森站步行約 3 分鐘，站前紅旗為記號的拉麵店；高森町官方只寫午餐營業，假日是否開無法確認。","mapsQuery":"王来軒 高森町高森1591","sourceUrl":"https://www.town.kumamoto-takamori.lg.jp/site/kanko/1872.html","sourceLabel":"高森町官方"},{"name":"蘭","dish":"定食（在地食堂）","price":"價格待複查","note":"高森站步行約 6 分鐘；食べログ現行週一至週六 11:00–19:00、週日休，假日是否營業無法確認。","mapsQuery":"蘭 高森町高森1612-4","sourceUrl":"https://www.town.kumamoto-takamori.lg.jp/site/kanko/1868.html","sourceLabel":"高森町官方"}]},{"index":6,"dateLabel":"11/24","weekday":"三","title":"久住山登頂 → 黑川溫泉","route":"牧之戶峠・久住山 1,786m・黑川溫泉","stay":"黑川溫泉 1 晚（候選：旅館わかば，尚未訂房）","items":[{"id":"d7k-0","time":"前一天（11/23）","title":"大行李在熊本飯店用黑貓宅急便寄到黑川溫泉旅館","detail":"今天只背登山小包上山。寄送前先確認旅館能代收（訂房時一起問）；午餐、行動糧與水前一天先買好，山上沒得補給。","warn":true},{"id":"d7k-1","time":"07:23 – 10:57","title":"熊本站前 7 號乘車處搭九州橫斷巴士 1 號 → 牧之戶峠","detail":"2026/12/30 複查產交巴士官方時刻表（2025/10/1 版、平假日相同）：熊本駅前 07:23 → 桜町BT 07:35 → 阿蘇駅前 09:14 到／09:24 發 → 黒川温泉 10:15（經過不下車）→ 瀬の本 10:25 到／10:45 發（休息 20 分鐘）→ 牧の戸峠 10:57。座席定員制，建議事先預約；2027/11 班表尚未公布，2027 年 3 月改點後與出發前複查。完整時刻表在下方「巴士時刻表」。","warn":true,"links":[{"label":"產交官方時刻表（熊本→別府）","url":"https://www.sankobus.jp/busportal/wp-content/uploads/tt-oudan-fromkumamoto-20251001.pdf"}]},{"id":"d7k-2","time":"11:05 起登","title":"牧之戶峠 → 沓掛山 → 久住分れ → 久住山","detail":"久住山 1,786m，只比中岳低 5 公尺，是九重連山主峰。牧之戶峠來回約 9–9.3 公里、累積攀升約 660 公尺，標準時間約 4 小時 15 分至 4 小時 36 分；照腳程估約 12:45 到久住分れ，比中岳少約 1.7 公里，趕 15:41 巴士比較有把握。11 月下旬可能有霜、薄雪與強風，保暖、防風與輕冰爪要帶；積雪深或稜線結冰就不要硬走。","links":[{"label":"久住山路線整理","url":"https://yamaroute.com/mountains/kujusan"}]},{"id":"d7k-3","time":"約 13:20","title":"登頂久住山（1,786m，九重連山主峰），休息約 10 分鐘","detail":"停損：13:30 還沒登頂就折返，不然會錯過 15:41 末班巴士（8 號）。積雪到腳踝、稜線結冰、強風或看不到路就不登頂，改走沓掛山一帶短程，或直接去黑川溫泉；星生山後段岩多，結冰會滑，不要硬上。","warn":true},{"id":"d7k-4","time":"約 15:25","title":"回到牧之戶峠","detail":"離 15:41 巴士只剩約 16 分鐘緩衝；下山後在レストハウス快速補給、上廁所，不要拖到巴士發車。"},{"id":"d7k-5","time":"15:41 – 16:25","title":"搭九州橫斷巴士 8 號（末班）牧之戶峠 → 黑川溫泉","detail":"2026/12/30 複查產交官方時刻表（2025/10/1 版）：牧の戸峠 15:41 → 瀬の本 15:53 到／16:13 發（休息 20 分鐘）→ 黒川温泉 16:25。這是當天最後一班，錯過就進不了黑川溫泉；提早下山或天氣不好，可改搭前一班 6 號 14:41 → 15:25。2027/11 班表待複查。","warn":true,"links":[{"label":"產交官方時刻表（別府→熊本）","url":"https://www.sankobus.jp/busportal/wp-content/uploads/tt-oudan-frombeppu-20251001.pdf"}]},{"id":"d7k-6","time":"傍晚 – 晚上","title":"黑川溫泉入住、泡湯、晚餐","detail":"旅館多是一泊二食，訂房時確認晚餐時間；有力氣再買入湯手形跳著泡不同旅館的露天風呂。"}],"busTable":{"title":"九州橫斷巴士時刻表（Day 7 用這兩班）","note":"2026/12/30 複查產交巴士官方時刻表（2025/10/1 版，平日、週末、假日相同）。座席定員制，建議事先預約，交通系 IC 卡不能用，備現金或事先訂票付款。2027/11 班表尚未公布，2027 年 3 月改點後與出發前再對一次；票價訂票時確認。","legs":[{"heading":"去程 1 號（熊本 → 別府方向）","rows":[{"stop":"熊本駅前（7 號乘車處）","time":"07:23","mark":"上車"},{"stop":"熊本桜町バスターミナル（6 號乘車處）","time":"07:35"},{"stop":"阿蘇くまもと空港","time":"08:19"},{"stop":"阿蘇駅前","time":"09:14 到／09:24 發","mark":"休息 10 分"},{"stop":"黒川温泉","time":"10:15","mark":"經過不下車"},{"stop":"瀬の本レストハウス","time":"10:25 到／10:45 發","mark":"休息 20 分"},{"stop":"牧の戸峠","time":"10:57","mark":"下車起登"}]},{"heading":"回程 8 號・末班（別府 → 熊本方向）","rows":[{"stop":"牧の戸峠","time":"15:41","mark":"上車"},{"stop":"瀬の本レストハウス","time":"15:53 到／16:13 發","mark":"休息 20 分"},{"stop":"黒川温泉","time":"16:25","mark":"下車入住"}]},{"heading":"其他班次（備案）","rows":[{"stop":"去程 3 號：熊本駅前 → 牧の戸峠","time":"08:23 → 11:57","mark":"登山太晚"},{"stop":"去程 7 號：熊本駅前 → 牧の戸峠","time":"12:08 → 15:32","mark":"登山來不及"},{"stop":"回程 6 號：牧の戸峠 → 黒川温泉","time":"14:41 → 15:25","mark":"提早下山時"},{"stop":"Day 8 回程 2 號：黒川温泉 → 熊本駅前（經過機場不下車）","time":"10:45 → 13:23"}]}],"links":[{"label":"官方時刻表：熊本→別府（1・3・7 號）","url":"https://www.sankobus.jp/busportal/wp-content/uploads/tt-oudan-fromkumamoto-20251001.pdf"},{"label":"官方時刻表：別府→熊本（2・6・8 號）","url":"https://www.sankobus.jp/busportal/wp-content/uploads/tt-oudan-frombeppu-20251001.pdf"}]},"lodgingCandidate":{"name":"旅館わかば（若葉）","status":"候選、尚未訂房","price":"一泊二食每人約 ¥18,700–26,180 起（2 人一室參考價）","details":["黑川溫泉巴士站步行約 3 分鐘；事先電話聯絡可到巴士站接送。16:25 到站後不用拖行李走遠。","入住 15:00（最晚 17:30）、退房 10:00；Day 8 退房後逛溫泉街再搭 10:45 巴士剛好。","一泊二食，晚餐 18:00 或 18:30；本館多數房型在房內用餐。","大浴場、露天風呂（女湯「化粧の湯」、男湯「ひょうたんの湯」），另有 2 個預約制家族湯。","本館在 2 樓、沒有電梯，要走樓梯，爬完久住山腳痠要留意。","2027 年 11 月尚未開放訂房，價格未確認；訂房時確認能否代收黑貓宅急便行李。"],"mapsQuery":"旅館わかば 黒川温泉 南小国町","links":[{"label":"黑川溫泉官方 わかば","url":"https://www.kurokawaonsen.or.jp/oyado/innInfo.php?intYKey=27"},{"label":"樂天評價","url":"https://travel.rakuten.co.jp/HOTEL/31854/review.html"}]},"foodNote":"午餐自帶在山頂或途中吃；晚餐多半是旅館一泊二食（訂房時確認）。下面是登山口與黑川溫泉街的平價補給，價格為 2026/12 查詢的參考價，出發前複查。","food":[{"name":"牧ノ戸峠レストハウス","dish":"山賊おにぎり、大分和牛そぼろおにぎり、霜淇淋","price":"飯糰約 ¥250、霜淇淋約 ¥380","note":"就在牧之戶峠登山口旁；下山約 15:20 到，趕 15:41 巴士前快速買。營業時間與品項待複查。","mapsQuery":"牧ノ戸峠レストハウス 九重町湯坪","sourceUrl":"https://tabelog.com/oita/A4404/A440404/44004301/","sourceLabel":"食べログ"},{"name":"すみよし食堂（黑川溫泉）","dish":"高菜飯＋だご汁套餐、カツ丼","price":"套餐約 ¥600–650，預算 ¥999 以下","note":"川端通りの小食堂，黑川巴士站步行約 1 分鐘；旅館不含晚餐或想輕食時的備案，營業時間待複查。","mapsQuery":"すみよし食堂 黒川温泉 南小国町満願寺","sourceUrl":"https://rtrp.jp/spots/d17db69e-7ccb-4201-bd88-f72addd683d2/","sourceLabel":"くふうトリップ"},{"name":"とうふ吉祥（黑川溫泉）","dish":"豆乳ソフト、とうふ定食","price":"豆乳霜淇淋約 ¥300、豆腐定食約 ¥1,980","note":"溫泉街的手作豆腐店；抵達後或隔天上午散步時吃，營業時間待複查。","mapsQuery":"とうふ吉祥 黒川温泉 南小国町満願寺6618","sourceUrl":"https://rurubu.jp/andmore/article/23656","sourceLabel":"るるぶ&more."}]},{"index":7,"dateLabel":"11/25","weekday":"四","title":"黑川溫泉 → 熊本站逛逛 → 熊本機場 → 台北","route":"黑川溫泉街・熊本站・肥後よかモン市場・アミュプラザ・熊本機場","stay":"回台北（CI195 18:35 熊本→桃園 20:10，機票尚未訂）","items":[{"id":"d8-1","time":"上午","title":"黑川溫泉街慢慢逛、泡湯、買伴手禮","detail":"退房時間與行李寄放依旅館規定；搭巴士前先確認乘車處。"},{"id":"d8-2","time":"10:45 – 13:23","title":"九州橫斷巴士 2 號 黑川溫泉 → 熊本站（經過機場不下車）","detail":"2026/12/30 複查產交官方時刻表（2025/10/1 版）：黒川温泉 10:45 → 阿蘇駅前 11:33 到／11:43 發 → 阿蘇くまもと空港 12:37（經過不下車）→ 熊本駅前 13:23。先到熊本站吃午餐、採買逛逛，約 2 小時後再搭空港巴士去機場，不用在機場等 6 小時。2027/11 班表尚未公布、出發前複查。","links":[{"label":"產交官方時刻表（別府→熊本）","url":"https://www.sankobus.jp/busportal/wp-content/uploads/tt-oudan-frombeppu-20251001.pdf"}]},{"id":"d8-3","time":"13:23 – 13:35","title":"先寄行李，再輕裝逛","detail":"肥後よかモン市場內有投幣置物櫃（現行使用時間 7:00–23:00），熊本站內也有置物櫃；護照與免稅文件隨身帶，不要一起寄放。置物櫃空位無法保證，滿了就拖著行李只逛站內一帶。"},{"id":"d8-6","time":"13:35 – 14:20","title":"推薦午餐：肥後よかモン市場（熊本站內）","detail":"就在熊本站改札正面，約 60 家店，物販現行 9:00–20:00、餐飲 11:00–23:00。熊本拉麵（桂花、天外天）、馬肉料理、天草壽司都有，不用出站找店，13:35 坐下吃剛好。Day 5 晚餐如果已經吃過拉麵，這天改吃馬肉或壽司。","links":[{"label":"JR熊本シティ官方營業案內","url":"https://www.jrkumamotocity.com/information/"}]},{"id":"d8-7","time":"14:20 – 15:15","title":"推薦逛逛：伴手禮＋アミュプラザ＋おおやねテラス","detail":"伴手禮在肥後よかモン市場一次買齊：くまモン周邊、辛子蓮根、いきなり団子、球磨燒酎、熊本銘菓，入口有くまモン像可以拍照。還有時間就去直結のアミュプラザくまもと（1–6 樓現行 10:00–20:00），3 樓屋外庭園「おおやねテラス」（10:00–20:00）有加藤神社分祠，可以坐著休息、拍照。只有約 2 小時，不建議再搭市電去市區（櫻町、くまモンスクエア來回加等車太趕，拖著行李更不划算），站內逛最輕鬆。","links":[{"label":"おおやねテラス官方介紹","url":"https://www.jrkumamotocity.com/newsevent/detail/?cd=000015"},{"label":"JR熊本シティ官方營業案內","url":"https://www.jrkumamotocity.com/information/"}]},{"id":"d8-8","time":"15:35 – 16:39","title":"空港リムジンバス 熊本站前 7 號乘車處 → 熊本機場","detail":"2026/12/30 查產交官方時刻表（2026/11/1 改點、平日）：熊本站前 15:35 → 阿蘇くまもと空港 16:39，現行票價 ¥1,400，可感應信用卡或付現，Suica／ICOCA 不能用。免預約、先到先上、滿座就上不了，15:20 前回到乘車處排隊。免稅品很多或不放心，就改搭前一班 15:10 → 16:12；不要搭 16:00 → 17:04，對 18:35 國際線太緊。2027/11 班表與票價出發前複查。","warn":true,"links":[{"label":"產交官方空港巴士時刻表（市內→機場）","url":"https://www.sankobus.jp/busportal/wp-content/uploads/tt-limousine-fromcity-20261101.pdf"}]},{"id":"d8-4","time":"託運前","title":"先辦海關確認（退稅新制）再託運","detail":"機場 1 樓國際線報到大廳有海關端末，帶護照與全部免稅品先確認，退稅由店家事後退、不是機場領現金；端末時間跟著航班報到，太早到可能還不能辦。","warn":true},{"id":"d8-5","time":"18:35 – 20:10","title":"CI195 熊本 → 桃園","detail":"機票尚未訂，航班時刻以訂票時為準。"}],"foodNote":"上午在黑川溫泉街吃小點心，午餐到熊本站的肥後よかモン市場吃。下面三樣都是平價選擇，價格為 2026/12 查詢的參考價，出發前複查。","food":[{"name":"どらどら（黑川溫泉）","dish":"どらどらバーガー（銅鑼燒堡）","price":"約 ¥300–350","note":"いご坂沿線的銅鑼燒專門店，上午散步邊走邊吃；營業時間待複查。","mapsQuery":"どらどら 黒川温泉 南小国町","sourceUrl":"https://www.tabirai.net/sightseeing/tatsujin/0000481.aspx","sourceLabel":"たびらい熊本"},{"name":"パティスリー麓（黑川溫泉）","dish":"塩こうじのシュークリーム（鹽麴泡芙）","price":"約 ¥220","note":"用小國澤西牛奶與地卵做的泡芙，現點現擠奶油；營業時間待複查。","mapsQuery":"パティスリー麓 黒川温泉 南小国町","sourceUrl":"https://www.tabirai.net/sightseeing/tatsujin/0000481.aspx","sourceLabel":"たびらい熊本"},{"name":"桂花ラーメン 熊本駅店（肥後よかモン市場）","dish":"桂花拉麵、太肉麺","price":"預算 ¥1,000–1,999","note":"13:23 到熊本站後在站內吃午餐，現行 11:00–21:30；Day 5 已吃過的話，改挑市場內的馬肉料理或天草壽司。","mapsQuery":"桂花ラーメン 熊本駅店 熊本市西区春日3-15-1","sourceUrl":"https://tabelog.com/kumamoto/A4301/A430101/43013559/","sourceLabel":"食べログ"}]}],"TRIP_NOTE":"這是照現行班表排的 8 天草案（2027/11/18–11/25），2026/12/30 已複查一次：Day 7、Day 8 的九州橫斷巴士時間與產交巴士官方時刻表（2025/10/1 版、平假日相同）吻合，時刻表放在 Day 7 分頁。2027 年 11 月班表、票價、火山管制與餐廳營業都還無法確認，2027 年 3 月改點後與出發前要再對一次。機票尚未訂（去程草案 CI118 11/18 08:25 桃園→鹿兒島 11:20、回程 CI195 11/25 18:35 熊本→桃園 20:10），住宿尚未訂。","PRINCIPLES":["住宿：霧島丸尾連住 2 晚 → 鹿兒島中央站周邊 1 晚 → 熊本站周邊連住 3 晚 → 黑川溫泉 1 晚（尚未訂）。熊本住站邊，Day 5、6、7 早出發最順。","熊本城改放 Day 4 下午（櫻島早出發，改搭往後一班新幹線 13:38→14:41，約 15:30 入園逛到 17:00 閉園，16:00 最後入園前一定要進去）；Day 7 改登久住山（1,786m，比中岳少約 1.7 公里），13:30 還沒登頂就折返趕 15:41 末班巴士；積雪結冰不硬走。大行李前一天在熊本飯店用黑貓宅急便寄到黑川溫泉旅館（訂房時確認代收），Day 7 只背登山小包。","霧島巴士、南阿蘇鐵道、高森町民巴士、櫻島 Island View 先備現金（¥1,000 紙鈔與硬幣）；新幹線與阿蘇段 JR 不能只靠 IC 卡餘額進出站，預先買票最簡單（Smart EX 預約後可 IC 無票，但不能未預約直接刷）。","櫻島渡輪、阿蘇產交巴士、熊本機場巴士可刷感應式信用卡或付現；熊本市電可刷 IC 卡。機場巴士不能用 Suica／ICOCA。","票券先以單買為主；JR 段集中在 Day 3–6，南九州 3 日券值得定案後重算，不寫死單買最划算。"],"PHRASE_GROUPS":[{"title":"搭車・問路","phrases":[{"zh":"請問這班車去丸尾嗎？","ja":"このバスは丸尾に行きますか？","romaji":"Kono basu wa Maruo ni ikimasu ka?"},{"zh":"我要在哪一站下車？","ja":"どこで降りればいいですか？","romaji":"Doko de orireba ii desu ka?"},{"zh":"下一班車幾點？","ja":"次のバスは何時ですか？","romaji":"Tsugi no basu wa nanji desu ka?"},{"zh":"可以刷 IC 卡嗎？","ja":"ICカードは使えますか？","romaji":"IC kaado wa tsukaemasu ka?"},{"zh":"請給我到熊本的自由席票。","ja":"熊本までの自由席をください。","romaji":"Kumamoto made no jiyuuseki wo kudasai."},{"zh":"置物櫃在哪裡？","ja":"コインロッカーはどこですか？","romaji":"Koin rokkaa wa doko desu ka?"},{"zh":"請問湯之平展望所在哪一站下車？","ja":"湯の平展望所はどこで降りればいいですか？","romaji":"Yunohira tenbousho wa doko de orireba ii desu ka?"}]},{"title":"餐廳・點餐","phrases":[{"zh":"兩位，有位子嗎？","ja":"2人です。席はありますか？","romaji":"Futari desu. Seki wa arimasu ka?"},{"zh":"我要這個，謝謝。","ja":"これをください。","romaji":"Kore wo kudasai."},{"zh":"不要太辣。","ja":"辛くしないでください。","romaji":"Karaku shinaide kudasai."},{"zh":"可以分開結帳嗎？","ja":"別々に会計できますか？","romaji":"Betsubetsu ni kaikei dekimasu ka?"},{"zh":"可以刷卡嗎？","ja":"カードは使えますか？","romaji":"Kaado wa tsukaemasu ka?"},{"zh":"我想預約明天中午兩位。","ja":"明日の昼、2名で予約したいです。","romaji":"Ashita no hiru, ni-mei de yoyaku shitai desu."}]},{"title":"計程車・飯店","phrases":[{"zh":"請載我到上色見熊野座神社。","ja":"上色見熊野座神社までお願いします。","romaji":"Kamishikimi Kumanoimasu Jinja made onegaishimasu."},{"zh":"這班巴士去牧之戶峠嗎？","ja":"このバスは牧ノ戸峠に行きますか？","romaji":"Kono basu wa Makinoto-touge ni ikimasu ka?"},{"zh":"我想把行李寄到黑川溫泉的旅館。","ja":"荷物を黒川温泉の旅館に送りたいです。","romaji":"Nimotsu wo Kurokawa Onsen no ryokan ni okuritai desu."},{"zh":"大約要多少錢？","ja":"いくらぐらいかかりますか？","romaji":"Ikura gurai kakarimasu ka?"},{"zh":"我想寄放行李。","ja":"荷物を預けたいです。","romaji":"Nimotsu wo azuketai desu."},{"zh":"可以提早入住嗎？","ja":"早めにチェックインできますか？","romaji":"Hayame ni chekku-in dekimasu ka?"},{"zh":"溫泉幾點到幾點？","ja":"温泉は何時から何時までですか？","romaji":"Onsen wa nanji kara nanji made desu ka?"}]},{"title":"購物・退稅・求助","phrases":[{"zh":"可以退稅嗎？","ja":"免税できますか？","romaji":"Menzei dekimasu ka?"},{"zh":"有中文菜單嗎？","ja":"中国語のメニューはありますか？","romaji":"Chuugokugo no menyuu wa arimasu ka?"},{"zh":"不好意思，請幫我一下。","ja":"すみません、助けてください。","romaji":"Sumimasen, tasukete kudasai."},{"zh":"我迷路了。","ja":"道に迷いました。","romaji":"Michi ni mayoimashita."},{"zh":"謝謝你！","ja":"ありがとうございます！","romaji":"Arigatou gozaimasu!"}]}]};
+      var view = { kind: "overview", index: 0 };
+
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+      function mapsUrl(q) {
+        return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+      }
+      function linkChips(links) {
+        if (!links || !links.length) return "";
+        return '<div class="links">' + links.map(function (l) {
+          return '<a class="chip-link" target="_blank" rel="noopener noreferrer" href="' + esc(l.url) + '">' + esc(l.label) + "</a>";
+        }).join("") + "</div>";
+      }
+      function secTitle(stamp, title) {
+        return '<div class="sec-title"><span class="stamp serif" aria-hidden="true">' + esc(stamp) +
+          '</span><h2 class="serif">' + esc(title) + "</h2></div>";
+      }
+
+      function renderTabs() {
+        var tabs = [{ label: "總覽", kind: "overview", index: 0 }];
+        DATA.DAYS.forEach(function (d, i) {
+          tabs.push({ label: "D" + (i + 1) + " " + d.dateLabel, kind: "day", index: i });
+        });
+        tabs.push({ label: "常用日文", kind: "phrases", index: 0 });
+        document.getElementById("tabs").innerHTML = tabs.map(function (t) {
+          var active = view.kind === t.kind && (t.kind !== "day" || view.index === t.index);
+          return '<button type="button" aria-pressed="' + active + '" data-kind="' + t.kind +
+            '" data-index="' + t.index + '">' + esc(t.label) + "</button>";
+        }).join("");
+        var btns = document.querySelectorAll("#tabs button");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].addEventListener("click", function () {
+            go(this.getAttribute("data-kind"), Number(this.getAttribute("data-index")));
+          });
+        }
+      }
+
+      function go(kind, index) {
+        view = { kind: kind, index: index || 0 };
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function overviewHtml() {
+        var h = secTitle("總", "這趟先看這裡");
+        h += '<div class="card note">' + esc(DATA.TRIP_NOTE) + "</div>";
+        h += secTitle("則", "安排原則");
+        h += '<div class="card"><ul class="principles">' +
+          DATA.PRINCIPLES.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") +
+          "</ul></div>";
+        h += secTitle("日", "八天行程（點一天看詳細）");
+        h += '<div class="day-grid">' + DATA.DAYS.map(function (d, i) {
+          return '<button type="button" class="day-card" data-day="' + i + '">' +
+            '<span class="dnum">DAY ' + (i + 1) + '</span><span class="date">' + esc(d.dateLabel) +
+            "（" + esc(d.weekday) + "）</span>" +
+            "<h3>" + esc(d.title) + "</h3><p>" + esc(d.route) + "<br>住：" + esc(d.stay) + "</p></button>";
+        }).join("") + "</div>";
+        return h;
+      }
+
+      function dayHtml(d, i) {
+        var h = '<div class="day-head"><div class="kicker">DAY ' + (i + 1) + "・" + esc(d.dateLabel) +
+          "（" + esc(d.weekday) + '）</div><h2 class="serif">' + esc(d.title) + "</h2>" +
+          '<span class="stay">住：' + esc(d.stay) + "</span></div>";
+        h += '<div class="timeline">' + d.items.map(function (it) {
+          return '<article class="item' + (it.warn ? " warn" : "") + '">' +
+            '<div class="time">' + esc(it.time) + "</div><div><h3>" + esc(it.title) +
+            (it.warn ? '<span class="warn-tag">注意</span>' : "") + "</h3>" +
+            (it.detail ? "<p>" + esc(it.detail) + "</p>" : "") +
+            linkChips(it.links) + "</div></article>";
+        }).join("") + "</div>";
+
+        if (d.busTable) {
+          h += secTitle("巴", d.busTable.title);
+          h += '<div class="card note">' + esc(d.busTable.note) + linkChips(d.busTable.links) + "</div>";
+          d.busTable.legs.forEach(function (leg) {
+            h += '<div class="bus-leg"><h3>' + esc(leg.heading) + '</h3><div class="bus-rows">' +
+              leg.rows.map(function (r) {
+                return '<div class="bus-row"><span>' + esc(r.stop) +
+                  (r.mark ? '<span class="mark">' + esc(r.mark) + "</span>" : "") +
+                  '</span><span class="t">' + esc(r.time) + "</span></div>";
+              }).join("") + "</div></div>";
+          });
+        }
+
+        if (d.lodgingCandidate) {
+          var lc = d.lodgingCandidate;
+          h += secTitle("宿", "住宿候選");
+          h += '<div class="card"><h3 style="margin:0;font-size:18px">' + esc(lc.name) +
+            '<span class="warn-tag">' + esc(lc.status) + "</span></h3>" +
+            '<p style="margin:6px 0 0;font-weight:700;color:var(--moss)">' + esc(lc.price) + "</p>" +
+            '<ul class="principles" style="margin-top:10px">' +
+            lc.details.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+            linkChips([{ label: "Google 地圖", url: mapsUrl(lc.mapsQuery) }].concat(lc.links)) + "</div>";
+        }
+
+        h += secTitle("食", "平價美食前三名");
+        h += '<div class="card note" style="margin-bottom:12px">' + esc(d.foodNote) + "</div>";
+        h += '<div class="food-grid">' + d.food.map(function (f) {
+          return '<article class="food"><h3>' + esc(f.name) + '</h3><p class="dish">' + esc(f.dish) +
+            '</p><p class="price">' + esc(f.price) + '</p><p class="fnote">' + esc(f.note) + "</p>" +
+            linkChips([
+              { label: "Google 地圖", url: mapsUrl(f.mapsQuery) },
+              { label: "來源：" + f.sourceLabel, url: f.sourceUrl }
+            ]) + "</article>";
+        }).join("") + "</div>";
+
+        var prev = i > 0 ? '<button type="button" class="btn-ghost" data-day="' + (i - 1) + '">← Day ' + i + "</button>" : "";
+        var next = i < DATA.DAYS.length - 1
+          ? '<button type="button" class="btn-ghost" data-day="' + (i + 1) + '">Day ' + (i + 2) + " →</button>" : "";
+        h += '<div style="display:flex;justify-content:space-between;gap:10px;margin-top:28px">' + prev + next + "</div>";
+        return h;
+      }
+
+      function phrasesHtml() {
+        var h = secTitle("話", "常用日文");
+        h += '<div class="card note">點「播放發音」聽日文，或直接把大字給對方看。自由翻譯開外部服務：</div>';
+        h += '<div class="translate-grid">' +
+          '<a class="tg-a" target="_blank" rel="noopener noreferrer" href="https://translate.google.com/?sl=zh-TW&tl=ja&op=translate">Google 翻譯<span>中文 → 日文</span></a>' +
+          '<a class="tg-b" target="_blank" rel="noopener noreferrer" href="https://translate.google.com/?sl=ja&tl=zh-TW&op=translate">Google 翻譯<span>日文 → 中文（拍照翻譯也在這）</span></a></div>';
+        DATA.PHRASE_GROUPS.forEach(function (g) {
+          h += secTitle("話", g.title);
+          h += g.phrases.map(function (p) {
+            return '<article class="phrase"><p class="zh">' + esc(p.zh) + '</p><p class="ja serif">' +
+              esc(p.ja) + '</p><p class="romaji">' + esc(p.romaji) + '</p><div class="btns">' +
+              '<button type="button" class="speak" data-speak="' + esc(p.ja) + '">播放發音</button>' +
+              '<button type="button" class="copybtn" data-copy="' + esc(p.ja) + '">複製日文</button>' +
+              "</div></article>";
+          }).join("");
+        });
+        return h;
+      }
+
+      function render() {
+        renderTabs();
+        var el = document.getElementById("view");
+        if (view.kind === "day") el.innerHTML = dayHtml(DATA.DAYS[view.index], view.index);
+        else if (view.kind === "phrases") el.innerHTML = phrasesHtml();
+        else el.innerHTML = overviewHtml();
+
+        var dayBtns = el.querySelectorAll("[data-day]");
+        for (var i = 0; i < dayBtns.length; i++) {
+          dayBtns[i].addEventListener("click", function () {
+            go("day", Number(this.getAttribute("data-day")));
+          });
+        }
+        var speakBtns = el.querySelectorAll("[data-speak]");
+        for (var j = 0; j < speakBtns.length; j++) {
+          speakBtns[j].addEventListener("click", function () { speak(this.getAttribute("data-speak")); });
+        }
+        var copyBtns = el.querySelectorAll("[data-copy]");
+        for (var k = 0; k < copyBtns.length; k++) {
+          copyBtns[k].addEventListener("click", function () {
+            var btn = this;
+            copyText(btn.getAttribute("data-copy"), function (ok) {
+              btn.textContent = ok ? "已複製" : "複製失敗";
+              setTimeout(function () { btn.textContent = "複製日文"; }, 1500);
+            });
+          });
+        }
+      }
+
+      function speak(text) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = "ja-JP";
+        u.rate = 0.85;
+        var voices = window.speechSynthesis.getVoices();
+        for (var i = 0; i < voices.length; i++) {
+          if (voices[i].lang && voices[i].lang.indexOf("ja") === 0) { u.voice = voices[i]; break; }
+        }
+        window.speechSynthesis.speak(u);
+      }
+
+      function copyText(text, done) {
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          done(ok);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+        } else fallback();
+      }
+
+      function pageHtml() {
+        return "<!doctype html>\n" + document.documentElement.outerHTML;
+      }
+
+      document.getElementById("dl-btn").addEventListener("click", function () {
+        var status = document.getElementById("dl-status");
+        try {
+          var blob = new Blob([pageHtml()], { type: "text/html;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "九州旅遊網頁.html";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+          status.textContent = "已開始下載「九州旅遊網頁.html」，到下載資料夾找它，用瀏覽器打開就可以看。";
+        } catch (e) {
+          status.textContent = "下載失敗，請改按「複製 HTML 原始碼」，貼到文字檔存成 .html。";
+        }
+      });
+
+      document.getElementById("copy-btn").addEventListener("click", function () {
+        var status = document.getElementById("dl-status");
+        copyText(pageHtml(), function (ok) {
+          status.textContent = ok
+            ? "原始碼已複製，貼到記事本存成「九州旅遊網頁.html」就能用瀏覽器打開。"
+            : "複製失敗，請直接按「下載 HTML 檔案」。";
+        });
+      });
+
+      render();
+    </script>
+  </body>
+</html>
